@@ -26,6 +26,7 @@ from sqlalchemy import (
     Text,
     Uuid,
     func,
+    text,
 )
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
@@ -208,11 +209,25 @@ class Product(Base):
     is_golden: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     norm_key: Mapped[str] = mapped_column(String(255), nullable=False)
     embedding: Mapped[list[float] | None] = mapped_column(Vector(EMBEDDING_DIM))
+    # Normalised brand + name + variant + compact quantity tokens, trigram-indexed for search.
+    search_text: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     __table_args__ = (
         CheckConstraint("net_qty > 0", name="net_qty_positive"),
         CheckConstraint("pack_count >= 1", name="pack_count_positive"),
         Index("ix_products_norm_key", "norm_key"),
         Index("ix_products_ean", "ean"),
+        Index(
+            "uq_products_golden_norm_key",
+            "norm_key",
+            unique=True,
+            postgresql_where=text("is_golden"),
+        ),
+        Index(
+            "ix_products_search_trgm",
+            "search_text",
+            postgresql_using="gin",
+            postgresql_ops={"search_text": "gin_trgm_ops"},
+        ),
         Index(
             "ix_products_embedding_ivfflat",
             "embedding",

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.errors import install_error_handlers
 from app.logging_filters import install_log_scrubbing
-from app.routers import health, location
+from app.routers import catalog, health, location
 
 
 def create_app() -> FastAPI:
@@ -25,6 +25,7 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.include_router(health.router, prefix="/v1")
     app.include_router(location.router, prefix="/v1")
+    app.include_router(catalog.router, prefix="/v1")
     return app
 
 

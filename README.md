@@ -33,6 +33,13 @@ make import-pincodes FILE=services/api/fixtures/pincodes_sample.csv
 curl "localhost:8000/v1/location/resolve?lat=12.935&lng=77.624"
 ```
 
+### Golden catalogue
+
+```bash
+make import-golden FILE=services/api/fixtures/golden_sample.csv
+curl "localhost:8000/v1/catalog/search?q=atta%205kg"
+```
+
 ### Mobile
 
 ```bash
