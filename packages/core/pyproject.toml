@@ -9,6 +9,7 @@ dependencies = [
     "redis>=5.2",
     "pyyaml>=6.0",
     "anthropic>=2.20.0",
+    "rapidfuzz>=3.14.7",
 ]
 
 [build-system]
