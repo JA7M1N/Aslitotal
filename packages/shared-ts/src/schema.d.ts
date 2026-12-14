@@ -21,10 +21,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/location/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resolve */
+        get: operations["resolve_v1_location_resolve_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/location/pincodes/{pincode}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Pincode */
+        get: operations["get_pincode_v1_location_pincodes__pincode__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/location/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upsert Coverage */
+        post: operations["upsert_coverage_v1_location_coverage_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CoverageRow */
+        CoverageRow: {
+            platform_id: components["schemas"]["PlatformId"];
+            /** Pincode */
+            pincode: string;
+            status: components["schemas"]["CoverageStatus"];
+            /**
+             * Source
+             * @default admin
+             */
+            source: string;
+            /** Observed At */
+            observed_at?: string | null;
+        };
+        /**
+         * CoverageStatus
+         * @enum {string}
+         */
+        CoverageStatus: "serviceable" | "unserviceable" | "unknown";
+        /** CoverageUpsert */
+        CoverageUpsert: {
+            /** Rows */
+            rows: components["schemas"]["CoverageRow"][];
+        };
+        /** CoverageUpsertResult */
+        CoverageUpsertResult: {
+            /** Upserted */
+            upserted: number;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** HealthResponse */
         HealthResponse: {
             /** Status */
@@ -33,6 +118,57 @@ export interface components {
             db: boolean;
             /** Redis */
             redis: boolean;
+        };
+        /** PincodeDetails */
+        PincodeDetails: {
+            /** Pincode */
+            pincode: string;
+            /** City */
+            city: string;
+            /** State */
+            state: string;
+            /** Cluster Id */
+            cluster_id: string | null;
+            /** Platforms */
+            platforms: components["schemas"]["PlatformCoverageOut"][];
+        };
+        /** PlatformCoverageOut */
+        PlatformCoverageOut: {
+            platform_id: components["schemas"]["PlatformId"];
+            status: components["schemas"]["CoverageStatus"];
+            /** Observed At */
+            observed_at: string | null;
+            /** Source */
+            source: string | null;
+        };
+        /**
+         * PlatformId
+         * @enum {string}
+         */
+        PlatformId: "blinkit" | "zepto" | "instamart" | "flipkart_minutes" | "bb_now" | "amazon_now" | "jiomart" | "dmart_ready";
+        /** ResolveResponse */
+        ResolveResponse: {
+            /** Pincode */
+            pincode: string;
+            /** City */
+            city: string;
+            /** Cluster Id */
+            cluster_id: string | null;
+            /** Distance Km */
+            distance_km: number;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -59,6 +195,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    resolve_v1_location_resolve_get: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResolveResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pincode_v1_location_pincodes__pincode__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pincode: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PincodeDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_coverage_v1_location_coverage_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoverageUpsert"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoverageUpsertResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

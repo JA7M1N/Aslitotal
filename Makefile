@@ -55,7 +55,7 @@ lint-py:
 
 lint-ts:
 	cd apps/web && npm run lint && npm run typecheck
-	cd apps/mobile && npx expo lint && npx tsc --noEmit
+	cd apps/mobile && EXPO_NO_TELEMETRY=1 npx expo lint && npx tsc --noEmit
 
 fmt:
 	$(UV) ruff check --fix .
