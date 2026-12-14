@@ -1,0 +1,12 @@
+# Optional overlay for networks with a TLS-intercepting proxy.
+# Used automatically by `make up` when EXTRA_CA_CERT=/path/to/ca.pem is set.
+services:
+  api:
+    build: { secrets: [extra_ca] }
+  worker:
+    build: { secrets: [extra_ca] }
+  web:
+    build: { secrets: [extra_ca] }
+secrets:
+  extra_ca:
+    file: ${EXTRA_CA_CERT}

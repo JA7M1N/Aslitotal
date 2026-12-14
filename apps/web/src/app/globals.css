@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 24px; line-height: 1.5; }
+footer { max-width: 720px; margin: 0 auto; padding: 24px; font-size: 14px; opacity: 0.7; }

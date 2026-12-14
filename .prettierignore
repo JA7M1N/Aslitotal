@@ -1,0 +1,7 @@
+node_modules
+.next
+.expo
+dist
+packages/shared-ts/src/schema.d.ts
+*.lock
+package-lock.json

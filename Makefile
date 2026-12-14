@@ -1,0 +1,66 @@
+SHELL := /bin/bash
+COMPOSE_FILES := -f infra/docker-compose.yml
+ifdef EXTRA_CA_CERT
+COMPOSE_FILES += -f infra/docker-compose.extra-ca.yml
+endif
+COMPOSE := docker compose $(COMPOSE_FILES)
+UV := uv run --frozen
+PY_TEST_ENV := ENVIRONMENT=test
+
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes gen-client
+
+install: ## Install Python (uv) and JS dependencies
+	uv sync --frozen --all-packages
+	cd apps/web && npm ci
+	cd apps/mobile && npm ci
+	cd packages/shared-ts && npm ci
+
+up: ## Build and start postgres, redis, api, worker, web
+	$(COMPOSE) up -d --build --wait
+
+down:
+	$(COMPOSE) down
+
+logs:
+	$(COMPOSE) logs -f --tail=100
+
+migrate: ## Apply Alembic migrations inside the api container
+	$(COMPOSE) exec -T api alembic upgrade head
+
+seed: ## Seed reference data (idempotent)
+	$(COMPOSE) exec -T api python -m app.db.seed
+
+import-pincodes: ## make import-pincodes FILE=path/to/pincodes.csv
+	@test -n "$(FILE)" || (echo "usage: make import-pincodes FILE=path.csv" && exit 1)
+	$(COMPOSE) exec -T api python -m app.location.import_pincodes - < $(FILE)
+
+test: test-py test-ts
+
+test-py: ## Python tests (needs postgres + redis from `make up`)
+	cd packages/core && $(PY_TEST_ENV) $(UV) pytest
+	cd services/api && $(PY_TEST_ENV) $(UV) pytest
+	cd services/workers && $(PY_TEST_ENV) $(UV) pytest
+
+test-ts:
+	cd apps/mobile && npx jest --ci
+
+lint: lint-py lint-ts
+
+lint-py:
+	$(UV) ruff check .
+	$(UV) ruff format --check .
+	cd packages/core && $(UV) mypy asli_core
+	cd services/api && $(UV) mypy app
+	cd services/workers && $(UV) mypy worker
+
+lint-ts:
+	cd apps/web && npm run lint && npm run typecheck
+	cd apps/mobile && npx expo lint && npx tsc --noEmit
+
+fmt:
+	$(UV) ruff check --fix .
+	$(UV) ruff format .
+	npx --yes prettier@3 --write "apps/web/src/**/*.{ts,tsx,css}" "apps/mobile/{src,__tests__}/**/*.{ts,tsx}" "packages/shared-ts/src/index.ts"
+
+gen-client: ## Regenerate the TS client from the running API's OpenAPI schema
+	cd packages/shared-ts && npm run generate && npm run typecheck
