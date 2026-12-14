@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     admin_api_token: str = ""
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:8081"]
 
+    # Data sources (Prompt 5). The runner also honours SOURCES_KILL_SWITCH=1.
+    price_adapter: str = "mock"  # adapter used by refresh_golden_prices
+    provider_base_url: str = ""
+    provider_api_key: str = ""
+    provider_mapping_path: str = "provider_mapping.yaml"
+    refresh_min_age_minutes: int = 60
+
 
 @lru_cache
 def get_settings() -> Settings:

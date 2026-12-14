@@ -1,0 +1,7 @@
+{
+  "meta": {"request_id": "req-item-77"},
+  "data": {
+    "result": {"id": "zp-555", "name": "Aashirvaad Shudh Chakki Atta", "quantity": "5 kg",
+               "price": {"selling": 285, "mrp": 310}, "in_stock": true, "barcode": ""}
+  }
+}

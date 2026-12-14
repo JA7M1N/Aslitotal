@@ -6,7 +6,7 @@ WORKDIR /src
 COPY pyproject.toml uv.lock .python-version ./
 COPY packages/core packages/core
 COPY services/workers services/workers
-COPY services/api/pyproject.toml services/api/pyproject.toml
+COPY services/api services/api
 RUN --mount=type=secret,id=extra_ca,required=false \
     if [ -f /run/secrets/extra_ca ]; then export SSL_CERT_FILE=/run/secrets/extra_ca PIP_CERT=/run/secrets/extra_ca UV_SYSTEM_CERTS=1; fi; \
     pip install --no-cache-dir "uv>=0.9,<1" && \

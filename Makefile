@@ -7,7 +7,7 @@ COMPOSE := docker compose $(COMPOSE_FILES)
 UV := uv run --frozen
 PY_TEST_ENV := ENVIRONMENT=test
 
-.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden gen-client
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices gen-client
 
 install: ## Install Python (uv) and JS dependencies
 	uv sync --frozen --all-packages
@@ -37,6 +37,10 @@ import-pincodes: ## make import-pincodes FILE=path/to/pincodes.csv
 import-golden: ## make import-golden FILE=services/api/fixtures/golden_sample.csv
 	@test -n "$(FILE)" || (echo "usage: make import-golden FILE=path.csv" && exit 1)
 	$(COMPOSE) exec -T api python -m app.catalog.import_golden - < $(FILE)
+
+refresh-prices: ## make refresh-prices CLUSTER=tdr1w [ADAPTER=mock]
+	@test -n "$(CLUSTER)" || (echo "usage: make refresh-prices CLUSTER=<geohash5>" && exit 1)
+	$(COMPOSE) exec -T worker python -m worker.enqueue refresh_golden_prices $(CLUSTER) $(ADAPTER)
 
 test: test-py test-ts
 

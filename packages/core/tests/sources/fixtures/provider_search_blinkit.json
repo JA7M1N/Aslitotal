@@ -1,0 +1,13 @@
+{
+  "meta": {"request_id": "req-body-123"},
+  "data": {
+    "results": [
+      {"id": "bl-10001", "name": "Amul Taaza Toned Fresh Milk", "quantity": "500 ml",
+       "price": {"selling": 29, "mrp": 29}, "in_stock": true, "barcode": "8901262010016"},
+      {"id": "bl-10002", "name": "Amul Taaza Toned Fresh Milk", "quantity": "1 L",
+       "price": {"selling": "56.50", "mrp": 58}, "in_stock": false, "barcode": null},
+      {"id": "bl-10003", "name": "Broken record without price", "quantity": "1 pc",
+       "price": {}, "in_stock": true}
+    ]
+  }
+}

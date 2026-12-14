@@ -16,6 +16,7 @@ dev = [
   "pytest>=8.3",
   "pytest-asyncio>=0.24",
   "pytest-cov>=6.0",
+  "types-pyyaml>=6.0",
 ]
 
 [tool.ruff]
@@ -24,6 +25,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC"]
+# Path.exists() at startup / in tests is fine; real hot paths are reviewed by hand.
+ignore = ["ASYNC240"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app", "worker", "asli_core"]
