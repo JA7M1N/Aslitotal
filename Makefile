@@ -7,7 +7,7 @@ COMPOSE := docker compose $(COMPOSE_FILES)
 UV := uv run --frozen
 PY_TEST_ENV := ENVIRONMENT=test
 
-.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices gen-client
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices storage-init gen-client
 
 install: ## Install Python (uv) and JS dependencies
 	uv sync --frozen --all-packages
@@ -15,8 +15,12 @@ install: ## Install Python (uv) and JS dependencies
 	cd apps/mobile && npm ci
 	cd packages/shared-ts && npm ci
 
-up: ## Build and start postgres, redis, api, worker, web
+up: ## Build and start postgres, redis, objectstore, api, worker, web
 	$(COMPOSE) up -d --build --wait
+	$(MAKE) storage-init
+
+storage-init: ## Create the screenshot bucket with its 7-day lifecycle rule (idempotent)
+	$(COMPOSE) exec -T api python -m app.storage
 
 down:
 	$(COMPOSE) down

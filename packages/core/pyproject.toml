@@ -3,7 +3,13 @@ name = "asli-core"
 version = "0.1.0"
 description = "AsliTotal domain models, fee engine, optimiser, matching and parsing"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.9", "httpx>=0.28", "redis>=5.2", "pyyaml>=6.0"]
+dependencies = [
+    "pydantic>=2.9",
+    "httpx>=0.28",
+    "redis>=5.2",
+    "pyyaml>=6.0",
+    "anthropic>=2.20.0",
+]
 
 [build-system]
 requires = ["hatchling"]

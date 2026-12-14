@@ -25,6 +25,7 @@ from sqlalchemy import (
     String,
     Text,
     Uuid,
+    false,
     func,
     text,
 )
@@ -414,7 +415,24 @@ class Verification(Base):
     image_key: Mapped[str | None] = mapped_column(String(255))
     image_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = _created_at()
-    __table_args__ = (Index("ix_verifications_user_created", "user_id", "created_at"),)
+    # Ingestion (Prompt 6)
+    pincode: Mapped[str | None] = mapped_column(String(6), ForeignKey("pincodes.pincode"))
+    captured_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # none_as_null: clearing writes SQL NULL (not JSON null) so retention queries see it.
+    raw_blocks: Mapped[Any | None] = mapped_column(JSONB(none_as_null=True))
+    parse_confidence: Mapped[float | None] = mapped_column(Float)
+    needs_review: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
+    __table_args__ = (
+        Index("ix_verifications_user_created", "user_id", "created_at"),
+        Index("ix_verifications_needs_review", "created_at", postgresql_where=text("needs_review")),
+        Index(
+            "ix_verifications_retention",
+            "created_at",
+            postgresql_where=text("image_key IS NOT NULL OR raw_blocks IS NOT NULL"),
+        ),
+    )
 
 
 class AccuracyStat(Base):

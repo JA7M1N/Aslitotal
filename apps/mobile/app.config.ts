@@ -21,6 +21,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   web: { favicon: './assets/images/favicon.png' },
   plugins: [
     'expo-router',
+    'expo-secure-store',
+    // Android 13+ photo picker needs no storage permission; the camera is not used.
+    ['expo-image-picker', { cameraPermission: false, microphonePermission: false }],
     [
       'expo-splash-screen',
       { backgroundColor: '#208AEF', image: './assets/images/splash-icon.png', imageWidth: 76 },

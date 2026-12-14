@@ -49,6 +49,20 @@ API_BASE_URL=http://10.0.2.2:8000 npx expo run:android   # dev build on the emul
 
 The Home screen shows `API: ok` when it can reach the API.
 
+### Screenshot contributions (Fee X-ray input)
+
+The app reads a checkout/bill screenshot on the phone (ML Kit, dev build only), removes phone
+numbers, emails, order ids and address lines, shows the user exactly what will be sent and asks for
+`contribute_prices` consent. Only text is uploaded unless the user opts in to "Send image".
+
+- `POST /v1/ingest/screenshot-text` queues `parse_verification` (worker): parsed facts go to
+  `verifications.parsed`, `fee_observations` and contributed `price_observations`. Parses whose
+  totals don't add up (± ₹1) get `needs_review` and write no facts.
+- Images live in the `objectstore` service (S3-compatible) with a 7-day lifecycle rule
+  (`make storage-init`); the daily `purge_images` job also deletes them and clears raw OCR text.
+- `PARSER_LLM_FALLBACK=1` (+ `ANTHROPIC_API_KEY`) retries failed parses with Claude on the
+  redacted text only; its output is schema-validated and re-checked locally.
+
 ### TypeScript client
 
 With the API running: `make gen-client` regenerates `packages/shared-ts/src/schema.d.ts`.

@@ -1,0 +1,162 @@
+[
+  {
+    "name": "zepto checkout with phone in header",
+    "pincode": "560034",
+    "lines": [
+      "Zepto",
+      "Delivering to Home",
+      "Flat 4B, Sunshine Apts, 5th Cross",
+      "Koramangala, Bengaluru 560095",
+      "Ph: 9876543210",
+      "Bill details",
+      "Item total ₹245",
+      "To pay ₹275"
+    ],
+    "expected": [
+      "Zepto",
+      "Delivering to [address]",
+      "Flat [address]",
+      "[address]",
+      "[address]",
+      "Bill details",
+      "Item total ₹245",
+      "To pay ₹275"
+    ]
+  },
+  {
+    "name": "+91 phone with space and dash",
+    "pincode": "110001",
+    "lines": [
+      "Call rider +91 98111-22334?",
+      "Rider: +91 9811122334",
+      "Support +91-9811122334"
+    ],
+    "expected": [
+      "Call rider [phone]?",
+      "Rider: [phone]",
+      "Support [phone]"
+    ]
+  },
+  {
+    "name": "email in receipt",
+    "pincode": "400001",
+    "lines": [
+      "Invoice sent to jay.k+qc@example.co.in",
+      "Grand Total Rs. 512.00"
+    ],
+    "expected": [
+      "Invoice sent to [email]",
+      "Grand Total Rs. 512.00"
+    ]
+  },
+  {
+    "name": "order and transaction ids",
+    "pincode": "560034",
+    "lines": [
+      "Order ID: ORD2412149876543",
+      "Txn ref 7Y8KQ2M4X1ZP",
+      "UPI ref: 434512345678",
+      "Blinkit"
+    ],
+    "expected": [
+      "Order ID: [id]",
+      "Txn ref [id]",
+      "UPI ref: [id]",
+      "Blinkit"
+    ]
+  },
+  {
+    "name": "pincode replaced with selected pincode",
+    "pincode": "560034",
+    "lines": [
+      "Bengaluru - 560102",
+      "Item total ₹560102"
+    ],
+    "expected": [
+      "Bengaluru - 560034",
+      "Item total ₹560102"
+    ]
+  },
+  {
+    "name": "name and address keywords",
+    "pincode": "122001",
+    "lines": [
+      "Name: Priya Sharma",
+      "Address: H.No 221, Sector 45",
+      "Gurugram, Haryana",
+      "Delivery fee ₹30",
+      "Handling fee ₹9"
+    ],
+    "expected": [
+      "Name: [address]",
+      "Address: [address]",
+      "[address]",
+      "Delivery fee ₹30",
+      "Handling fee ₹9"
+    ]
+  },
+  {
+    "name": "address block stops at money line",
+    "pincode": "600001",
+    "lines": [
+      "House 12",
+      "Item total ₹199",
+      "Delivery charge FREE"
+    ],
+    "expected": [
+      "House [address]",
+      "Item total ₹199",
+      "Delivery charge FREE"
+    ]
+  },
+  {
+    "name": "long words without digits are kept",
+    "pincode": "560034",
+    "lines": [
+      "Convenience fee ₹5",
+      "Instamart",
+      "Swiggy One Membership benefits applied",
+      "Small cart charge ₹20"
+    ],
+    "expected": [
+      "Convenience fee ₹5",
+      "Instamart",
+      "Swiggy One Membership benefits applied",
+      "Small cart charge ₹20"
+    ]
+  },
+  {
+    "name": "amounts with commas and decimals survive",
+    "pincode": "411001",
+    "lines": [
+      "Item total ₹1,234.50",
+      "To Pay Rs.1,264.50",
+      "Saved ₹110.00 on this order"
+    ],
+    "expected": [
+      "Item total ₹1,234.50",
+      "To Pay Rs.1,264.50",
+      "Saved ₹110.00 on this order"
+    ]
+  },
+  {
+    "name": "mixed: phone, email, pincode and id on one screen",
+    "pincode": "700001",
+    "lines": [
+      "BB Now",
+      "Contact 7003123456 / a.b@mail.com",
+      "Deliver to: Office",
+      "Kolkata 700091",
+      "Order #BBN-202612-88812",
+      "Bill Total ₹ 389"
+    ],
+    "expected": [
+      "BB Now",
+      "Contact [phone] / [email]",
+      "Deliver to: [address]",
+      "[address]",
+      "[address]",
+      "Bill Total ₹ 389"
+    ]
+  }
+]
