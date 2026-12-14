@@ -1,0 +1,60 @@
+# Fee label synonyms -> fee_type. Matched case-insensitively against the normalised label;
+# the longest matching phrase wins. Extend as new labels show up in the review queue.
+delivery:
+  - delivery fee
+  - delivery charge
+  - delivery charges
+  - delivery partner fee
+  - shipping
+  - delivery
+small_cart:
+  - small cart fee
+  - small cart charge
+  - small order fee
+  - low cart value fee
+  - small cart
+handling:
+  - handling fee
+  - handling charge
+  - handling charges
+  - convenience fee
+  - processing fee
+rain:
+  - rain fee
+  - rain surge
+  - rain charge
+  - bad weather fee
+  - weather fee
+late_night:
+  - late night fee
+  - late night charge
+  - night fee
+  - night charge
+  - late night delivery fee
+surge:
+  - surge fee
+  - surge charge
+  - high demand fee
+  - high demand surge
+  - peak hour fee
+  - peak fee
+platform:
+  - platform fee
+  - service fee
+  - service charge
+packaging:
+  - packaging fee
+  - packaging charge
+  - bag fee
+  - carry bag
+gst:
+  - gst
+  - taxes
+  - taxes and charges
+  - gst and charges
+other:
+  - tip
+  - delivery tip
+  - donation
+  - feeding india donation
+  - insurance

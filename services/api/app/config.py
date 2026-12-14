@@ -24,6 +24,18 @@ class Settings(BaseSettings):
     provider_mapping_path: str = "provider_mapping.yaml"
     refresh_min_age_minutes: int = 60
 
+    # Screenshot ingestion (Prompt 6). S3-compatible object storage (RustFS locally).
+    s3_endpoint_url: str = "http://localhost:9000"
+    s3_public_endpoint_url: str = ""  # URL the phone uses, if different (e.g. LAN IP)
+    s3_bucket: str = "asli-screenshots"
+    s3_region: str = "ap-south-1"
+    s3_access_key: str = ""
+    s3_secret_key: str = ""
+    image_retention_days: int = 7
+    upload_url_ttl_seconds: int = 900
+    contributor_default_reputation: float = 0.5
+    parser_llm_fallback: bool = False  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
+
 
 @lru_cache
 def get_settings() -> Settings:

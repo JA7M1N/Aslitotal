@@ -1,0 +1,43 @@
+"""Ingestion jobs: parse a contributed screenshot, purge expired images daily."""
+
+import logging
+from dataclasses import asdict
+from typing import Any
+
+from app.config import get_settings
+from app.db.session import get_sessionmaker
+from app.ingest.process import process_verification
+from app.ingest.retention import purge_images as _purge
+from app.storage import get_store
+
+log = logging.getLogger(__name__)
+
+
+async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[str, Any]:
+    settings = get_settings()
+    async with get_sessionmaker()() as session, session.begin():
+        report = await process_verification(
+            session,
+            verification_id,
+            reputation=settings.contributor_default_reputation,
+            llm_fallback=settings.parser_llm_fallback,
+        )
+    log.info(
+        "parse_verification(%s): status=%s platform=%s consistent=%s fees=%d prices=%d",
+        verification_id,
+        report.status,
+        report.platform_id,
+        report.consistency_ok,
+        report.fee_observations,
+        report.price_observations,
+    )
+    # Prompt 7 enqueues matching for report.listing_ids here.
+    return asdict(report)
+
+
+async def purge_images(ctx: dict[str, Any]) -> dict[str, Any]:
+    settings = get_settings()
+    async with get_sessionmaker()() as session, session.begin():
+        report = await _purge(session, get_store(), retention_days=settings.image_retention_days)
+    log.info("purge_images: %s", asdict(report))
+    return asdict(report)

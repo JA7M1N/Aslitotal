@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -19,7 +20,11 @@ export default function Home() {
   }, []);
 
   const label =
-    state.kind === 'loading' ? 'API: checking…' : state.kind === 'ok' ? `API: ${state.status}` : 'API: unreachable';
+    state.kind === 'loading'
+      ? 'API: checking…'
+      : state.kind === 'ok'
+        ? `API: ${state.status}`
+        : 'API: unreachable';
 
   return (
     <View style={styles.container}>
@@ -27,6 +32,9 @@ export default function Home() {
       <Text accessibilityLabel="API status" testID="api-status">
         {label}
       </Text>
+      <Link href="/contribute" style={styles.link}>
+        Share a checkout screenshot
+      </Link>
       <Text style={styles.note}>Not affiliated with any platform.</Text>
     </View>
   );
@@ -36,4 +44,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   title: { fontSize: 28, fontWeight: '700' },
   note: { fontSize: 12, opacity: 0.6 },
+  link: { color: '#208AEF', fontSize: 16 },
 });
