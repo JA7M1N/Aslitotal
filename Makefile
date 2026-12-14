@@ -7,7 +7,7 @@ COMPOSE := docker compose $(COMPOSE_FILES)
 UV := uv run --frozen
 PY_TEST_ENV := ENVIRONMENT=test
 
-.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes gen-client
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden gen-client
 
 install: ## Install Python (uv) and JS dependencies
 	uv sync --frozen --all-packages
@@ -33,6 +33,10 @@ seed: ## Seed reference data (idempotent)
 import-pincodes: ## make import-pincodes FILE=path/to/pincodes.csv
 	@test -n "$(FILE)" || (echo "usage: make import-pincodes FILE=path.csv" && exit 1)
 	$(COMPOSE) exec -T api python -m app.location.import_pincodes - < $(FILE)
+
+import-golden: ## make import-golden FILE=services/api/fixtures/golden_sample.csv
+	@test -n "$(FILE)" || (echo "usage: make import-golden FILE=path.csv" && exit 1)
+	$(COMPOSE) exec -T api python -m app.catalog.import_golden - < $(FILE)
 
 test: test-py test-ts
 
