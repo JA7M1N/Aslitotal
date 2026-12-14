@@ -1,0 +1,33 @@
+# Example mapping for a licensed quick-commerce data provider.
+# Copy to provider_mapping.yaml and adjust to the provider's real API contract.
+# The paths and field names below are placeholders, not any provider's documented API.
+platforms:
+  blinkit: blinkit
+  zepto: zepto
+  swiggy_instamart: instamart
+  flipkart_minutes: flipkart_minutes
+  bigbasket_now: bb_now
+  amazon_now: amazon_now
+  jiomart: jiomart
+  dmart_ready: dmart_ready
+search:
+  path: /v1/search
+  params: {query: q, platform: platform, lat: lat, lon: lon}
+item:
+  path: /v1/item
+  params: {ref: id, platform: platform, lat: lat, lon: lon}
+auth_header: X-API-Key
+items_path: data.results
+item_path: data.result
+request_id_header: X-Request-Id
+request_id_path: meta.request_id
+price_unit: rupees
+confidence: 0.85
+fields:
+  platform_ref: id
+  title: name
+  pack_desc: quantity
+  price: price.selling
+  mrp: price.mrp
+  in_stock: in_stock
+  ean: barcode

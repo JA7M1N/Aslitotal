@@ -5,12 +5,14 @@ description = "AsliTotal background jobs (arq)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "asli-core",
+  "aslitotal-api",
   "arq>=0.26",
   "pydantic-settings>=2.6",
 ]
 
 [tool.uv.sources]
 asli-core = { workspace = true }
+aslitotal-api = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]
