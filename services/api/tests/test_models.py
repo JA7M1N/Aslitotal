@@ -351,7 +351,11 @@ async def test_monetisation_and_b2b(db: AsyncSession, base: dict[str, Any]) -> N
         [
             m.AffiliateClick(platform_id=PlatformId.ZEPTO, click_ref="c1"),
             m.AffiliateConversion(
-                network="cuelinks", click_ref="c1", amount_paise=5000, status="ok"
+                network="cuelinks",
+                transaction_id="t1",
+                click_ref="c1",
+                amount_paise=5000,
+                status="ok",
             ),
             m.SponsoredPlacement(
                 brand="Amul",

@@ -521,6 +521,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/affiliate/postback/{network}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Postback
+         * @description Server-to-server conversion callback. Authenticated by shared secret or HMAC.
+         */
+        get: operations["postback_v1_affiliate_postback__network__post"];
+        put?: never;
+        /**
+         * Postback
+         * @description Server-to-server conversion callback. Authenticated by shared secret or HMAC.
+         */
+        post: operations["postback_v1_affiliate_postback__network__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/xray/{verification_id}": {
         parameters: {
             query?: never;
@@ -940,6 +964,112 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/affiliate/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Programs */
+        get: operations["list_programs_v1_admin_affiliate_programs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/affiliate/programs/{platform_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Program */
+        put: operations["put_program_v1_admin_affiliate_programs__platform_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/affiliate/conversions/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Conversions
+         * @description Body: the network's conversion export as CSV (text/csv), columns as in postbacks.
+         */
+        post: operations["import_conversions_v1_admin_affiliate_conversions_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/affiliate/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Affiliate Report */
+        get: operations["affiliate_report_v1_admin_affiliate_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/sponsored": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Placements */
+        get: operations["list_placements_v1_admin_sponsored_get"];
+        put?: never;
+        /** Create Placement */
+        post: operations["create_placement_v1_admin_sponsored_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/sponsored/{placement_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Placement */
+        patch: operations["update_placement_v1_admin_sponsored__placement_id__patch"];
         trace?: never;
     };
 }
@@ -1629,6 +1759,81 @@ export interface components {
             /** Platforms */
             platforms: components["schemas"]["PlatformCoverageOut"][];
         };
+        /** PlacementIn */
+        PlacementIn: {
+            /** Brand */
+            brand: string;
+            /** Product Id */
+            product_id: string;
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "search_top" | "substitute_suggestion";
+            /**
+             * Label Text
+             * @default Sponsored
+             */
+            label_text: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+        };
+        /** PlacementOut */
+        PlacementOut: {
+            /** Brand */
+            brand: string;
+            /** Product Id */
+            product_id: string;
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "search_top" | "substitute_suggestion";
+            /**
+             * Label Text
+             * @default Sponsored
+             */
+            label_text: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+            /** Id */
+            id: string;
+        };
+        /** PlacementPatch */
+        PlacementPatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Ends At */
+            ends_at?: string | null;
+            /** Label Text */
+            label_text?: string | null;
+        };
         /** PlatformCoverageOut */
         PlatformCoverageOut: {
             platform_id: components["schemas"]["PlatformId"];
@@ -1665,6 +1870,15 @@ export interface components {
             confidence: number;
             /** Unit Price Paise */
             unit_price_paise: number;
+        };
+        /** PostbackOut */
+        PostbackOut: {
+            /** Conversion Id */
+            conversion_id: string;
+            /** Duplicate */
+            duplicate: boolean;
+            /** Known Click */
+            known_click: boolean;
         };
         /** PriceRange */
         PriceRange: {
@@ -1730,6 +1944,44 @@ export interface components {
             /** Unit Basis */
             unit_basis: string;
             prices?: components["schemas"]["PriceRange"] | null;
+        };
+        /** ProgramIn */
+        ProgramIn: {
+            /**
+             * Network
+             * @enum {string}
+             */
+            network: "cuelinks" | "earnkaro";
+            /** Active */
+            active: boolean;
+            /** Payout Notes */
+            payout_notes?: string | null;
+            /** Last Checked */
+            last_checked?: string | null;
+        };
+        /** ProgramOut */
+        ProgramOut: {
+            /**
+             * Network
+             * @enum {string}
+             */
+            network: "cuelinks" | "earnkaro";
+            /** Active */
+            active: boolean;
+            /** Payout Notes */
+            payout_notes?: string | null;
+            /** Last Checked */
+            last_checked?: string | null;
+            platform_id: components["schemas"]["PlatformId"];
+            /** Network Configured */
+            network_configured: boolean;
+            /** Updated By */
+            updated_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** ProposedProduct */
         ProposedProduct: {
@@ -1839,6 +2091,14 @@ export interface components {
             rule_versions: string[];
             /** Disclaimer */
             disclaimer: string;
+            /** Affiliate Disclosure */
+            affiliate_disclosure: string;
+            /**
+             * Sponsored
+             * @description Labelled sponsorships. Never part of the ranked options.
+             * @default []
+             */
+            sponsored: components["schemas"]["SponsoredCard"][];
         };
         /** RefreshIn */
         RefreshIn: {
@@ -1970,6 +2230,12 @@ export interface components {
             query: string;
             /** Results */
             results: components["schemas"]["ProductSummary"][];
+            /**
+             * Sponsored
+             * @description At most one labelled sponsorship. Never mixed into results.
+             * @default []
+             */
+            sponsored: components["schemas"]["SponsoredCard"][];
         };
         /** SharedCandidate */
         SharedCandidate: {
@@ -2080,6 +2346,40 @@ export interface components {
             kill_switch: boolean;
             /** Sources */
             sources: components["schemas"]["SourceFlagsOut"][];
+        };
+        /** SponsoredCard */
+        SponsoredCard: {
+            /** Placement Id */
+            placement_id: string;
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "search_top" | "substitute_suggestion";
+            /** Label */
+            label: string;
+            /** Brand */
+            brand: string;
+            product: components["schemas"]["SponsoredProduct"];
+        };
+        /** SponsoredProduct */
+        SponsoredProduct: {
+            /** Id */
+            id: string;
+            /** Brand */
+            brand: string;
+            /** Name */
+            name: string;
+            /** Variant */
+            variant: string | null;
+            /** Net Qty */
+            net_qty: number;
+            /** Unit */
+            unit: string;
+            /** Pack Count */
+            pack_count: number;
+            /** Category */
+            category: string;
         };
         /** SubstituteOut */
         SubstituteOut: {
@@ -3395,6 +3695,68 @@ export interface operations {
             };
         };
     };
+    postback_v1_affiliate_postback__network__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostbackOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    postback_v1_affiliate_postback__network__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                network: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostbackOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_xray_v1_xray__verification_id__get: {
         parameters: {
             query?: never;
@@ -4234,6 +4596,247 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_programs_v1_admin_affiliate_programs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_program_v1_admin_affiliate_programs__platform_id__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                platform_id: components["schemas"]["PlatformId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_conversions_v1_admin_affiliate_conversions_import_post: {
+        parameters: {
+            query: {
+                network: string;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    affiliate_report_v1_admin_affiliate_report_get: {
+        parameters: {
+            query?: {
+                months?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_placements_v1_admin_sponsored_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_placement_v1_admin_sponsored_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlacementIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_placement_v1_admin_sponsored__placement_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                placement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlacementPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlacementOut"];
                 };
             };
             /** @description Validation Error */

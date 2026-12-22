@@ -104,4 +104,7 @@ test("signed-out visitors are sent to the login page", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login$/);
   await expect(page.getByRole("heading", { name: "Admin sign-in" })).toBeVisible();
   await expect(page.getByText("Not affiliated with any platform.")).toBeVisible();
+  await expect(
+    page.getByText("We may earn a commission if you order via our links. This never changes the ranking."),
+  ).toBeVisible();
 });

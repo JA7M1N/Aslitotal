@@ -17,6 +17,7 @@ from redis.asyncio import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.affiliate import sponsored
 from app.catalog.service import USABLE_MATCH, latest_platform_prices
 from app.compare.accuracy import option_badge, platform_badges
 from app.config import get_settings
@@ -53,6 +54,9 @@ from asli_core.optimiser import (
 log = logging.getLogger(__name__)
 
 IST = ZoneInfo("Asia/Kolkata")
+AFFILIATE_DISCLOSURE = (
+    "We may earn a commission if you order via our links. This never changes the ranking."
+)
 DISCLAIMER = (
     "Estimated totals. Fees vary by time, weather and account. Not affiliated with any platform."
 )
@@ -524,6 +528,9 @@ async def run_compare(
         "explanation": computed.explanation,
         "rule_versions": computed.rule_versions,
         "disclaimer": DISCLAIMER,
+        "affiliate_disclosure": AFFILIATE_DISCLOSURE,
+        # Chosen after ranking and kept out of `options` and the compare cache.
+        "sponsored": await sponsored.for_cart(session, products.values(), now),
     }
 
 
@@ -564,6 +571,8 @@ async def load_quote(session: AsyncSession, user_id: str, quote_id: str) -> dict
         "explanation": ctx.get("explanation", []),
         "rule_versions": ctx.get("rule_versions", []),
         "disclaimer": DISCLAIMER,
+        "affiliate_disclosure": AFFILIATE_DISCLOSURE,
+        "sponsored": [],
     }
 
 

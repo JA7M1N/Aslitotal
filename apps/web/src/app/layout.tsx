@@ -11,7 +11,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         {children}
-        <footer>Not affiliated with any platform.</footer>
+        <footer>
+          <p>Not affiliated with any platform.</p>
+          <p>We may earn a commission if you order via our links. This never changes the ranking.</p>
+        </footer>
       </body>
     </html>
   );

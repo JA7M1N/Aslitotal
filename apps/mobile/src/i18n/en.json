@@ -229,7 +229,8 @@
     "excluded_not_available": "None of these items available",
     "excluded_no_fee_rules": "No fee data for this area yet",
     "rank": "#{{rank}}",
-    "verify": "Ordered? Verify your checkout total"
+    "verify": "Ordered? Verify your checkout total",
+    "affiliateDisclosure": "We may earn a commission if you order via our links. This never changes the ranking."
   },
   "checklist": {
     "title": "Add these in {{name}}",
@@ -263,5 +264,9 @@
       "higher": "Checkout was {{amount}} more than we said",
       "lower": "Checkout was {{amount}} less than we said"
     }
+  },
+  "sponsored": {
+    "alternative": "Sponsored alternative",
+    "add": "Add to cart"
   }
 }

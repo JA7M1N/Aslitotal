@@ -5,10 +5,11 @@ from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.affiliate import sponsored
 from app.catalog.service import (
     latest_platform_prices,
     price_summary,
@@ -18,6 +19,7 @@ from app.db.models import PlatformListing, Product
 from app.db.session import get_session
 from app.errors import ApiError
 from app.matching.service import comparable_substitutes
+from app.routers.compare import SponsoredCard
 from asli_core.domain import MatchStatus, PlatformId, Unit
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
@@ -50,6 +52,9 @@ class ProductSummary(BaseModel):
 class SearchResponse(BaseModel):
     query: str
     results: list[ProductSummary]
+    sponsored: list[SponsoredCard] = Field(
+        default=[], description="At most one labelled sponsorship. Never mixed into results."
+    )
 
 
 class ListingOut(BaseModel):
@@ -112,6 +117,7 @@ async def search(
             ProductSummary(**_summary(p), prices=price_summary(prices.get(p.id, [])))  # type: ignore[arg-type]
             for p in products
         ],
+        sponsored=await sponsored.for_search(session, products),  # type: ignore[arg-type]
     )
 
 

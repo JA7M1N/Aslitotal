@@ -229,7 +229,8 @@
     "excluded_not_available": "",
     "excluded_no_fee_rules": "",
     "rank": "",
-    "verify": ""
+    "verify": "",
+    "affiliateDisclosure": ""
   },
   "checklist": {
     "title": "",
@@ -263,5 +264,9 @@
       "higher": "",
       "lower": ""
     }
+  },
+  "sponsored": {
+    "alternative": "",
+    "add": ""
   }
 }
