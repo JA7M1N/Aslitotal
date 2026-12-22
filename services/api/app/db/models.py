@@ -563,12 +563,87 @@ class Alert(Base):
     target_unit_price_paise: Mapped[int | None] = mapped_column(BigInteger)
     target_price_paise: Mapped[int | None] = mapped_column(BigInteger)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Throttle state (Prompt 15): push when the condition becomes true, max once per 24 h.
+    condition_met: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
+    last_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
     __table_args__ = (
         CheckConstraint(
             "target_unit_price_paise IS NOT NULL OR target_price_paise IS NOT NULL",
             name="has_target",
         ),
+        Index("ix_alerts_active", "product_id", "pincode", postgresql_where=text("active")),
     )
+
+
+class PushToken(Base):
+    __tablename__ = "push_tokens"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _fk("users.id", ondelete="CASCADE")
+    token: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
+    platform: Mapped[str] = mapped_column(String(16), nullable=False)  # android | ios
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("ix_push_tokens_user", "user_id"),)
+
+
+class NotificationLog(Base):
+    """One row per push sent; (user, kind, ref) unique keeps scheduled pushes idempotent."""
+
+    __tablename__ = "notification_log"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _fk("users.id", ondelete="CASCADE")
+    kind: Mapped[str] = mapped_column(String(32), nullable=False)  # price_alert | monthly_report
+    ref: Mapped[str] = mapped_column(String(64), nullable=False)
+    sent_at: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("uq_notification_log", "user_id", "kind", "ref", unique=True),)
+
+
+class HouseholdMember(Base):
+    __tablename__ = "household_members"
+    household_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("households.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    role: Mapped[str] = mapped_column(String(16), nullable=False, default="member")
+    joined_at: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("uq_household_members_user", "user_id", unique=True),)
+
+
+class HouseholdInvite(Base):
+    __tablename__ = "household_invites"
+    id: Mapped[str] = _id()
+    household_id: Mapped[str] = _fk("households.id", ondelete="CASCADE")
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    created_by: Mapped[str] = _fk("users.id", ondelete="CASCADE")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_by: Mapped[str | None] = _fk("users.id", nullable=True, ondelete="SET NULL")
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+
+
+class SavingsEntry(Base):
+    """Per-checkout facts behind savings_ledger (which is re-summed from these)."""
+
+    __tablename__ = "savings_entries"
+    verification_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("verifications.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[str] = _fk("users.id", ondelete="CASCADE")
+    month: Mapped[str] = mapped_column(String(7), nullable=False)
+    platform_id: Mapped[PlatformId] = _platform_fk()
+    fees_paid_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    avoidable_fees_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    savings_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    fee_types: Mapped[dict[str, int]] = mapped_column(JSONB, nullable=False, default=dict)
+    baseline_platform: Mapped[str | None] = mapped_column(String(32))
+    baseline_expected_paise: Mapped[int | None] = mapped_column(BigInteger)
+    actual_total_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("ix_savings_entries_user_month", "user_id", "month"),)
 
 
 # --- Monetisation -----------------------------------------------------------------------

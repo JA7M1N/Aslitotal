@@ -34,6 +34,8 @@ async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[
     if redis is not None:
         for listing_id in report.listing_ids:
             await redis.enqueue_job("match_listing", listing_id)
+        if report.status == "parsed" and report.consistency_ok:
+            await redis.enqueue_job("update_savings", verification_id)
         if report.quote_id and report.status == "parsed":
             await redis.enqueue_job("match_verification_to_quote", verification_id)
     return asdict(report)
