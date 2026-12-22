@@ -71,9 +71,9 @@ describe('SearchScreen', () => {
     await fireEvent.press(screen.getByTestId('qty-p-atta-inc'));
     await fireEvent.press(screen.getByTestId('qty-p-maggi-add'));
     expect(screen.getByTestId('qty-p-atta-qty')).toHaveTextContent('2');
-    expect(screen.getByTestId('cart-count')).toHaveTextContent('3 items in cart');
+    expect(screen.getByTestId('cart-count')).toHaveTextContent('3 items in cart · View cart');
     await fireEvent.press(screen.getByTestId('qty-p-maggi-dec'));
-    expect(screen.getByTestId('cart-count')).toHaveTextContent('2 items in cart');
+    expect(screen.getByTestId('cart-count')).toHaveTextContent('2 items in cart · View cart');
     expect(useCart.getState().items).toEqual([
       { productId: 'p-atta', title: 'Aashirvaad Shudh Chakki Atta 5 kg', qty: 2 },
     ]);

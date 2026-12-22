@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
@@ -17,9 +18,14 @@ import { packText, productTitle } from './format';
 type Props = {
   pincode: string | null;
   search?: (q: string, pincode: string | null) => Promise<ProductSummary[]>;
+  onViewCart?: () => void;
 };
 
-export function SearchScreen({ pincode, search = searchProducts }: Props) {
+export function SearchScreen({
+  pincode,
+  search = searchProducts,
+  onViewCart = () => router.push('/cart'),
+}: Props) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const q = useDebouncedValue(text.trim());
@@ -122,9 +128,16 @@ export function SearchScreen({ pincode, search = searchProducts }: Props) {
       />
       <View style={styles.body}>{body}</View>
       {count > 0 ? (
-        <Text style={styles.cart} testID="cart-count" accessibilityLiveRegion="polite">
-          {t('search.cartCount', { count })}
-        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t('search.cartCount', { count })}. ${t('search.viewCart')}`}
+          onPress={onViewCart}
+          testID="view-cart"
+        >
+          <Text style={styles.cart} testID="cart-count" accessibilityLiveRegion="polite">
+            {t('search.cartCount', { count })} · {t('search.viewCart')}
+          </Text>
+        </Pressable>
       ) : null}
     </View>
   );

@@ -139,3 +139,49 @@ export async function saveMemberships(memberships: Membership[]): Promise<void> 
   });
   unwrap(r);
 }
+
+export type CompareBody = Schemas['CompareIn'];
+export type QuoteOut = Schemas['QuoteOut'];
+
+export async function compareCart(body: CompareBody): Promise<QuoteOut> {
+  return unwrap(await api.POST('/v1/compare', { body }));
+}
+
+export async function getQuote(quoteId: string): Promise<QuoteOut> {
+  return unwrap(
+    await api.GET('/v1/quotes/{quote_id}', { params: { path: { quote_id: quoteId } } }),
+  );
+}
+
+export async function clickOut(
+  quoteOptionId: string,
+  platformId: Schemas['ClickIn']['platform_id'],
+): Promise<{ url: string; click_ref: string }> {
+  return unwrap(
+    await api.POST('/v1/affiliate/click', {
+      body: { quote_option_id: quoteOptionId, platform_id: platformId },
+    }),
+  );
+}
+
+export type CartItemIn = { product_id: string; qty: number };
+
+/** Save (or update) the cart on the server as a regular basket. Returns the cart id. */
+export async function saveRegularCart(
+  cartId: string | null,
+  pincode: string,
+  items: CartItemIn[],
+  isRegular: boolean,
+): Promise<string> {
+  if (cartId) {
+    const r = await api.PATCH('/v1/carts/{cart_id}', {
+      params: { path: { cart_id: cartId } },
+      body: { pincode, items, is_regular: isRegular },
+    });
+    if (r.response.status !== 404) return unwrap(r).id;
+  }
+  const r = await api.POST('/v1/carts', {
+    body: { pincode, items, is_regular: isRegular, name: 'Regular basket' },
+  });
+  return unwrap(r).id;
+}

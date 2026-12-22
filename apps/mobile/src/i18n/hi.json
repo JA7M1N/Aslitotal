@@ -71,7 +71,8 @@
     "unitRange": "",
     "onApps": "",
     "cartCount_one": "",
-    "cartCount_other": ""
+    "cartCount_other": "",
+    "viewCart": ""
   },
   "xray": {
     "title": "",
@@ -91,5 +92,67 @@
     "apiChecking": "",
     "apiOk": "",
     "apiDown": ""
+  },
+  "cart": {
+    "title": "",
+    "empty": "",
+    "regular": "",
+    "regularSaved": "",
+    "regularFailed": "",
+    "now": "",
+    "lateNight": "",
+    "rain": "",
+    "rainYes": "",
+    "rainNo": "",
+    "rainUnknown": "",
+    "compare": "",
+    "comparing": "",
+    "noPincode": "",
+    "compareFailed": "",
+    "rateLimited": "",
+    "remove": ""
+  },
+  "results": {
+    "title": "",
+    "cheapest": "",
+    "split": "",
+    "splitSaves": "",
+    "range": "",
+    "confidence_high": "",
+    "confidence_medium": "",
+    "confidence_low": "",
+    "verified": "",
+    "notVerified": "",
+    "seenNow": "",
+    "seenMinutes": "",
+    "seenHours": "",
+    "expand": "",
+    "collapse": "",
+    "subtotal": "",
+    "estimated": "",
+    "missingAllowance": "",
+    "total": "",
+    "items": "",
+    "notAvailable": "",
+    "open": "",
+    "excludedTitle": "",
+    "excluded_below_min_order": "",
+    "excluded_not_available": "",
+    "excluded_no_fee_rules": "",
+    "rank": ""
+  },
+  "checklist": {
+    "title": "",
+    "body": "",
+    "copy": "",
+    "copied": "",
+    "open": "",
+    "cancel": "",
+    "openFailed": ""
+  },
+  "nudge": {
+    "returnTitle": "",
+    "returnAction": "",
+    "dismiss": ""
   }
 }

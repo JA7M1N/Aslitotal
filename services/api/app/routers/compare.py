@@ -46,7 +46,7 @@ class CompareIn(BaseModel):
         return self
 
 
-class FeeLineOut(BaseModel):
+class QuoteFeeLine(BaseModel):
     platform_id: str
     fee_id: str
     label: str
@@ -74,6 +74,23 @@ class SubstitutedItem(BaseModel):
     platform_id: str
     substitute_product_id: str | None
     substitute_title: str | None
+    substitute_unit_price_paise: int | None = None
+    substitute_unit_basis: str | None = None
+
+
+class OptionLine(BaseModel):
+    """An item to add in one app; a substitute is a similar item, never identical."""
+
+    platform_id: str
+    product_id: str
+    title: str
+    qty: int
+    unit_price_paise: int = Field(description="price of one pack")
+    line_total_paise: int
+    substitute_product_id: str | None = None
+    substitute_title: str | None = None
+    substitute_unit_price_paise: int | None = None
+    substitute_unit_basis: str | None = None
 
 
 class OptionOut(BaseModel):
@@ -83,7 +100,7 @@ class OptionOut(BaseModel):
     rank: int | None = Field(description="null when the option is excluded")
     excluded_reason: str | None
     subtotal_paise: int
-    fee_lines: list[FeeLineOut]
+    fee_lines: list[QuoteFeeLine]
     missing_penalty_paise: int
     total_min: int
     total_expected: int
@@ -94,6 +111,7 @@ class OptionOut(BaseModel):
     missing: list[MissingItem]
     substituted: list[SubstitutedItem]
     assignment: dict[str, list[str]]
+    lines: list[OptionLine] = Field(default_factory=list)
     nudges: list[str]
     explanation: list[str]
     rule_versions: list[str]

@@ -1,0 +1,116 @@
+import { useEffect, useState } from 'react';
+import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { colors } from '@/components/theme';
+import { track } from '@/lib/analytics';
+import { clickOut } from '@/lib/api';
+import { rupees } from '@/lib/money';
+import { useActivity } from '@/state/activity';
+
+import { ChecklistSheet } from './ChecklistSheet';
+import { OptionCard } from './OptionCard';
+import { optionName, orderOptions, splitSaving } from './logic';
+import type { Quote, QuoteOption } from './types';
+
+type Props = {
+  quote: Quote;
+  now?: Date;
+  click?: (optionId: string, platform: string) => Promise<{ url: string }>;
+  openUrl?: (url: string) => Promise<unknown>;
+};
+
+export function ResultsScreen({
+  quote,
+  now = new Date(),
+  click = (id, p) => clickOut(id, p as never),
+  openUrl = (url) => Linking.openURL(url),
+}: Props) {
+  const { t } = useTranslation();
+  const [sheet, setSheet] = useState<{ option: QuoteOption; platform: string } | null>(null);
+  const recordClickOut = useActivity((s) => s.recordClickOut);
+  const { singles, splits, excluded } = orderOptions(quote);
+
+  useEffect(() => {
+    track('compare_viewed', {
+      options: quote.options.length,
+      has_split: splits.length > 0,
+    });
+  }, [quote.quote_id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function open(option: QuoteOption, platform: string) {
+    const { url } = await click(option.option_id, platform);
+    track('deeplink_clicked', { platform, kind: option.kind, rank: option.rank ?? 0 });
+    recordClickOut(platform);
+    setSheet(null);
+    await openUrl(url);
+  }
+
+  return (
+    <View style={styles.flex}>
+      <ScrollView contentContainerStyle={styles.container} testID="results">
+        {quote.explanation.map((line) => (
+          <Text key={line} style={styles.summary}>
+            {line}
+          </Text>
+        ))}
+        {singles.map((o) => (
+          <OptionCard
+            key={o.option_id}
+            option={o}
+            now={now}
+            onOpen={(opt, p) => setSheet({ option: opt, platform: p })}
+          />
+        ))}
+        {splits.map((o) => {
+          const saving = splitSaving(quote, o);
+          return (
+            <OptionCard
+              key={o.option_id}
+              option={o}
+              now={now}
+              highlight={`${t('results.split')}${
+                saving != null && saving > 0
+                  ? ` · ${t('results.splitSaves', { amount: rupees(saving) })}`
+                  : ''
+              }`}
+              onOpen={(opt, p) => setSheet({ option: opt, platform: p })}
+            />
+          );
+        })}
+        {excluded.length ? (
+          <View style={styles.excluded}>
+            <Text style={styles.section}>{t('results.excludedTitle')}</Text>
+            {excluded.map((o) => (
+              <Text key={o.option_id} style={styles.muted} testID={`excluded-${o.platforms[0]}`}>
+                {optionName(o)}:{' '}
+                {t(`results.excluded_${o.excluded_reason}`, {
+                  defaultValue: o.excluded_reason ?? '',
+                })}
+              </Text>
+            ))}
+          </View>
+        ) : null}
+        <Text style={styles.disclaimer} testID="disclaimer">
+          {quote.disclaimer}
+        </Text>
+      </ScrollView>
+      <ChecklistSheet
+        option={sheet?.option ?? null}
+        platform={sheet?.platform ?? null}
+        onOpen={open}
+        onClose={() => setSheet(null)}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  container: { padding: 16, gap: 12 },
+  summary: { fontSize: 15, color: colors.text },
+  section: { fontSize: 15, fontWeight: '600', color: colors.text },
+  excluded: { gap: 4, marginTop: 8 },
+  muted: { fontSize: 14, color: colors.muted },
+  disclaimer: { fontSize: 12, color: colors.muted, marginTop: 12, textAlign: 'center' },
+});
