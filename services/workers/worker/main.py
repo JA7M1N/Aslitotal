@@ -7,6 +7,7 @@ from arq.connections import RedisSettings
 
 from worker.config import get_config
 from worker.jobs_accuracy import compute_accuracy_stats, match_verification_to_quote
+from worker.jobs_b2b import build_b2b_daily, build_b2b_export, build_fee_index_monthly
 from worker.jobs_fees import detect_fee_drift
 from worker.jobs_ingest import parse_verification, purge_images
 from worker.jobs_matching import match_listing, rebuild_embeddings
@@ -33,6 +34,9 @@ class WorkerSettings:
         update_savings,
         evaluate_alerts,
         monthly_report,
+        build_b2b_daily,
+        build_fee_index_monthly,
+        build_b2b_export,
     ]
     # 03:30 IST daily = 22:00 UTC
     cron_jobs: ClassVar[list[Any]] = [
@@ -42,6 +46,10 @@ class WorkerSettings:
         cron(evaluate_alerts, minute=5, run_at_startup=False),  # hourly
         # 1st of the month, 09:00 IST = 03:30 UTC
         cron(monthly_report, day=1, hour=3, minute=30, run_at_startup=False),
+        # 03:00 IST daily = 21:30 UTC (aggregates the previous IST day)
+        cron(build_b2b_daily, hour=21, minute=30, run_at_startup=False),
+        # 2nd of the month, 04:00 IST = 22:30 UTC on the 1st
+        cron(build_fee_index_monthly, day=1, hour=22, minute=30, run_at_startup=False),
     ]
     redis_settings = RedisSettings.from_dsn(get_config().redis_url)
     max_jobs = 10
