@@ -45,7 +45,13 @@ async def run(pincode: str, days: int) -> None:
                 if state is False:
                     await session.flush()
                     session.add(
-                        Consent(user_id=u.id, purpose="b2b_aggregate", version="v1", granted=False)
+                        Consent(
+                            user_id=u.id,
+                            purpose="b2b_aggregate",
+                            version="v1",
+                            granted=False,
+                            ts=datetime.now(UTC) + timedelta(seconds=1),
+                        )
                     )
             users.append((str(u.id), state))
         listings = list(

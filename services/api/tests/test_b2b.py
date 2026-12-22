@@ -94,7 +94,15 @@ async def test_eligibility_view_respects_consent_and_mock_switch(priced: AsyncSe
     granted = await _user(db, 1, True)
     never = await _user(db, 2, None)
     revoked = await _user(db, 3, True)
-    db.add(m.Consent(user_id=revoked, purpose="b2b_aggregate", version="v1", granted=False))
+    db.add(
+        m.Consent(
+            user_id=revoked,
+            purpose="b2b_aggregate",
+            version="v1",
+            granted=False,
+            ts=datetime.now(UTC) + timedelta(seconds=5),
+        )
+    )
     await db.flush()
     for u in (granted, never, revoked):
         await _contribute(db, lst, u, 5000, now)
