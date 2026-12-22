@@ -34,9 +34,20 @@ class Settings(BaseSettings):
     image_retention_days: int = 7
     upload_url_ttl_seconds: int = 900
     contributor_default_reputation: float = 0.5
-    parser_llm_fallback: bool = False
+    parser_llm_fallback: bool = False  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
     # Fee rules (Prompt 8): publish new packages/fee-rules configs when the API starts.
-    load_fee_rules_on_startup: bool = True  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
+    load_fee_rules_on_startup: bool = True
+
+    # Auth (Prompt 10): Google ID token -> our JWTs. JWT_SECRET must be set outside local/test.
+    jwt_secret: str = "dev-only-insecure-secret-change-me-0123456789"
+    jwt_access_ttl_minutes: int = 15
+    jwt_refresh_ttl_days: int = 30
+    google_client_ids: list[str] = []  # OAuth client ids (Android + web) accepted as audience
+
+    # Compare (Prompt 10)
+    compare_rate_limit_per_min: int = 30
+    compare_cache_seconds: int = 300
+    compare_refresh_wait_seconds: float = 1.5
 
 
 @lru_cache

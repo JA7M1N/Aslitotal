@@ -73,6 +73,8 @@ def explain_split_decision(
         ]
     if note and note.startswith("split_saving_too_small"):
         _, saving_s, needed_s = note.split(":")
+        if int(saving_s) <= 0:
+            return ["A 2-app split would not be cheaper than one app."]
         return [
             f"A 2-app split would save only {rupees(max(0, int(saving_s)))} "
             f"(needs at least {rupees(int(needed_s))}), so it is not shown."

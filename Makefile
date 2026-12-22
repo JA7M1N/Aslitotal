@@ -7,7 +7,7 @@ COMPOSE := docker compose $(COMPOSE_FILES)
 UV := uv run --frozen
 PY_TEST_ENV := ENVIRONMENT=test
 
-.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices storage-init eval-matching rebuild-embeddings gen-client
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices storage-init eval-matching rebuild-embeddings gen-client load-compare
 
 install: ## Install Python (uv) and JS dependencies
 	uv sync --frozen --all-packages
@@ -79,6 +79,9 @@ fmt:
 	$(UV) ruff check --fix .
 	$(UV) ruff format .
 	npx --yes prettier@3 --write "apps/web/src/**/*.{ts,tsx,css}" "apps/mobile/{src,__tests__}/**/*.{ts,tsx}" "packages/shared-ts/src/index.ts"
+
+load-compare: ## Locust load test of POST /v1/compare (20 users, 60 s) against localhost:8000
+	uvx locust -f infra/load/compare.py --host http://localhost:8000 --headless -u 20 -r 5 -t 60s
 
 gen-client: ## Regenerate the TS client from the running API's OpenAPI schema
 	cd packages/shared-ts && npm run generate && npm run typecheck

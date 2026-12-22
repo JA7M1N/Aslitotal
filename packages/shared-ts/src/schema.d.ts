@@ -106,10 +106,517 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/catalog/products/{product_id}/substitutes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Product Substitutes
+         * @description Same-category items at one platform, cheapest per 100 g/ml/pc first. Never identical.
+         */
+        get: operations["product_substitutes_v1_catalog_products__product_id__substitutes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Consents */
+        get: operations["list_consents_v1_consents_get"];
+        put?: never;
+        /** Record Consent */
+        post: operations["record_consent_v1_consents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingest/image-upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Image Upload Url
+         * @description Presigned PUT for the optional screenshot. Deleted after 7 days (lifecycle + purge job).
+         */
+        post: operations["image_upload_url_v1_ingest_image_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingest/screenshot-text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Screenshot Text */
+        post: operations["screenshot_text_v1_ingest_screenshot_text_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingest/verifications/{verification_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Verification */
+        get: operations["get_verification_v1_ingest_verifications__verification_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/matching/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Review Queue */
+        get: operations["review_queue_v1_admin_matching_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/matching/{listing_id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Listing */
+        post: operations["decide_listing_v1_admin_matching__listing_id__decide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/matching/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report */
+        post: operations["report_v1_matching_report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Rule Sets */
+        get: operations["list_rule_sets_v1_admin_fee_rules_get"];
+        put?: never;
+        /**
+         * Create Rule Set
+         * @description Create a draft from a config document (validated against fee_rules.schema.json).
+         */
+        post: operations["create_rule_set_v1_admin_fee_rules_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules/{rule_set_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Rule Set */
+        get: operations["get_rule_set_v1_admin_fee_rules__rule_set_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules/{rule_set_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Rule Set */
+        post: operations["publish_rule_set_v1_admin_fee_rules__rule_set_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-drift-alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Drift Alerts */
+        get: operations["drift_alerts_v1_admin_fee_drift_alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/fees/estimate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Estimate */
+        get: operations["estimate_v1_fees_estimate_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Device Session
+         * @description Anonymous session for an app install; can be upgraded with /auth/google later.
+         */
+        post: operations["device_session_v1_auth_device_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Google Sign In */
+        post: operations["google_sign_in_v1_auth_google_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refresh */
+        post: operations["refresh_v1_auth_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/memberships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Memberships */
+        get: operations["get_memberships_v1_me_memberships_get"];
+        /**
+         * Put Memberships
+         * @description Replace the user's memberships with this list (an empty list clears them).
+         */
+        put: operations["put_memberships_v1_me_memberships_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/carts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Carts */
+        get: operations["list_carts_v1_carts_get"];
+        put?: never;
+        /** Create Cart */
+        post: operations["create_cart_v1_carts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/carts/{cart_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Cart */
+        delete: operations["delete_cart_v1_carts__cart_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Cart */
+        patch: operations["update_cart_v1_carts__cart_id__patch"];
+        trace?: never;
+    };
+    "/v1/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compare Cart */
+        post: operations["compare_cart_v1_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/quotes/{quote_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Quote */
+        get: operations["get_quote_v1_quotes__quote_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccuracyBadge */
+        AccuracyBadge: {
+            /** Verified */
+            verified: boolean;
+            /** Pct Within 10 */
+            pct_within_10: number | null;
+            /** N */
+            n: number;
+        };
+        /** Block */
+        Block: {
+            /** Text */
+            text: string;
+            /**
+             * Bbox
+             * @default [
+             *       0,
+             *       0,
+             *       0,
+             *       0
+             *     ]
+             */
+            bbox: [
+                number,
+                number,
+                number,
+                number
+            ];
+        };
+        /** CartIn */
+        CartIn: {
+            /** Pincode */
+            pincode: string;
+            /** Name */
+            name?: string | null;
+            /**
+             * Is Regular
+             * @default false
+             */
+            is_regular: boolean;
+            /** Items */
+            items?: components["schemas"]["ItemIn"][];
+        };
+        /** CartOut */
+        CartOut: {
+            /** Id */
+            id: string;
+            /** Pincode */
+            pincode: string;
+            /** Name */
+            name: string | null;
+            /** Is Regular */
+            is_regular: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
+        };
+        /** CartPatch */
+        CartPatch: {
+            /** Pincode */
+            pincode?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Is Regular */
+            is_regular?: boolean | null;
+            /** Items */
+            items?: components["schemas"]["ItemIn"][] | null;
+        };
+        /** CompareIn */
+        CompareIn: {
+            /** Cart Id */
+            cart_id?: string | null;
+            /** Items */
+            items?: components["schemas"]["CompareItem"][] | null;
+            /** Pincode */
+            pincode: string;
+            /**
+             * Local Time
+             * @description HH:MM, IST
+             */
+            local_time?: string | null;
+            conditions?: components["schemas"]["Conditions"] | null;
+            /**
+             * Include Split
+             * @default true
+             */
+            include_split: boolean;
+        };
+        /** CompareItem */
+        CompareItem: {
+            /** Product Id */
+            product_id: string;
+            /** Qty */
+            qty: number;
+        };
+        /** Conditions */
+        Conditions: {
+            /** Rain */
+            rain?: boolean | null;
+        };
+        /** ConsentIn */
+        ConsentIn: {
+            purpose: components["schemas"]["ConsentPurpose"];
+            /** Version */
+            version: string;
+            /** Granted */
+            granted: boolean;
+        };
+        /** ConsentOut */
+        ConsentOut: {
+            purpose: components["schemas"]["ConsentPurpose"];
+            /** Version */
+            version: string;
+            /** Granted */
+            granted: boolean;
+            /**
+             * Ts
+             * Format: date-time
+             */
+            ts: string;
+        };
+        /**
+         * ConsentPurpose
+         * @enum {string}
+         */
+        ConsentPurpose: "contribute_prices" | "b2b_aggregate" | "analytics" | "marketing";
         /** CoverageRow */
         CoverageRow: {
             platform_id: components["schemas"]["PlatformId"];
@@ -139,6 +646,90 @@ export interface components {
             /** Upserted */
             upserted: number;
         };
+        /** DecideIn */
+        DecideIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "confirm" | "reject" | "reassign";
+            /** Product Id */
+            product_id?: string | null;
+        };
+        /** DecideOut */
+        DecideOut: {
+            /** Listing Id */
+            listing_id: string;
+            match_status: components["schemas"]["MatchStatus"];
+            /** Product Id */
+            product_id: string | null;
+        };
+        /** DeviceIn */
+        DeviceIn: {
+            /** Device Id */
+            device_id: string;
+        };
+        /** DriftAlertOut */
+        DriftAlertOut: {
+            /** Id */
+            id: string;
+            platform_id: components["schemas"]["PlatformId"];
+            /** City */
+            city: string;
+            /** Fee Type */
+            fee_type: string;
+            /** Sample Count */
+            sample_count: number;
+            /** Outside Count */
+            outside_count: number;
+            /** Example Ids */
+            example_ids: string[];
+            /** Rule Set Version */
+            rule_set_version: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** FeeEstimateOut */
+        FeeEstimateOut: {
+            platform_id: components["schemas"]["PlatformId"];
+            /** Rule Set Version */
+            rule_set_version: string;
+            /** Rule Set Id */
+            rule_set_id: string | null;
+            /** Lines */
+            lines: components["schemas"]["app__routers__fees__FeeLineOut"][];
+            /** Total Min */
+            total_min: number;
+            /** Total Expected */
+            total_expected: number;
+            /** Total Max */
+            total_max: number;
+            /** Meets Min Order */
+            meets_min_order: boolean;
+            /** Min Order Paise */
+            min_order_paise: number;
+            /** Threshold Gap Paise */
+            threshold_gap_paise: {
+                [key: string]: number;
+            };
+            /** Pickup Available */
+            pickup_available: boolean;
+        };
+        /**
+         * FeeRuleStatus
+         * @enum {string}
+         */
+        FeeRuleStatus: "draft" | "active" | "retired";
+        /** GoogleIn */
+        GoogleIn: {
+            /** Id Token */
+            id_token: string;
+            /** Device Id */
+            device_id?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -152,6 +743,22 @@ export interface components {
             db: boolean;
             /** Redis */
             redis: boolean;
+        };
+        /** ItemIn */
+        ItemIn: {
+            /** Product Id */
+            product_id: string;
+            /** Qty */
+            qty: number;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /** Product Id */
+            product_id: string;
+            /** Qty */
+            qty: number;
+            /** Title */
+            title: string;
         };
         /** ListingOut */
         ListingOut: {
@@ -169,6 +776,85 @@ export interface components {
          * @enum {string}
          */
         MatchStatus: "auto" | "review" | "confirmed" | "rejected" | "none";
+        /**
+         * Membership
+         * @enum {string}
+         */
+        Membership: "zepto_club" | "swiggy_one" | "amazon_prime" | "other";
+        /** MembershipItem */
+        MembershipItem: {
+            membership: components["schemas"]["Membership"];
+            platform_id?: components["schemas"]["PlatformId"] | null;
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+        };
+        /** MembershipsIn */
+        MembershipsIn: {
+            /** Memberships */
+            memberships: components["schemas"]["MembershipItem"][];
+        };
+        /** MembershipsOut */
+        MembershipsOut: {
+            /** Memberships */
+            memberships: components["schemas"]["MembershipItem"][];
+        };
+        /** MissingItem */
+        MissingItem: {
+            /** Product Id */
+            product_id: string;
+            /** Title */
+            title: string;
+        };
+        /** OptionOut */
+        OptionOut: {
+            /** Option Id */
+            option_id: string;
+            /** Kind */
+            kind: string;
+            /** Platforms */
+            platforms: string[];
+            /**
+             * Rank
+             * @description null when the option is excluded
+             */
+            rank: number | null;
+            /** Excluded Reason */
+            excluded_reason: string | null;
+            /** Subtotal Paise */
+            subtotal_paise: number;
+            /** Fee Lines */
+            fee_lines: components["schemas"]["app__routers__compare__FeeLineOut"][];
+            /** Missing Penalty Paise */
+            missing_penalty_paise: number;
+            /** Total Min */
+            total_min: number;
+            /** Total Expected */
+            total_expected: number;
+            /** Total Max */
+            total_max: number;
+            /** Confidence */
+            confidence: number;
+            accuracy_badge: components["schemas"]["AccuracyBadge"];
+            /** Last Observed At */
+            last_observed_at: string | null;
+            /** Missing */
+            missing: components["schemas"]["MissingItem"][];
+            /** Substituted */
+            substituted: components["schemas"]["SubstitutedItem"][];
+            /** Assignment */
+            assignment: {
+                [key: string]: string[];
+            };
+            /** Nudges */
+            nudges: string[];
+            /** Explanation */
+            explanation: string[];
+            /** Rule Versions */
+            rule_versions: string[];
+        };
         /** PincodeDetails */
         PincodeDetails: {
             /** Pincode */
@@ -284,6 +970,65 @@ export interface components {
             unit_basis: string;
             prices?: components["schemas"]["PriceRange"] | null;
         };
+        /** ProposedProduct */
+        ProposedProduct: {
+            /** Id */
+            id: string;
+            /** Brand */
+            brand: string;
+            /** Name */
+            name: string;
+            /** Variant */
+            variant: string | null;
+            /** Net Qty */
+            net_qty: number;
+            /** Unit */
+            unit: string;
+            /** Pack Count */
+            pack_count: number;
+        };
+        /** QuoteOut */
+        QuoteOut: {
+            /** Quote Id */
+            quote_id: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Pincode */
+            pincode: string;
+            /** Local Time */
+            local_time: string | null;
+            /** Options */
+            options: components["schemas"]["OptionOut"][];
+            /** Explanation */
+            explanation: string[];
+            /** Rule Versions */
+            rule_versions: string[];
+            /** Disclaimer */
+            disclaimer: string;
+        };
+        /** RefreshIn */
+        RefreshIn: {
+            /** Refresh Token */
+            refresh_token: string;
+        };
+        /** ReportIn */
+        ReportIn: {
+            /** Listing Id */
+            listing_id?: string | null;
+            /** Product Id */
+            product_id?: string | null;
+            platform_id: components["schemas"]["PlatformId"];
+            /** Reason */
+            reason: string;
+        };
+        /** ReportOut */
+        ReportOut: {
+            /** Moved To Review */
+            moved_to_review: number;
+        };
         /** ResolveResponse */
         ResolveResponse: {
             /** Pincode */
@@ -295,6 +1040,69 @@ export interface components {
             /** Distance Km */
             distance_km: number;
         };
+        /** ReviewItem */
+        ReviewItem: {
+            /** Listing Id */
+            listing_id: string;
+            platform_id: components["schemas"]["PlatformId"];
+            /** Platform Title */
+            platform_title: string;
+            /** Pack Desc */
+            pack_desc: string | null;
+            /** Match Score */
+            match_score: number | null;
+            proposed: components["schemas"]["ProposedProduct"] | null;
+        };
+        /** ReviewPage */
+        ReviewPage: {
+            /** Items */
+            items: components["schemas"]["ReviewItem"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** RuleSetOut */
+        RuleSetOut: {
+            /** Id */
+            id: string;
+            platform_id: components["schemas"]["PlatformId"];
+            /** Version */
+            version: string;
+            /** Scope City */
+            scope_city: string;
+            /** Scope Pincodes */
+            scope_pincodes: string[];
+            status: components["schemas"]["FeeRuleStatus"];
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            /** Effective To */
+            effective_to: string | null;
+            /** Author */
+            author: string;
+            /** Source Note */
+            source_note: string | null;
+        };
+        /** ScreenshotTextIn */
+        ScreenshotTextIn: {
+            platform_hint?: components["schemas"]["PlatformId"] | null;
+            /**
+             * Captured At
+             * Format: date-time
+             */
+            captured_at: string;
+            /** Pincode */
+            pincode: string;
+            /** Blocks */
+            blocks: components["schemas"]["Block"][];
+            /** Image Upload Id */
+            image_upload_id?: string | null;
+        };
         /** SearchResponse */
         SearchResponse: {
             /** Query */
@@ -302,11 +1110,87 @@ export interface components {
             /** Results */
             results: components["schemas"]["ProductSummary"][];
         };
+        /** SubstituteOut */
+        SubstituteOut: {
+            /** Product Id */
+            product_id: string;
+            /** Brand */
+            brand: string;
+            /** Name */
+            name: string;
+            /** Variant */
+            variant: string | null;
+            /** Net Qty */
+            net_qty: number;
+            unit: components["schemas"]["Unit"];
+            /** Pack Count */
+            pack_count: number;
+            /** Price Paise */
+            price_paise: number;
+            /** Unit Price Paise */
+            unit_price_paise: number;
+            /**
+             * Is Identical
+             * @default false
+             */
+            is_identical: boolean;
+        };
+        /** SubstitutedItem */
+        SubstitutedItem: {
+            /** Product Id */
+            product_id: string;
+            /** Title */
+            title: string;
+            /** Platform Id */
+            platform_id: string;
+            /** Substitute Product Id */
+            substitute_product_id: string | null;
+            /** Substitute Title */
+            substitute_title: string | null;
+        };
+        /** TokenOut */
+        TokenOut: {
+            /** Access Token */
+            access_token: string;
+            /** Refresh Token */
+            refresh_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             */
+            token_type: string;
+            /** Expires In */
+            expires_in: number;
+            /** User Id */
+            user_id: string;
+            /** Auth Provider */
+            auth_provider: string;
+        };
         /**
          * Unit
          * @enum {string}
          */
         Unit: "g" | "ml" | "pcs";
+        /** UploadUrlOut */
+        UploadUrlOut: {
+            /** Upload Id */
+            upload_id: string;
+            /** Url */
+            url: string;
+            /**
+             * Method
+             * @default PUT
+             */
+            method: string;
+            /** Headers */
+            headers: {
+                [key: string]: string;
+            };
+            /** Expires In */
+            expires_in: number;
+            /** Retention Days */
+            retention_days: number;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -319,6 +1203,69 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VerificationCreated */
+        VerificationCreated: {
+            /** Verification Id */
+            verification_id: string;
+        };
+        /** VerificationOut */
+        VerificationOut: {
+            /** Verification Id */
+            verification_id: string;
+            status: components["schemas"]["VerificationStatus"];
+            platform_id: components["schemas"]["PlatformId"] | null;
+            /** Parsed */
+            parsed: {
+                [key: string]: unknown;
+            } | null;
+            /** Parse Confidence */
+            parse_confidence: number | null;
+            /** Needs Review */
+            needs_review: boolean;
+        };
+        /**
+         * VerificationStatus
+         * @enum {string}
+         */
+        VerificationStatus: "pending" | "parsed" | "matched" | "rejected";
+        /** FeeLineOut */
+        app__routers__compare__FeeLineOut: {
+            /** Platform Id */
+            platform_id: string;
+            /** Fee Id */
+            fee_id: string;
+            /** Label */
+            label: string;
+            /** Min */
+            min: number;
+            /** Expected */
+            expected: number;
+            /** Max */
+            max: number;
+            /** Assumed */
+            assumed: boolean;
+            /** Reason */
+            reason: string;
+        };
+        /** FeeLineOut */
+        app__routers__fees__FeeLineOut: {
+            /** Fee Id */
+            fee_id: string;
+            /** Label */
+            label: string;
+            /** Category */
+            category: string;
+            /** Min */
+            min: number;
+            /** Expected */
+            expected: number;
+            /** Max */
+            max: number;
+            /** Reason */
+            reason: string;
+            /** Assumed */
+            assumed: boolean;
         };
     };
     responses: never;
@@ -500,6 +1447,901 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    product_substitutes_v1_catalog_products__product_id__substitutes_get: {
+        parameters: {
+            query: {
+                platform: components["schemas"]["PlatformId"];
+                pincode: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubstituteOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_consents_v1_consents_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_consent_v1_consents_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    image_upload_url_v1_ingest_image_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadUrlOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    screenshot_text_v1_ingest_screenshot_text_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScreenshotTextIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationCreated"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_verification_v1_ingest_verifications__verification_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                verification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_queue_v1_admin_matching_review_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                platform?: components["schemas"]["PlatformId"] | null;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_listing_v1_admin_matching__listing_id__decide_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DecideOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_v1_matching_report_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_rule_sets_v1_admin_fee_rules_get: {
+        parameters: {
+            query?: {
+                platform?: components["schemas"]["PlatformId"] | null;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleSetOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_rule_set_v1_admin_fee_rules_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleSetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_rule_set_v1_admin_fee_rules__rule_set_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                rule_set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publish_rule_set_v1_admin_fee_rules__rule_set_id__publish_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                rule_set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleSetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drift_alerts_v1_admin_fee_drift_alerts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriftAlertOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    estimate_v1_fees_estimate_get: {
+        parameters: {
+            query: {
+                platform: components["schemas"]["PlatformId"];
+                pincode: string;
+                subtotal_paise: number;
+                local_time?: string | null;
+                conditions?: string[];
+                conditions_unknown?: boolean;
+                memberships?: string[];
+                user_flags?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeeEstimateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    device_session_v1_auth_device_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    google_sign_in_v1_auth_google_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoogleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_v1_auth_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_memberships_v1_me_memberships_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_memberships_v1_me_memberships_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MembershipsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_carts_v1_carts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CartOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_cart_v1_carts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CartIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_cart_v1_carts__cart_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                cart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_cart_v1_carts__cart_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                cart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CartPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    compare_cart_v1_compare_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_quote_v1_quotes__quote_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuoteOut"];
                 };
             };
             /** @description Validation Error */
