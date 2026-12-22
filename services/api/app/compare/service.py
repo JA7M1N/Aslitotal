@@ -33,7 +33,7 @@ from app.db.models import (
 )
 from app.db.repo.prices import latest_prices
 from app.errors import ApiError
-from app.fees.store import get_active_rule_set
+from app.fees.store import FEES_EPOCH_KEY, get_active_rule_set
 from app.jobs import JobQueue
 from app.matching.service import to_ref
 from asli_core.domain import CoverageStatus, PlatformId, QuoteOptionKind
@@ -104,10 +104,13 @@ async def resolve_items(
     return list(merged.items())
 
 
-def _cache_key(req: CompareRequest, local_time: time, memberships: frozenset[str]) -> str:
+def _cache_key(
+    req: CompareRequest, local_time: time, memberships: frozenset[str], fees_epoch: str = "0"
+) -> str:
     bucket = (local_time.hour * 60 + local_time.minute) // 15
     raw = json.dumps(
         {
+            "fees_epoch": fees_epoch,  # bumped on every fee rule publish/rollback
             "items": sorted(req.items),
             "pincode": req.pincode,
             "bucket": bucket,
@@ -449,7 +452,8 @@ async def run_compare(
         memberships=memberships,
     )
 
-    key = _cache_key(req, local_time, memberships)
+    epoch = (await redis.get(FEES_EPOCH_KEY)) if redis is not None else None
+    key = _cache_key(req, local_time, memberships, str(epoch or "0"))
     computed: Computed | None = None
     cache_hit = False
     if redis is not None:

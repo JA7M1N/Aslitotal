@@ -40,6 +40,7 @@ export function ResultsScreen({
       options: quote.options.length,
       has_split: splits.length > 0,
     });
+    if (splits.length > 0) track('split_shown', { platforms: splits[0].platforms.join('+') });
   }, [quote.quote_id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function open(option: QuoteOption, platform: string) {

@@ -10,7 +10,6 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.catalog.import_golden import import_golden
-from app.config import get_settings
 from app.db import models as m
 from app.db.seed import seed
 from app.db.session import get_session
@@ -19,9 +18,10 @@ from app.main import create_app
 from app.matching.service import comparable_substitutes, match_listing, rebuild_embeddings
 from asli_core.domain import MatchStatus, PlatformId, PriceSource
 from asli_core.matching.embed import HashingEncoder
+from tests.support import admin_headers
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
-ADMIN = {"X-Admin-Token": "test-admin-token"}
+ADMIN = admin_headers()
 DEVICE = {"X-Device-Id": "matching-test-device-01"}
 
 
@@ -40,7 +40,6 @@ async def catalog(db: AsyncSession) -> AsyncSession:
 async def client(
     catalog: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> AsyncIterator[AsyncClient]:
-    monkeypatch.setattr(get_settings(), "admin_api_token", "test-admin-token")
     app = create_app()
 
     async def _session() -> AsyncIterator[AsyncSession]:

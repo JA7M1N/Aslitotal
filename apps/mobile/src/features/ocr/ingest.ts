@@ -1,4 +1,5 @@
 /** Client for /v1/ingest: text-only upload by default; the image only on explicit opt-in. */
+import { track } from '@/lib/analytics';
 import { getApiBaseUrl } from '@/lib/config';
 import { getDeviceId } from '@/lib/device';
 import { authFetch } from '@/lib/api';
@@ -113,5 +114,10 @@ export async function submitScreenshotText(
     { method: 'POST', body: JSON.stringify(payload) },
     f,
   );
+  track('verification_submitted', {
+    platform: payload.platform_hint ?? null,
+    pincode: payload.pincode,
+    with_quote: !!payload.quote_id,
+  });
   return out.verification_id;
 }

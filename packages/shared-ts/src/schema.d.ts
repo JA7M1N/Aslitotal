@@ -732,6 +732,216 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Login */
+        post: operations["admin_login_v1_admin_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Me */
+        get: operations["admin_me_v1_admin_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** New Draft */
+        post: operations["new_draft_v1_admin_fee_rules_drafts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules/{rule_set_id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simulate
+         * @description compute_fees for this set and, side by side, the active set it would replace.
+         */
+        post: operations["simulate_v1_admin_fee_rules__rule_set_id__simulate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-rules/{rule_set_id}/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rollback Rule Set */
+        post: operations["rollback_rule_set_v1_admin_fee_rules__rule_set_id__rollback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/fee-drift-alerts/{alert_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Drift Alert Detail
+         * @description The alert, its example observations, and a pre-filled draft config to start from.
+         */
+        get: operations["drift_alert_detail_v1_admin_fee_drift_alerts__alert_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/verifications/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Parse Review */
+        get: operations["parse_review_v1_admin_verifications_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/verifications/{verification_id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Parse */
+        post: operations["decide_parse_v1_admin_verifications__verification_id__decide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/data-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Data Sources */
+        get: operations["data_sources_v1_admin_data_sources_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/data-sources/{adapter_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Data Source */
+        patch: operations["update_data_source_v1_admin_data_sources__adapter_id__patch"];
+        trace?: never;
+    };
+    "/v1/admin/kpis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kpis */
+        get: operations["kpis_v1_admin_kpis_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit Log */
+        get: operations["audit_log_v1_admin_audit_log_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -793,6 +1003,26 @@ export interface components {
             missing_count: number;
             /** Excluded Reason */
             excluded_reason?: string | null;
+        };
+        /** AuditOut */
+        AuditOut: {
+            /** Id */
+            id: string;
+            /** Actor */
+            actor: string;
+            /** Action */
+            action: string;
+            /** Entity */
+            entity: string;
+            /** Entity Id */
+            entity_id: string | null;
+            /** Diff */
+            diff: unknown;
+            /**
+             * Ts
+             * Format: date-time
+             */
+            ts: string;
         };
         /** Block */
         Block: {
@@ -979,6 +1209,15 @@ export interface components {
         DeviceIn: {
             /** Device Id */
             device_id: string;
+        };
+        /** DraftIn */
+        DraftIn: {
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Source Note */
+            source_note?: string | null;
         };
         /** DriftAlertOut */
         DriftAlertOut: {
@@ -1174,11 +1413,49 @@ export interface components {
             pack_desc: string | null;
             match_status: components["schemas"]["MatchStatus"];
         };
+        /** LoginIn */
+        LoginIn: {
+            /** Email */
+            email: string;
+            /** Password */
+            password: string;
+            /** Totp */
+            totp: string;
+        };
+        /** LoginOut */
+        LoginOut: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             */
+            token_type: string;
+            /** Email */
+            email: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "editor";
+        };
         /**
          * MatchStatus
          * @enum {string}
          */
         MatchStatus: "auto" | "review" | "confirmed" | "rejected" | "none";
+        /** MeOut */
+        MeOut: {
+            /** Id */
+            id: string;
+            /** Email */
+            email: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "editor";
+        };
         /**
          * Membership
          * @enum {string}
@@ -1308,6 +1585,36 @@ export interface components {
             explanation: string[];
             /** Rule Versions */
             rule_versions: string[];
+        };
+        /** ParseDecisionIn */
+        ParseDecisionIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "approve" | "reject";
+            platform_id?: components["schemas"]["PlatformId"] | null;
+        };
+        /** ParseReviewItem */
+        ParseReviewItem: {
+            /** Verification Id */
+            verification_id: string;
+            platform_id: components["schemas"]["PlatformId"] | null;
+            /** Pincode */
+            pincode: string | null;
+            /** Parse Confidence */
+            parse_confidence: number | null;
+            /** Lines */
+            lines: string[];
+            /** Parsed */
+            parsed: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** PincodeDetails */
         PincodeDetails: {
@@ -1692,6 +1999,88 @@ export interface components {
             /** Candidates */
             candidates: components["schemas"]["SharedCandidate"][];
         };
+        /** SimulateIn */
+        SimulateIn: {
+            /** Subtotal Paise */
+            subtotal_paise: number;
+            /**
+             * Local Time
+             * @default 13:00
+             */
+            local_time: string;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: string[];
+            /**
+             * Conditions Unknown
+             * @default false
+             */
+            conditions_unknown: boolean;
+            /**
+             * Memberships
+             * @default []
+             */
+            memberships: string[];
+            /**
+             * User Flags
+             * @default []
+             */
+            user_flags: string[];
+            /**
+             * Pincode
+             * @default 000000
+             */
+            pincode: string;
+            /**
+             * City
+             * @default *
+             */
+            city: string;
+        };
+        /** SourceFlagsIn */
+        SourceFlagsIn: {
+            /** Tos Reviewed */
+            tos_reviewed?: boolean | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Max Rps */
+            max_rps?: number | null;
+            /** Allowed Uses */
+            allowed_uses?: ("consumer" | "b2b")[] | null;
+            /** Legal Opinion Ref */
+            legal_opinion_ref?: string | null;
+        };
+        /** SourceFlagsOut */
+        SourceFlagsOut: {
+            /** Adapter Id */
+            adapter_id: string;
+            /** Tos Reviewed */
+            tos_reviewed: boolean;
+            /** Legal Opinion Ref */
+            legal_opinion_ref: string | null;
+            /** Max Rps */
+            max_rps: number;
+            /** Allowed Uses */
+            allowed_uses: string[];
+            /** Enabled */
+            enabled: boolean;
+            /** Updated By */
+            updated_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SourcesOut */
+        SourcesOut: {
+            /** Kill Switch */
+            kill_switch: boolean;
+            /** Sources */
+            sources: components["schemas"]["SourceFlagsOut"][];
+        };
         /** SubstituteOut */
         SubstituteOut: {
             /** Product Id */
@@ -1942,7 +2331,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -2288,7 +2677,7 @@ export interface operations {
                 platform?: components["schemas"]["PlatformId"] | null;
             };
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -2319,7 +2708,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 listing_id: string;
@@ -2394,7 +2783,7 @@ export interface operations {
                 platform?: components["schemas"]["PlatformId"] | null;
             };
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -2425,7 +2814,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -2462,7 +2851,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 rule_set_id: string;
@@ -2497,7 +2886,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path: {
                 rule_set_id: string;
@@ -2530,7 +2919,7 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                "x-admin-token"?: string | null;
+                authorization?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -3432,6 +3821,419 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SavingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_login_v1_admin_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_me_v1_admin_me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    new_draft_v1_admin_fee_rules_drafts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleSetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    simulate_v1_admin_fee_rules__rule_set_id__simulate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                rule_set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rollback_rule_set_v1_admin_fee_rules__rule_set_id__rollback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                rule_set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleSetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    drift_alert_detail_v1_admin_fee_drift_alerts__alert_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    parse_review_v1_admin_verifications_review_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParseReviewItem"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_parse_v1_admin_verifications__verification_id__decide_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                verification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParseDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    data_sources_v1_admin_data_sources_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourcesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_data_source_v1_admin_data_sources__adapter_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                adapter_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SourceFlagsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceFlagsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    kpis_v1_admin_kpis_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_log_v1_admin_audit_log_get: {
+        parameters: {
+            query?: {
+                entity?: string | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditOut"][];
                 };
             };
             /** @description Validation Error */

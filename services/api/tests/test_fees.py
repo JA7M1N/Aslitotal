@@ -12,7 +12,6 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
 from app.db import models as m
 from app.db.seed import seed
 from app.db.session import get_session
@@ -29,9 +28,10 @@ from app.main import create_app
 from app.redis_client import get_redis
 from asli_core.domain import FeeRuleStatus, PlatformId
 from asli_core.fees.loader import fee_rules_dir
+from tests.support import admin_headers
 
 PINCODES = Path(__file__).resolve().parents[1] / "fixtures" / "pincodes_sample.csv"
-ADMIN = {"X-Admin-Token": "test-admin-token"}
+ADMIN = admin_headers()
 
 
 def blinkit_doc(**changes: Any) -> dict[str, Any]:
@@ -62,7 +62,6 @@ async def loaded(db: AsyncSession) -> AsyncSession:
 async def client(
     loaded: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> AsyncIterator[AsyncClient]:
-    monkeypatch.setattr(get_settings(), "admin_api_token", "test-admin-token")
     app = create_app()
 
     async def _session() -> AsyncIterator[AsyncSession]:

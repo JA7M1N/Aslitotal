@@ -17,8 +17,10 @@ export default function XrayRoute() {
     staleTime: Infinity,
   });
   useEffect(() => {
-    if (q.data)
-      track('xray_viewed', { status: q.data.status, fees: q.data.fee_explanations.length });
+    if (!q.data) return;
+    track('xray_viewed', { status: q.data.status, fees: q.data.fee_explanations.length });
+    if (q.data.status !== 'pending')
+      track('xray_completed', { status: q.data.status, fees: q.data.fee_explanations.length });
   }, [q.data]);
   return (
     <>

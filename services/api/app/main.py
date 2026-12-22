@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.errors import install_error_handlers
 from app.logging_filters import install_log_scrubbing
 from app.routers import (
+    admin,
     affiliate,
     auth,
     carts,
@@ -74,6 +75,7 @@ def create_app() -> FastAPI:
     app.include_router(xray.router, prefix="/v1")
     app.include_router(verifications.router, prefix="/v1")
     app.include_router(savings.router, prefix="/v1")
+    app.include_router(admin.router, prefix="/v1")
     return app
 
 

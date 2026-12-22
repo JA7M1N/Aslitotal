@@ -9,7 +9,6 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
 from app.db import models as m
 from app.db.seed import seed
 from app.db.session import get_session
@@ -19,9 +18,10 @@ from app.logging_filters import CoordinateScrubFilter, scrub_coordinates
 from app.main import create_app
 from app.redis_client import get_redis
 from asli_core.domain import CoverageStatus, PlatformId
+from tests.support import admin_headers
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "pincodes_sample.csv"
-ADMIN = {"X-Admin-Token": "test-admin-token"}
+ADMIN = admin_headers()
 
 
 async def _clear_cache() -> None:
@@ -45,7 +45,6 @@ async def loaded(db: AsyncSession) -> AsyncSession:
 async def client(
     loaded: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> AsyncIterator[AsyncClient]:
-    monkeypatch.setattr(get_settings(), "admin_api_token", "test-admin-token")
     app = create_app()
 
     async def _session() -> AsyncIterator[AsyncSession]:

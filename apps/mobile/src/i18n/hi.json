@@ -178,7 +178,9 @@
     "apiChecking": "",
     "apiOk": "",
     "apiDown": "",
-    "verifications": ""
+    "verifications": "",
+    "analytics": "",
+    "analyticsHint": ""
   },
   "cart": {
     "title": "",

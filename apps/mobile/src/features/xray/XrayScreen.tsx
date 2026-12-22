@@ -118,6 +118,7 @@ export function XrayScreen({ xray, share = shareImage }: { xray: Xray; share?: S
         onPress={async () => {
           if (!card.current) return;
           track('xray_shared', { with_items: withItems });
+          track('share_card_created', { card: 'xray' });
           await share(card.current);
         }}
       />

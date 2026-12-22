@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import { api, unwrap, type Schemas } from '@/lib/api';
 
 export type Savings = Schemas['SavingsOut'];
@@ -34,7 +35,12 @@ export async function listAlerts(): Promise<PriceAlert[]> {
 }
 
 export async function createAlert(body: Schemas['AlertIn']): Promise<PriceAlert> {
-  return unwrap(await api.POST('/v1/alerts', { body }));
+  const alert = unwrap(await api.POST('/v1/alerts', { body }));
+  track('alert_created', {
+    pincode: body.pincode,
+    target: body.target_price_paise ? 'price' : 'unit_price',
+  });
+  return alert;
 }
 
 export async function deleteAlert(alertId: string): Promise<void> {

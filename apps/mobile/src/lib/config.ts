@@ -1,6 +1,11 @@
 import Constants from 'expo-constants';
 
-type Extra = { apiBaseUrl?: string; googleWebClientId?: string };
+type Extra = {
+  apiBaseUrl?: string;
+  googleWebClientId?: string;
+  posthogKey?: string;
+  posthogHost?: string;
+};
 
 function extra(): Extra {
   return (Constants.expoConfig?.extra as Extra | undefined) ?? {};
@@ -13,4 +18,10 @@ export function getApiBaseUrl(): string {
 /** OAuth web client id used to request a Google ID token (empty: sign-in hidden). */
 export function getGoogleWebClientId(): string {
   return extra().googleWebClientId ?? '';
+}
+
+/** PostHog project key and host; an empty key disables sending. */
+export function getPosthog(): { key: string; host: string } {
+  const e = extra();
+  return { key: e.posthogKey ?? '', host: e.posthogHost ?? 'https://eu.i.posthog.com' };
 }

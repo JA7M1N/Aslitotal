@@ -178,7 +178,9 @@
     "apiChecking": "API: checking…",
     "apiOk": "API: {{status}}",
     "apiDown": "API: unreachable",
-    "verifications": "Your verifications"
+    "verifications": "Your verifications",
+    "analytics": "Share anonymous usage analytics",
+    "analyticsHint": "Helps us see which features work. Never includes your name, location or items. Off by default."
   },
   "cart": {
     "title": "Your cart",
