@@ -8,8 +8,9 @@ export const RETURN_NUDGE_WINDOW_MS = 2 * 60 * 60 * 1000;
 type ActivityState = {
   lastClickOutAt: number | null;
   lastClickPlatform: string | null;
+  lastClickQuoteId: string | null;
   nudgeHandledAt: number | null;
-  recordClickOut: (platform: string, at?: number) => void;
+  recordClickOut: (platform: string, quoteId?: string | null, at?: number) => void;
   handleNudge: (at?: number) => void;
 };
 
@@ -18,9 +19,10 @@ export const useActivity = create<ActivityState>()(
     (set) => ({
       lastClickOutAt: null,
       lastClickPlatform: null,
+      lastClickQuoteId: null,
       nudgeHandledAt: null,
-      recordClickOut: (platform, at = Date.now()) =>
-        set({ lastClickOutAt: at, lastClickPlatform: platform }),
+      recordClickOut: (platform, quoteId = null, at = Date.now()) =>
+        set({ lastClickOutAt: at, lastClickPlatform: platform, lastClickQuoteId: quoteId }),
       handleNudge: (at = Date.now()) => set({ nudgeHandledAt: at }),
     }),
     { name: 'asli.activity', storage: persistStorage },

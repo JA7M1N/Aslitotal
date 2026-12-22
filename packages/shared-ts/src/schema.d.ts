@@ -541,6 +541,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/verifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Verifications */
+        get: operations["my_verifications_v1_me_verifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/verifications/{verification_id}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verification Impact */
+        get: operations["verification_impact_v1_me_verifications__verification_id__impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/accuracy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public Accuracy
+         * @description City-level aggregates only; a platform or time band with < 5 checks is left out.
+         */
+        get: operations["public_accuracy_v1_public_accuracy_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -866,6 +920,15 @@ export interface components {
             /** Redis */
             redis: boolean;
         };
+        /** Impact */
+        Impact: {
+            /** Verification Id */
+            verification_id: string;
+            /** People Helped */
+            people_helped: number;
+            /** Linked */
+            linked: boolean;
+        };
         /** ItemIn */
         ItemIn: {
             /** Product Id */
@@ -929,6 +992,26 @@ export interface components {
             product_id: string;
             /** Title */
             title: string;
+        };
+        /** MyVerification */
+        MyVerification: {
+            /** Verification Id */
+            verification_id: string;
+            status: components["schemas"]["VerificationStatus"];
+            platform_id: components["schemas"]["PlatformId"] | null;
+            /** Quote Id */
+            quote_id: string | null;
+            /** Quote Link */
+            quote_link: string | null;
+            /** Actual Total Paise */
+            actual_total_paise: number | null;
+            /** Error Paise */
+            error_paise: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /**
          * OptionLine
@@ -1140,6 +1223,46 @@ export interface components {
             /** Pack Count */
             pack_count: number;
         };
+        /** PublicAccuracy */
+        PublicAccuracy: {
+            /** City */
+            city: string;
+            /** Window Days */
+            window_days: number;
+            /** Platforms */
+            platforms: components["schemas"]["PublicPlatform"][];
+        };
+        /** PublicCell */
+        PublicCell: {
+            /** N */
+            n: number;
+            /** Pct Within 10 */
+            pct_within_10: number;
+            /** Mae Paise */
+            mae_paise: number;
+            /** Bias Paise */
+            bias_paise: number;
+            /** Verified */
+            verified: boolean;
+        };
+        /** PublicPlatform */
+        PublicPlatform: {
+            /** N */
+            n: number;
+            /** Pct Within 10 */
+            pct_within_10: number;
+            /** Mae Paise */
+            mae_paise: number;
+            /** Bias Paise */
+            bias_paise: number;
+            /** Verified */
+            verified: boolean;
+            platform_id: components["schemas"]["PlatformId"];
+            /** Time Bands */
+            time_bands: {
+                [key: string]: components["schemas"]["PublicCell"];
+            };
+        };
         /** QuoteFeeLine */
         QuoteFeeLine: {
             /** Platform Id */
@@ -1274,6 +1397,8 @@ export interface components {
             blocks: components["schemas"]["Block"][];
             /** Image Upload Id */
             image_upload_id?: string | null;
+            /** Quote Id */
+            quote_id?: string | null;
         };
         /** SearchResponse */
         SearchResponse: {
@@ -2645,6 +2770,105 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["XrayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_verifications_v1_me_verifications_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyVerification"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verification_impact_v1_me_verifications__verification_id__impact_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                verification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Impact"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_accuracy_v1_public_accuracy_get: {
+        parameters: {
+            query: {
+                city: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicAccuracy"];
                 };
             };
             /** @description Validation Error */

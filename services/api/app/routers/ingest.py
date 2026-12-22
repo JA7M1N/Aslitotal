@@ -5,13 +5,13 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.catalog.service import search_products
 from app.compare.service import product_title
 from app.config import get_settings
-from app.db.models import Pincode, Verification
+from app.db.models import Pincode, Quote, Verification
 from app.db.session import get_session
 from app.errors import ApiError
 from app.jobs import JobQueue, get_job_queue
@@ -43,6 +43,8 @@ class ScreenshotTextIn(BaseModel):
     pincode: str = Field(pattern=r"^[1-9][0-9]{5}$")
     blocks: list[Block] = Field(min_length=1, max_length=500)
     image_upload_id: str | None = Field(default=None, pattern=UPLOAD_ID_PATTERN)
+    # Set when verifying a quote (return nudge / quote detail): checked by the accuracy loop.
+    quote_id: str | None = Field(default=None, pattern=UPLOAD_ID_PATTERN)
 
 
 class VerificationCreated(BaseModel):
@@ -99,9 +101,21 @@ async def screenshot_text(
     body: ScreenshotTextIn, user_id: CurrentUser, session: Session, queue: Queue
 ) -> VerificationCreated:
     await _require_contribute_consent(session, user_id)
+    now = datetime.now(UTC)
+    settings = get_settings()
+    recent = await session.scalar(
+        select(func.count())
+        .select_from(Verification)
+        .where(Verification.user_id == user_id, Verification.created_at >= now - timedelta(days=1))
+    )
+    if (recent or 0) >= settings.contributions_per_day:
+        raise ApiError(429, "rate_limited", "contribution limit reached, try again tomorrow")
+    if body.quote_id is not None:
+        owner = await session.scalar(select(Quote.user_id).where(Quote.id == body.quote_id))
+        if owner is None or str(owner) != user_id:
+            raise ApiError(404, "quote_not_found", "quote not found")
     if await session.get(Pincode, body.pincode) is None:
         raise ApiError(404, "unknown_pincode", "pincode not found")
-    now = datetime.now(UTC)
     captured_at = (
         body.captured_at if body.captured_at.tzinfo else body.captured_at.replace(tzinfo=UTC)
     )
@@ -118,6 +132,7 @@ async def screenshot_text(
         captured_at=captured_at,
         raw_blocks=blocks,
         image_key=image_key(body.image_upload_id) if body.image_upload_id else None,
+        quote_id=body.quote_id,
     )
     session.add(v)
     await session.commit()

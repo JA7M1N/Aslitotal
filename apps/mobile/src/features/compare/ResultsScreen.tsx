@@ -1,7 +1,9 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Button } from '@/components/Button';
 import { colors } from '@/components/theme';
 import { track } from '@/lib/analytics';
 import { clickOut } from '@/lib/api';
@@ -18,6 +20,7 @@ type Props = {
   now?: Date;
   click?: (optionId: string, platform: string) => Promise<{ url: string }>;
   openUrl?: (url: string) => Promise<unknown>;
+  onVerify?: (quoteId: string) => void;
 };
 
 export function ResultsScreen({
@@ -25,6 +28,7 @@ export function ResultsScreen({
   now = new Date(),
   click = (id, p) => clickOut(id, p as never),
   openUrl = (url) => Linking.openURL(url),
+  onVerify = (quoteId) => router.push({ pathname: '/xray/intake', params: { quoteId } }),
 }: Props) {
   const { t } = useTranslation();
   const [sheet, setSheet] = useState<{ option: QuoteOption; platform: string } | null>(null);
@@ -41,7 +45,7 @@ export function ResultsScreen({
   async function open(option: QuoteOption, platform: string) {
     const { url } = await click(option.option_id, platform);
     track('deeplink_clicked', { platform, kind: option.kind, rank: option.rank ?? 0 });
-    recordClickOut(platform);
+    recordClickOut(platform, quote.quote_id);
     setSheet(null);
     await openUrl(url);
   }
@@ -91,6 +95,12 @@ export function ResultsScreen({
             ))}
           </View>
         ) : null}
+        <Button
+          testID="verify-checkout"
+          variant="secondary"
+          label={t('results.verify')}
+          onPress={() => onVerify(quote.quote_id)}
+        />
         <Text style={styles.disclaimer} testID="disclaimer">
           {quote.disclaimer}
         </Text>

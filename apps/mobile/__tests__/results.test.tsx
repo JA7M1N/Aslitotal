@@ -146,7 +146,17 @@ describe('ResultsScreen', () => {
     expect(openUrl).toHaveBeenCalledWith('https://www.jiomart.com');
     expect(events).toEqual(expect.arrayContaining(['checklist_copied', 'deeplink_clicked']));
     expect(useActivity.getState().lastClickPlatform).toBe('jiomart');
+    expect(useActivity.getState().lastClickQuoteId).toBe(singleQuote().quote_id);
     off();
+  });
+});
+
+describe('verify checkout', () => {
+  it('starts a verification for this quote', async () => {
+    const onVerify = jest.fn();
+    await render(<ResultsScreen quote={singleQuote()} now={NOW} onVerify={onVerify} />);
+    await fireEvent.press(screen.getByTestId('verify-checkout'));
+    expect(onVerify).toHaveBeenCalledWith(singleQuote().quote_id);
   });
 });
 

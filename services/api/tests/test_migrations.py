@@ -17,8 +17,8 @@ async def test_upgrade_downgrade_upgrade() -> None:
     url = await recreate_database("aslitotal_migrations_test")
     alembic(url, "upgrade", "head")
     assert (
-        len(await _tables(url) - {"alembic_version"}) == 30
-    )  # 29 core tables + fee_drift_alerts (0004)
+        len(await _tables(url) - {"alembic_version"}) == 32
+    )  # 29 core tables + fee_drift_alerts (0004) + contributors, admin_alerts (0006)
     alembic(url, "downgrade", "base")
     assert await _tables(url) <= {"alembic_version"}
     alembic(url, "upgrade", "head")

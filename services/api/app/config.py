@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     s3_secret_key: str = ""
     image_retention_days: int = 7
     upload_url_ttl_seconds: int = 900
-    contributor_default_reputation: float = 0.5
+    contributions_per_day: int = 20  # per user, rolling 24 h
     parser_llm_fallback: bool = False  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
     # Fee rules (Prompt 8): publish new packages/fee-rules configs when the API starts.
     load_fee_rules_on_startup: bool = True

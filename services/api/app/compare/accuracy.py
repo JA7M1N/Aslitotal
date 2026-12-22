@@ -1,4 +1,4 @@
-"""Accuracy badge for a quote option, from accuracy_stats (filled by Prompt 14)."""
+"""Accuracy badge for a quote option, from accuracy_stats (compute_accuracy_stats)."""
 
 from __future__ import annotations
 
@@ -9,20 +9,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import AccuracyStat
+from asli_core.accuracy import is_verified, time_band
 
 BADGE_WINDOW_DAYS = 30
-MIN_SAMPLES_VERIFIED = 30
-MIN_PCT_VERIFIED = 0.8  # share of checkouts within ₹10 of the quote
-
-
-def time_band(t: time) -> str:
-    """day | peak | late (IST): late 23:00-06:00, peak 07:00-10:00 and 18:00-22:00."""
-    h = t.hour
-    if h >= 23 or h < 6:
-        return "late"
-    if 7 <= h < 10 or 18 <= h < 22:
-        return "peak"
-    return "day"
 
 
 @dataclass(frozen=True)
@@ -57,7 +46,7 @@ async def platform_badges(
     for r in rows:
         pct = r.pct_within_1000
         out[r.platform_id.value] = Badge(
-            verified=r.n >= MIN_SAMPLES_VERIFIED and pct >= MIN_PCT_VERIFIED,
+            verified=is_verified(r.n, pct),
             pct_within_10=round(pct * 100, 1),
             n=r.n,
         )

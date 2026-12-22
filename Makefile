@@ -34,6 +34,9 @@ migrate: ## Apply Alembic migrations inside the api container
 seed: ## Seed reference data (idempotent)
 	$(COMPOSE) exec -T api python -m app.db.seed
 
+seed-verifications: ## Dev only: 30 synthetic matched verifications + accuracy stats
+	$(COMPOSE) exec -T api python -m app.accuracy.seed $(ARGS)
+
 import-pincodes: ## make import-pincodes FILE=path/to/pincodes.csv
 	@test -n "$(FILE)" || (echo "usage: make import-pincodes FILE=path.csv" && exit 1)
 	$(COMPOSE) exec -T api python -m app.location.import_pincodes - < $(FILE)
