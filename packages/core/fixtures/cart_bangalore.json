@@ -1,0 +1,25 @@
+{
+  "pincode": "560034",
+  "city": "Bengaluru",
+  "local_time": "20:15",
+  "conditions_unknown": true,
+  "memberships": [],
+  "observed_minutes_ago": 20,
+  "confidence": 0.9,
+  "items": [
+    {"product_id": "amul-taaza-500ml", "title": "Amul Taaza Toned Milk 500 ml", "qty": 2},
+    {"product_id": "aashirvaad-atta-5kg", "title": "Aashirvaad Shudh Chakki Atta 5 kg", "qty": 1},
+    {"product_id": "maggi-masala-4x70g", "title": "Maggi Masala Noodles 4 x 70 g", "qty": 1},
+    {"product_id": "britannia-bread-400g", "title": "Britannia White Bread 400 g", "qty": 1},
+    {"product_id": "amul-butter-100g", "title": "Amul Salted Butter 100 g", "qty": 1},
+    {"product_id": "lays-magic-masala-52g", "title": "Lay's Magic Masala 52 g", "qty": 3}
+  ],
+  "prices": {
+    "amul-taaza-500ml": {"blinkit": 2900, "zepto": 2800, "instamart": 2900, "bb_now": 2800, "jiomart": 2700, "dmart_ready": 2650, "amazon_now": 2900, "flipkart_minutes": 2850},
+    "aashirvaad-atta-5kg": {"blinkit": 27900, "zepto": 26500, "instamart": 27500, "bb_now": 26900, "jiomart": 25900, "dmart_ready": 24900, "amazon_now": 27000, "flipkart_minutes": 26000},
+    "maggi-masala-4x70g": {"blinkit": 5600, "zepto": 5600, "instamart": 5500, "bb_now": 5600, "jiomart": 5400, "dmart_ready": 5300, "amazon_now": 5600},
+    "britannia-bread-400g": {"blinkit": 5000, "zepto": 5000, "instamart": 5000, "bb_now": 4800, "dmart_ready": 4500, "flipkart_minutes": 5000},
+    "amul-butter-100g": {"blinkit": 6200, "zepto": 6100, "instamart": 6200, "bb_now": 6000, "jiomart": 6000, "dmart_ready": 5800, "amazon_now": 6200, "flipkart_minutes": 6100},
+    "lays-magic-masala-52g": {"blinkit": 2000, "zepto": 2000, "instamart": 2000, "bb_now": 2000, "jiomart": 2000, "dmart_ready": 1900, "amazon_now": 2000, "flipkart_minutes": 2000}
+  }
+}
