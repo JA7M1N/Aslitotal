@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
 import { colors } from '@/components/theme';
+import { SponsoredCard } from '@/components/SponsoredCard';
 import { track } from '@/lib/analytics';
 import { clickOut } from '@/lib/api';
 import { rupees } from '@/lib/money';
@@ -83,6 +84,9 @@ export function ResultsScreen({
             />
           );
         })}
+        {(quote.sponsored ?? []).map((card) => (
+          <SponsoredCard key={card.placement_id} card={card} />
+        ))}
         {excluded.length ? (
           <View style={styles.excluded}>
             <Text style={styles.section}>{t('results.excludedTitle')}</Text>
@@ -104,6 +108,9 @@ export function ResultsScreen({
         />
         <Text style={styles.disclaimer} testID="disclaimer">
           {quote.disclaimer}
+        </Text>
+        <Text style={styles.disclaimer} testID="affiliate-disclosure">
+          {quote.affiliate_disclosure ?? t('results.affiliateDisclosure')}
         </Text>
       </ScrollView>
       <ChecklistSheet

@@ -9,7 +9,8 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 import { QtyStepper } from '@/components/QtyStepper';
 import { colors } from '@/components/theme';
 import { track } from '@/lib/analytics';
-import { searchProducts, type ProductSummary } from '@/lib/api';
+import { SponsoredCard } from '@/components/SponsoredCard';
+import { searchCatalog, type ProductSummary, type SearchResult } from '@/lib/api';
 import { rupees } from '@/lib/money';
 import { useDebouncedValue } from '@/lib/useDebounce';
 import { cartCount, MAX_QTY, useCart } from '@/state/cart';
@@ -18,13 +19,13 @@ import { packText, productTitle } from './format';
 
 type Props = {
   pincode: string | null;
-  search?: (q: string, pincode: string | null) => Promise<ProductSummary[]>;
+  search?: (q: string, pincode: string | null) => Promise<ProductSummary[] | SearchResult>;
   onViewCart?: () => void;
 };
 
 export function SearchScreen({
   pincode,
-  search = searchProducts,
+  search = searchCatalog,
   onViewCart = () => router.push('/cart'),
 }: Props) {
   const { t } = useTranslation();
@@ -38,8 +39,13 @@ export function SearchScreen({
     queryKey: ['search', q, pincode],
     queryFn: async () => {
       const r = await search(q, pincode);
-      track('search_performed', { query_length: q.length, result_count: r.length, pincode });
-      return r;
+      const out: SearchResult = Array.isArray(r) ? { results: r, sponsored: [] } : r;
+      track('search_performed', {
+        query_length: q.length,
+        result_count: out.results.length,
+        pincode,
+      });
+      return out;
     },
     enabled: q.length >= 2,
     staleTime: 60_000,
@@ -100,7 +106,7 @@ export function SearchScreen({
     );
   } else if (query.isPending) {
     body = <Text style={styles.empty}>{t('common.loading')}</Text>;
-  } else if (query.data.length === 0) {
+  } else if (query.data.results.length === 0) {
     body = (
       <Text style={styles.empty} testID="search-empty">
         {t('search.noResults', { query: q })}
@@ -109,8 +115,21 @@ export function SearchScreen({
   } else {
     body = (
       <FlatList
-        data={query.data}
+        data={query.data.results}
         keyExtractor={(p) => p.id}
+        ListHeaderComponent={
+          query.data.sponsored.length ? (
+            <View style={styles.sponsored}>
+              {query.data.sponsored.map((card) => (
+                <SponsoredCard
+                  key={card.placement_id}
+                  card={card}
+                  onAdd={() => add(card.product.id, `${card.product.brand} ${card.product.name}`)}
+                />
+              ))}
+            </View>
+          ) : undefined
+        }
         renderItem={renderItem}
         keyboardShouldPersistTaps="handled"
         ItemSeparatorComponent={() => <View style={styles.sep} />}
@@ -149,6 +168,7 @@ export function SearchScreen({
 }
 
 const styles = StyleSheet.create({
+  sponsored: { paddingBottom: 12 },
   container: { flex: 1 },
   input: {
     margin: 16,

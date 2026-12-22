@@ -113,11 +113,19 @@ export function unwrap<T>(r: { data?: T; error?: unknown; response: Response }):
   throw new ApiError(r.response.status, err?.code ?? 'http_error', err?.message ?? '');
 }
 
-export async function searchProducts(q: string, pincode: string | null): Promise<ProductSummary[]> {
+export type SearchResult = { results: ProductSummary[]; sponsored: Schemas['SponsoredCard'][] };
+
+/** Results plus at most one labelled sponsorship, which is never mixed into `results`. */
+export async function searchCatalog(q: string, pincode: string | null): Promise<SearchResult> {
   const r = await api.GET('/v1/catalog/search', {
     params: { query: { q, limit: 20, ...(pincode ? { pincode } : {}) } },
   });
-  return unwrap(r).results;
+  const body = unwrap(r);
+  return { results: body.results, sponsored: body.sponsored ?? [] };
+}
+
+export async function searchProducts(q: string, pincode: string | null): Promise<ProductSummary[]> {
+  return (await searchCatalog(q, pincode)).results;
 }
 
 export async function resolveLocation(

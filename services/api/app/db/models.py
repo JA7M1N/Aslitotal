@@ -6,7 +6,7 @@ entity ids are UUIDv7 stored as native uuid and exposed as str.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
@@ -16,6 +16,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -24,6 +25,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     Uuid,
     false,
     func,
@@ -667,9 +669,30 @@ class AffiliateConversion(Base):
     id: Mapped[str] = _id()
     network: Mapped[str] = mapped_column(String(40), nullable=False)
     click_ref: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
-    amount_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    amount_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)  # our commission
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     ts: Mapped[datetime] = _created_at()
+    transaction_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    order_amount_paise: Mapped[int | None] = mapped_column(BigInteger)
+    platform_id: Mapped[PlatformId | None] = mapped_column(
+        PlatformEnum, ForeignKey("platforms.id"), nullable=True
+    )
+    source: Mapped[str] = mapped_column(String(16), nullable=False, default="postback")
+    updated_at: Mapped[datetime] = _created_at()
+    __table_args__ = (UniqueConstraint("network", "transaction_id"),)
+
+
+class AffiliateProgram(Base):
+    """Per-platform programme metadata, edited in the admin console (no terms in code)."""
+
+    __tablename__ = "affiliate_programs"
+    platform_id: Mapped[PlatformId] = _platform_fk(primary_key=True)
+    network: Mapped[str] = mapped_column(String(40), nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    payout_notes: Mapped[str | None] = mapped_column(Text)
+    last_checked: Mapped[date | None] = mapped_column(Date)
+    updated_by: Mapped[str] = mapped_column(String(120), nullable=False)
+    updated_at: Mapped[datetime] = _created_at()
 
 
 class SponsoredPlacement(Base):
@@ -682,7 +705,10 @@ class SponsoredPlacement(Base):
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    __table_args__ = (CheckConstraint("ends_at > starts_at", name="window"),)
+    __table_args__ = (
+        CheckConstraint("ends_at > starts_at", name="window"),
+        CheckConstraint("slot IN ('search_top', 'substitute_suggestion')", name="slot"),
+    )
 
 
 # --- B2B --------------------------------------------------------------------------------

@@ -12,6 +12,8 @@ const NAV = [
   { href: "/admin/drift", label: "Drift alerts" },
   { href: "/admin/review", label: "Review queues" },
   { href: "/admin/sources", label: "Data sources" },
+  { href: "/admin/affiliate", label: "Affiliate" },
+  { href: "/admin/sponsored", label: "Sponsored" },
   { href: "/admin/audit", label: "Audit log", adminOnly: true },
 ];
 

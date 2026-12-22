@@ -1,8 +1,9 @@
 """Build the outbound URL for a platform.
 
-`deep_link_template` may use `{web_url}` and `{click_ref}`. When the platform has an affiliate
-network configured, the link is wrapped by that network (Prompt 17); otherwise the plain link
-is returned. Links never carry the user's identity, only an opaque click reference.
+`deep_link_template` may use `{web_url}` and `{click_ref}`. When the platform has an active
+row in `affiliate_programs` and that network is configured, the link is wrapped by the network
+with `sub_id = click_ref`; otherwise the plain link is returned. Links never carry the user's
+identity, only an opaque click reference.
 """
 
 from __future__ import annotations
@@ -10,7 +11,11 @@ from __future__ import annotations
 import secrets
 from urllib.parse import urlsplit
 
-from app.db.models import Platform
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.affiliate.networks import registry
+from app.config import get_settings
+from app.db.models import AffiliateProgram, Platform
 
 ALLOWED_SCHEMES = ("https",)
 
@@ -29,9 +34,21 @@ def plain_link(platform: Platform, click_ref: str) -> str:
 
 
 def wrap_affiliate(url: str, network: str | None, click_ref: str) -> tuple[str, str | None]:
-    """Hook for Prompt 17. Returns (url, network actually used)."""
-    return url, None
+    """Returns (url, network actually used). Unknown or unconfigured network: plain link."""
+    if not network:
+        return url, None
+    net = registry(get_settings()).get(network)
+    if net is None or not net.configured:
+        return url, None
+    wrapped = net.wrap(url, click_ref)
+    if urlsplit(wrapped).scheme not in ALLOWED_SCHEMES:
+        return url, None
+    return wrapped, network
 
 
-def outbound_link(platform: Platform, click_ref: str) -> tuple[str, str | None]:
-    return wrap_affiliate(plain_link(platform, click_ref), platform.affiliate_network, click_ref)
+async def outbound_link(
+    session: AsyncSession, platform: Platform, click_ref: str
+) -> tuple[str, str | None]:
+    program = await session.get(AffiliateProgram, platform.id)
+    network = program.network if program is not None and program.active else None
+    return wrap_affiliate(plain_link(platform, click_ref), network, click_ref)

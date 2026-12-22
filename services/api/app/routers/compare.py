@@ -1,7 +1,7 @@
 """POST /v1/compare and GET /v1/quotes/{id}."""
 
 from datetime import datetime, time
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field, model_validator
@@ -117,6 +117,25 @@ class OptionOut(BaseModel):
     rule_versions: list[str]
 
 
+class SponsoredProduct(BaseModel):
+    id: str
+    brand: str
+    name: str
+    variant: str | None
+    net_qty: float
+    unit: str
+    pack_count: int
+    category: str
+
+
+class SponsoredCard(BaseModel):
+    placement_id: str
+    slot: Literal["search_top", "substitute_suggestion"]
+    label: str
+    brand: str
+    product: SponsoredProduct
+
+
 class QuoteOut(BaseModel):
     quote_id: str
     generated_at: datetime
@@ -126,6 +145,10 @@ class QuoteOut(BaseModel):
     explanation: list[str]
     rule_versions: list[str]
     disclaimer: str
+    affiliate_disclosure: str
+    sponsored: list[SponsoredCard] = Field(
+        default=[], description="Labelled sponsorships. Never part of the ranked options."
+    )
 
 
 async def rate_limit_compare(

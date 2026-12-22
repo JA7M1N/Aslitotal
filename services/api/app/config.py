@@ -52,6 +52,18 @@ class Settings(BaseSettings):
     compare_cache_seconds: int = 300
     compare_refresh_wait_seconds: float = 1.5
 
+    # Affiliate networks (Prompt 17). Config-driven link wrappers; programme terms live in the
+    # affiliate_programs table, never in code. Template placeholders: {url} (percent-encoded
+    # destination), {publisher_id}, {sub_id} (our click_ref). Empty template = plain links.
+    cuelinks_link_template: str = ""
+    cuelinks_publisher_id: str = ""
+    cuelinks_postback_secret: str = ""
+    cuelinks_postback_auth: Literal["secret", "hmac"] = "secret"
+    earnkaro_link_template: str = ""
+    earnkaro_publisher_id: str = ""
+    earnkaro_postback_secret: str = ""
+    earnkaro_postback_auth: Literal["secret", "hmac"] = "secret"
+
 
 @lru_cache
 def get_settings() -> Settings:
