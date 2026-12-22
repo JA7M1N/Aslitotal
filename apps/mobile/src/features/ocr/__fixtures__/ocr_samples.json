@@ -26,28 +26,14 @@
   {
     "name": "+91 phone with space and dash",
     "pincode": "110001",
-    "lines": [
-      "Call rider +91 98111-22334?",
-      "Rider: +91 9811122334",
-      "Support +91-9811122334"
-    ],
-    "expected": [
-      "Call rider [phone]?",
-      "Rider: [phone]",
-      "Support [phone]"
-    ]
+    "lines": ["Call rider +91 98111-22334?", "Rider: +91 9811122334", "Support +91-9811122334"],
+    "expected": ["Call rider [phone]?", "Rider: [phone]", "Support [phone]"]
   },
   {
     "name": "email in receipt",
     "pincode": "400001",
-    "lines": [
-      "Invoice sent to jay.k+qc@example.co.in",
-      "Grand Total Rs. 512.00"
-    ],
-    "expected": [
-      "Invoice sent to [email]",
-      "Grand Total Rs. 512.00"
-    ]
+    "lines": ["Invoice sent to jay.k+qc@example.co.in", "Grand Total Rs. 512.00"],
+    "expected": ["Invoice sent to [email]", "Grand Total Rs. 512.00"]
   },
   {
     "name": "order and transaction ids",
@@ -58,24 +44,13 @@
       "UPI ref: 434512345678",
       "Blinkit"
     ],
-    "expected": [
-      "Order ID: [id]",
-      "Txn ref [id]",
-      "UPI ref: [id]",
-      "Blinkit"
-    ]
+    "expected": ["Order ID: [id]", "Txn ref [id]", "UPI ref: [id]", "Blinkit"]
   },
   {
     "name": "pincode replaced with selected pincode",
     "pincode": "560034",
-    "lines": [
-      "Bengaluru - 560102",
-      "Item total ₹560102"
-    ],
-    "expected": [
-      "Bengaluru - 560034",
-      "Item total ₹560102"
-    ]
+    "lines": ["Bengaluru - 560102", "Item total ₹560102"],
+    "expected": ["Bengaluru - 560034", "Item total ₹560102"]
   },
   {
     "name": "name and address keywords",
@@ -98,16 +73,8 @@
   {
     "name": "address block stops at money line",
     "pincode": "600001",
-    "lines": [
-      "House 12",
-      "Item total ₹199",
-      "Delivery charge FREE"
-    ],
-    "expected": [
-      "House [address]",
-      "Item total ₹199",
-      "Delivery charge FREE"
-    ]
+    "lines": ["House 12", "Item total ₹199", "Delivery charge FREE"],
+    "expected": ["House [address]", "Item total ₹199", "Delivery charge FREE"]
   },
   {
     "name": "long words without digits are kept",
@@ -128,16 +95,8 @@
   {
     "name": "amounts with commas and decimals survive",
     "pincode": "411001",
-    "lines": [
-      "Item total ₹1,234.50",
-      "To Pay Rs.1,264.50",
-      "Saved ₹110.00 on this order"
-    ],
-    "expected": [
-      "Item total ₹1,234.50",
-      "To Pay Rs.1,264.50",
-      "Saved ₹110.00 on this order"
-    ]
+    "lines": ["Item total ₹1,234.50", "To Pay Rs.1,264.50", "Saved ₹110.00 on this order"],
+    "expected": ["Item total ₹1,234.50", "To Pay Rs.1,264.50", "Saved ₹110.00 on this order"]
   },
   {
     "name": "mixed: phone, email, pincode and id on one screen",

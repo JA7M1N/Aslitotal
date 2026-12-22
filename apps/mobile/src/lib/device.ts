@@ -1,8 +1,8 @@
 /**
- * Random per-install id sent as X-Device-Id (anonymous user until sign-in lands in Prompt 11).
+ * Random per-install id: identifies the anonymous device session (POST /v1/auth/device).
  * It identifies the install only; it is not derived from any hardware or account identifier.
  */
-import * as SecureStore from 'expo-secure-store';
+import { secureStorage } from './secureStorage';
 
 const KEY = 'asli.device_id';
 let cached: string | null = null;
@@ -19,10 +19,10 @@ function randomId(): string {
 
 export async function getDeviceId(): Promise<string> {
   if (cached) return cached;
-  let id = await SecureStore.getItemAsync(KEY);
+  let id = await secureStorage.get(KEY);
   if (!id) {
     id = randomId();
-    await SecureStore.setItemAsync(KEY, id);
+    await secureStorage.set(KEY, id);
   }
   cached = id;
   return id;

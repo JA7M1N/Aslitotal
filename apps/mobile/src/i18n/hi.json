@@ -1,0 +1,95 @@
+{
+  "common": {
+    "notAffiliated": "किसी भी प्लेटफ़ॉर्म से संबद्ध नहीं।",
+    "continue": "",
+    "back": "",
+    "retry": "",
+    "offline": "",
+    "loading": ""
+  },
+  "welcome": {
+    "title": "",
+    "tagline": "",
+    "point1": "",
+    "point2": "",
+    "point3": "",
+    "google": "",
+    "googleUnavailable": "",
+    "googleFailed": "",
+    "anonymous": ""
+  },
+  "location": {
+    "title": "",
+    "useMyLocation": "",
+    "rationaleTitle": "",
+    "rationaleBody": "",
+    "allow": "",
+    "notNow": "",
+    "denied": "",
+    "locating": "",
+    "noPincode": "",
+    "pincodeLabel": "",
+    "pincodePlaceholder": "",
+    "invalidPincode": "",
+    "check": "",
+    "unknownPincode": "",
+    "error": "",
+    "availableIn": "",
+    "statusServiceable": "",
+    "statusUnserviceable": "",
+    "statusUnknown": ""
+  },
+  "memberships": {
+    "title": "",
+    "body": "",
+    "zepto_club": "",
+    "swiggy_one": "",
+    "amazon_prime": "",
+    "notSure": "",
+    "notSureHint": "",
+    "save": "",
+    "saveFailed": ""
+  },
+  "tabs": {
+    "compare": "तुलना",
+    "xray": "फ़ीस एक्स-रे",
+    "savings": "बचत",
+    "profile": "प्रोफ़ाइल"
+  },
+  "search": {
+    "placeholder": "",
+    "label": "",
+    "emptyPrompt": "",
+    "noResults": "",
+    "error": "",
+    "add": "",
+    "addLabel": "",
+    "increase": "",
+    "decrease": "",
+    "qty": "",
+    "priceRange": "",
+    "unitRange": "",
+    "onApps": "",
+    "cartCount_one": "",
+    "cartCount_other": ""
+  },
+  "xray": {
+    "title": "",
+    "body": "",
+    "open": ""
+  },
+  "savings": {
+    "title": "",
+    "body": ""
+  },
+  "profile": {
+    "title": "",
+    "pincode": "",
+    "noPincode": "",
+    "changePincode": "",
+    "memberships": "",
+    "apiChecking": "",
+    "apiOk": "",
+    "apiDown": ""
+  }
+}
