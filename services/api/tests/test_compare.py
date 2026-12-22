@@ -1,108 +1,20 @@
 """Prompt 10: auth, carts, memberships, POST /v1/compare and GET /v1/quotes/{id}."""
 
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 from typing import Any
 
 import pytest
-from httpx import ASGITransport, AsyncClient
+from httpx import AsyncClient
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.catalog.import_golden import import_golden
-from app.config import Settings, get_settings
+from app.config import get_settings
 from app.db import models as m
-from app.db.seed import seed
-from app.db.session import get_session
 from app.errors import ApiError
-from app.fees.store import sync_configs_from_disk
-from app.jobs import get_job_queue
-from app.location.import_pincodes import import_pincodes
-from app.main import create_app
-from app.redis_client import get_redis
-from app.sources.refresh import refresh_golden_prices
-from app.sources.registry import build_adapters
-from app.tokens import GoogleIdentity, get_google_verifier, issue_tokens
+from app.tokens import issue_tokens
 from asli_core.domain import CoverageStatus, PlatformId
-from tests.test_sources_refresh import CLUSTER, runner_for
-
-FIX = Path(__file__).resolve().parents[1] / "fixtures"
-PIN = "560034"
-
-
-class FakeQueue:
-    def __init__(self) -> None:
-        self.jobs: list[tuple[str, tuple[Any, ...]]] = []
-
-    async def enqueue(self, function: str, *args: Any) -> None:
-        self.jobs.append((function, args))
-
-
-class FakeGoogle:
-    def verify(self, id_token: str) -> GoogleIdentity:
-        if not id_token.startswith("good-google-token-"):
-            raise ApiError(401, "invalid_google_token", "Google sign-in failed")
-        return GoogleIdentity(sub=id_token.removeprefix("good-google-token-"), email_verified=True)
-
-
-async def _clear_redis() -> None:
-    r = get_redis()
-    for pattern in ("fees:active:*", "compare:*", "rl:*"):
-        keys = [k async for k in r.scan_iter(pattern)]
-        if keys:
-            await r.delete(*keys)
-
-
-@pytest.fixture
-async def catalog(db: AsyncSession) -> AsyncSession:
-    await seed(db)
-    with (FIX / "pincodes_sample.csv").open(newline="") as fh:
-        await import_pincodes(db, fh)
-    with (FIX / "golden_sample.csv").open(newline="") as fh:
-        await import_golden(db, fh)
-    await sync_configs_from_disk(db)
-    await _clear_redis()
-    return db
-
-
-@pytest.fixture
-async def priced(catalog: AsyncSession) -> AsyncSession:
-    adapters = await build_adapters(catalog, Settings(environment="test"))
-    report = await refresh_golden_prices(catalog, runner_for(catalog, adapters), CLUSTER)
-    assert report.fetched > 0 and report.blocked is None
-    return catalog
-
-
-@pytest.fixture
-def queue() -> FakeQueue:
-    return FakeQueue()
-
-
-async def _client(db: AsyncSession, queue: FakeQueue) -> AsyncIterator[AsyncClient]:
-    app = create_app()
-
-    async def _session() -> AsyncIterator[AsyncSession]:
-        yield db
-
-    app.dependency_overrides[get_session] = _session
-    app.dependency_overrides[get_job_queue] = lambda: queue
-    app.dependency_overrides[get_google_verifier] = FakeGoogle
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
-        yield c
-
-
-@pytest.fixture
-async def client(priced: AsyncSession, queue: FakeQueue) -> AsyncIterator[AsyncClient]:
-    async for c in _client(priced, queue):
-        yield c
-
-
-@pytest.fixture
-async def bare_client(catalog: AsyncSession, queue: FakeQueue) -> AsyncIterator[AsyncClient]:
-    """Catalogue and fee rules but no prices."""
-    async for c in _client(catalog, queue):
-        yield c
+from tests.support import PIN, FakeQueue
+from tests.test_sources_refresh import CLUSTER
 
 
 async def _auth(c: AsyncClient, device: str = "compare-test-device-0001") -> dict[str, str]:

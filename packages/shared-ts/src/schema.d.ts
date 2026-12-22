@@ -198,6 +198,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ingest/shared-text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Shared Text
+         * @description A product shared from another app: extract title/pack/price and match it to our
+         *     catalogue. Nothing is stored and the shared link is never fetched.
+         */
+        post: operations["shared_text_v1_ingest_shared_text_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/matching/review": {
         parameters: {
             query?: never;
@@ -500,6 +521,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/xray/{verification_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Xray
+         * @description Poll until `status` is `parsed`; until then the lists are empty.
+         */
+        get: operations["get_xray_v1_xray__verification_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -512,6 +553,23 @@ export interface components {
             pct_within_10: number | null;
             /** N */
             n: number;
+        };
+        /** AlternativeOut */
+        AlternativeOut: {
+            /** Platform Id */
+            platform_id: string;
+            /** Total Min */
+            total_min: number;
+            /** Total Expected */
+            total_expected: number;
+            /** Total Max */
+            total_max: number;
+            /** Confidence */
+            confidence: number;
+            /** Missing Count */
+            missing_count: number;
+            /** Excluded Reason */
+            excluded_reason?: string | null;
         };
         /** Block */
         Block: {
@@ -747,6 +805,21 @@ export interface components {
             };
             /** Pickup Available */
             pickup_available: boolean;
+        };
+        /** FeeExplanationOut */
+        FeeExplanationOut: {
+            /** Fee Type */
+            fee_type: string;
+            /** Label */
+            label: string;
+            /** Amount Paise */
+            amount_paise: number;
+            /** What It Is */
+            what_it_is: string;
+            /** Avoidable */
+            avoidable: boolean;
+            /** How To Avoid */
+            how_to_avoid: string;
         };
         /** FeeLineOut */
         FeeLineOut: {
@@ -1209,6 +1282,34 @@ export interface components {
             /** Results */
             results: components["schemas"]["ProductSummary"][];
         };
+        /** SharedCandidate */
+        SharedCandidate: {
+            /** Product Id */
+            product_id: string;
+            /** Title */
+            title: string;
+        };
+        /** SharedTextIn */
+        SharedTextIn: {
+            /** Text */
+            text: string;
+            /** Pincode */
+            pincode?: string | null;
+        };
+        /** SharedTextOut */
+        SharedTextOut: {
+            /** Title */
+            title: string;
+            /** Price Paise */
+            price_paise: number | null;
+            platform_id: components["schemas"]["PlatformId"] | null;
+            /** Product Id */
+            product_id: string | null;
+            /** Match Status */
+            match_status: string;
+            /** Candidates */
+            candidates: components["schemas"]["SharedCandidate"][];
+        };
         /** SubstituteOut */
         SubstituteOut: {
             /** Product Id */
@@ -1332,6 +1433,37 @@ export interface components {
          * @enum {string}
          */
         VerificationStatus: "pending" | "parsed" | "matched" | "rejected";
+        /** XrayOut */
+        XrayOut: {
+            /** Verification Id */
+            verification_id: string;
+            /** Status */
+            status: string;
+            /** Platform Id */
+            platform_id: string | null;
+            /** Parsed */
+            parsed: {
+                [key: string]: unknown;
+            } | null;
+            /** Consistency Ok */
+            consistency_ok: boolean;
+            /** Fees Paid Paise */
+            fees_paid_paise: number;
+            /** Item Total Paise */
+            item_total_paise: number | null;
+            /** Fee Pct Of Cart */
+            fee_pct_of_cart: number | null;
+            /** Fee Explanations */
+            fee_explanations: components["schemas"]["FeeExplanationOut"][];
+            /** Avoidable Total Paise */
+            avoidable_total_paise: number;
+            /** Alternatives */
+            alternatives: components["schemas"]["AlternativeOut"][];
+            /** Matched Items */
+            matched_items: number;
+            /** Unmatched Items */
+            unmatched_items: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -1717,6 +1849,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VerificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_text_v1_ingest_shared_text_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SharedTextIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedTextOut"];
                 };
             };
             /** @description Validation Error */
@@ -2443,6 +2611,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClickOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_xray_v1_xray__verification_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path: {
+                verification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["XrayOut"];
                 };
             };
             /** @description Validation Error */

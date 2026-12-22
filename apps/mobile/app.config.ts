@@ -33,6 +33,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     // Android 13+ photo picker needs no storage permission; the camera is not used.
+    // Share sheet intake: one image (checkout screenshot) or text/links. No other app is automated.
+    ['expo-share-intent', { androidIntentFilters: ['text/*', 'image/*'], disableIOS: true }],
     ['expo-image-picker', { cameraPermission: false, microphonePermission: false }],
     [
       'expo-splash-screen',

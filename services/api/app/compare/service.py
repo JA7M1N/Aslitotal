@@ -355,8 +355,11 @@ async def _compute(
     pin: Pincode,
     products: dict[str, Product],
     ctx: CompareContext,
+    exclude_platforms: frozenset[str] = frozenset(),
 ) -> Computed:
-    platforms = await _platforms_for(session, pin.pincode)
+    platforms = [
+        p for p in await _platforms_for(session, pin.pincode) if p not in exclude_platforms
+    ]
     rule_sets = await _rule_sets(session, redis, platforms, pin, ctx.at)
     prices = await latest_platform_prices(session, list(products.values()), pin.pincode)
     table: dict[tuple[str, str], PriceQuote] = {}
@@ -558,3 +561,28 @@ async def load_quote(session: AsyncSession, user_id: str, quote_id: str) -> dict
         "rule_versions": ctx.get("rule_versions", []),
         "disclaimer": DISCLAIMER,
     }
+
+
+async def price_elsewhere(
+    session: AsyncSession,
+    redis: Redis | None,
+    pin: Pincode,
+    items: list[tuple[str, int]],
+    ctx: CompareContext,
+    exclude_platforms: frozenset[str],
+) -> list[dict[str, Any]]:
+    """Single-app options for a known cart on other platforms (no quote is stored).
+    Used by the Fee X-ray to show what the same items would have cost elsewhere."""
+    if not items:
+        return []
+    products = {
+        str(p.id): p
+        for p in (
+            await session.execute(select(Product).where(Product.id.in_([i for i, _ in items])))
+        ).scalars()
+    }
+    req = CompareRequest(
+        items=[i for i in items if i[0] in products], pincode=pin.pincode, include_split=False
+    )
+    computed = await _compute(session, redis, None, req, pin, products, ctx, exclude_platforms)
+    return computed.options

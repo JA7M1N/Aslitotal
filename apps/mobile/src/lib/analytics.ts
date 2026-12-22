@@ -8,7 +8,10 @@ export type AnalyticsEvent =
   | 'deeplink_clicked'
   | 'checklist_copied'
   | 'return_nudge_shown'
-  | 'return_nudge_tapped';
+  | 'return_nudge_tapped'
+  | 'xray_viewed'
+  | 'xray_shared'
+  | 'shared_text_received';
 
 type Props = Record<string, string | number | boolean | null>;
 type Listener = (event: AnalyticsEvent, props: Props) => void;

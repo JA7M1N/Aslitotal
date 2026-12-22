@@ -1,0 +1,139 @@
+{
+  "verification_id": "01a29f47-a7e2-77cc-bdec-fb303ce2ffca",
+  "status": "parsed",
+  "platform_id": "zepto",
+  "parsed": {
+    "fees": [
+      {
+        "waived": false,
+        "fee_type": "delivery",
+        "label_raw": "Delivery Fee",
+        "amount_paise": 3000
+      },
+      {
+        "waived": false,
+        "fee_type": "late_night",
+        "label_raw": "Late Night Fee",
+        "amount_paise": 3500
+      },
+      {
+        "waived": true,
+        "fee_type": "handling",
+        "label_raw": "Handling Fee",
+        "amount_paise": 0
+      }
+    ],
+    "items": [
+      {
+        "qty": 2,
+        "title": "Amul Taaza Toned Milk 500 ml",
+        "line_total_paise": 5600,
+        "unit_price_paise": 2800
+      },
+      {
+        "qty": 1,
+        "title": "Tata Salt 1 kg",
+        "line_total_paise": 2800,
+        "unit_price_paise": 2800
+      }
+    ],
+    "method": "rules",
+    "discounts": [],
+    "confidence": 0.9,
+    "platform_id": "zepto",
+    "consistency_ok": true,
+    "membership_hint": null,
+    "item_total_paise": 8400,
+    "grand_total_paise": 14900
+  },
+  "consistency_ok": true,
+  "fees_paid_paise": 6500,
+  "item_total_paise": 8400,
+  "fee_pct_of_cart": 77.4,
+  "fee_explanations": [
+    {
+      "fee_type": "delivery",
+      "label": "Delivery Fee",
+      "amount_paise": 3000,
+      "what_it_is": "Charged for delivering small orders. Most apps waive it above a cart value.",
+      "avoidable": false,
+      "how_to_avoid": "Free delivery above ₹199."
+    },
+    {
+      "fee_type": "late_night",
+      "label": "Late Night Fee",
+      "amount_paise": 3500,
+      "what_it_is": "Charged for orders placed late at night.",
+      "avoidable": true,
+      "how_to_avoid": "Order before 11 PM."
+    }
+  ],
+  "avoidable_total_paise": 3500,
+  "alternatives": [
+    {
+      "platform_id": "flipkart_minutes",
+      "total_min": 63300,
+      "total_expected": 63300,
+      "total_max": 63300,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "jiomart",
+      "total_min": 63300,
+      "total_expected": 63300,
+      "total_max": 63300,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "bb_now",
+      "total_min": 63700,
+      "total_expected": 63700,
+      "total_max": 63700,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "amazon_now",
+      "total_min": 65000,
+      "total_expected": 65000,
+      "total_max": 65000,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "instamart",
+      "total_min": 67716,
+      "total_expected": 67716,
+      "total_max": 67716,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "blinkit",
+      "total_min": 69800,
+      "total_expected": 71600,
+      "total_max": 75800,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    },
+    {
+      "platform_id": "dmart_ready",
+      "total_min": 73600,
+      "total_expected": 73600,
+      "total_max": 73600,
+      "confidence": 0.8089,
+      "missing_count": 0,
+      "excluded_reason": null
+    }
+  ],
+  "matched_items": 2,
+  "unmatched_items": 0
+}

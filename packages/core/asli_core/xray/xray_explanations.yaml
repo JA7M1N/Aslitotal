@@ -1,0 +1,47 @@
+# What each fee is and how to avoid it. {gap}, {threshold} and {start} are filled from the
+# platform's fee rules when known. Shown in the Fee X-ray screen; keep it plain and short.
+delivery:
+  what_it_is: Charged for delivering small orders. Most apps waive it above a cart value.
+  avoidable: false
+  how_to_avoid: Free delivery usually starts above a minimum cart value.
+  how_to_avoid_gap: Add {gap} to remove the delivery fee.
+  how_to_avoid_threshold: Free delivery above {threshold}.
+  avoidable_gap_max_paise: 5000
+handling:
+  what_it_is: A flat per-order charge for packing and handling.
+  avoidable: false
+  how_to_avoid: Charged on every order. Fewer, larger orders spread it out.
+small_cart:
+  what_it_is: An extra charge when the cart is below a small minimum value.
+  avoidable: true
+  how_to_avoid: Add items to cross the small-cart limit.
+  how_to_avoid_gap: Add items to cross {threshold} (only {gap} more).
+rain:
+  what_it_is: Added during bad weather, when deliveries are harder.
+  avoidable: false
+  how_to_avoid: Charged while it rains. Ordering later can avoid it.
+late_night:
+  what_it_is: Charged for orders placed late at night.
+  avoidable: true
+  how_to_avoid: Order before 11 PM.
+  how_to_avoid_window: Order before {start}.
+surge:
+  what_it_is: Added at busy times when demand is high.
+  avoidable: false
+  how_to_avoid: Busy hours cost more. Ordering at a quieter time can avoid it.
+platform:
+  what_it_is: A general platform or convenience fee.
+  avoidable: false
+  how_to_avoid: Charged on every order.
+packaging:
+  what_it_is: Charged for bags or packaging.
+  avoidable: false
+  how_to_avoid: Usually charged on every order.
+gst:
+  what_it_is: Tax charged on the app's fees (not on your items).
+  avoidable: false
+  how_to_avoid: Goes down when the other fees go down.
+other:
+  what_it_is: Another charge on the bill.
+  avoidable: false
+  how_to_avoid: Check the app's bill details for what this covers.

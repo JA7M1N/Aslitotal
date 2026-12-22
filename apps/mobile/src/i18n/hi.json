@@ -75,9 +75,45 @@
     "viewCart": ""
   },
   "xray": {
-    "title": "",
+    "title": "फ़ीस एक्स-रे",
     "body": "",
-    "open": ""
+    "open": "",
+    "pick": "",
+    "privacy": "",
+    "reading": "",
+    "sending": "",
+    "waiting": "",
+    "needPincode": "",
+    "readFailed": "",
+    "sendFailed": "",
+    "result": {
+      "headline": "",
+      "headlineNoPct": "",
+      "inconsistent": "",
+      "noFees": "",
+      "avoidable": "",
+      "elsewhere": "",
+      "save": "",
+      "noCheaper": "",
+      "partialMatch": "",
+      "unreadable": "",
+      "shareTitle": "",
+      "includeItems": "",
+      "share": ""
+    },
+    "card": {
+      "paid": "",
+      "avoidable": ""
+    },
+    "shared": {
+      "title": "",
+      "notFound": "",
+      "pickOne": "",
+      "seen": "",
+      "noPrices": "",
+      "stale": "",
+      "outOfStock": ""
+    }
   },
   "savings": {
     "title": "",
