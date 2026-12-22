@@ -34,7 +34,9 @@ class Settings(BaseSettings):
     image_retention_days: int = 7
     upload_url_ttl_seconds: int = 900
     contributor_default_reputation: float = 0.5
-    parser_llm_fallback: bool = False  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
+    parser_llm_fallback: bool = False
+    # Fee rules (Prompt 8): publish new packages/fee-rules configs when the API starts.
+    load_fee_rules_on_startup: bool = True  # PARSER_LLM_FALLBACK=1; needs ANTHROPIC_API_KEY
 
 
 @lru_cache

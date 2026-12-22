@@ -82,10 +82,17 @@ async def seed(session: AsyncSession) -> None:
 
 
 async def main() -> None:
+    from app.fees.store import sync_configs_from_disk
+    from app.redis_client import get_redis
+
     async with get_sessionmaker()() as session, session.begin():
         await seed(session)
+        fees = await sync_configs_from_disk(session, get_redis())
     await get_engine().dispose()
     print(f"seeded {len(PLATFORMS)} platforms, {len(DATA_SOURCE_FLAGS)} data-source flags")
+    print(f"fee configs published: {len(fees.published)}, already loaded: {len(fees.skipped)}")
+    for err in fees.errors:
+        print(f"fee config error: {err}")
 
 
 if __name__ == "__main__":

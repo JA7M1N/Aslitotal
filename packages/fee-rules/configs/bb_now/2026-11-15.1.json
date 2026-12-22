@@ -1,0 +1,42 @@
+{
+  "$schema": "../../fee_rules.schema.json",
+  "platform": "bb_now",
+  "version": "2026-11-15.1",
+  "effective_from": "2026-11-15T00:00:00+05:30",
+  "source": "Rozmo fee tracker Nov 2026 (indicative), verify before launch",
+  "scope": {
+    "city": "*",
+    "pincodes": []
+  },
+  "min_order_paise": 0,
+  "fees": [
+    {
+      "id": "delivery",
+      "type": "threshold",
+      "label": "Delivery fee",
+      "category": "delivery",
+      "applies_below_paise": 19900,
+      "range_paise": [
+        2500,
+        4000
+      ],
+      "assumed": true
+    },
+    {
+      "id": "handling",
+      "type": "flat",
+      "label": "Handling fee",
+      "category": "handling",
+      "amount_paise": 800
+    },
+    {
+      "id": "small_cart",
+      "type": "threshold",
+      "label": "Small cart fee",
+      "category": "small_cart",
+      "applies_below_paise": 9900,
+      "amount_paise": 1500
+    }
+  ],
+  "notes": "Free delivery above ₹199; fee below the threshold assumed."
+}
