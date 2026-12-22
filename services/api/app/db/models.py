@@ -310,8 +310,43 @@ class FeeRuleSet(Base):
     __table_args__ = (
         Index("uq_fee_rule_sets_platform_version", "platform_id", "version", unique=True),
         Index("ix_fee_rule_sets_platform_status_from", "platform_id", "status", "effective_from"),
+        # Exactly one active set per (platform, scope). Published versions are immutable
+        # (trigger trg_fee_rule_sets_immutable, migration 0004).
+        Index(
+            "uq_fee_rule_sets_one_active_per_scope",
+            "platform_id",
+            "scope_city",
+            "scope_pincodes",
+            unique=True,
+            postgresql_where=text("status = 'active'"),
+        ),
         CheckConstraint(
             "effective_to IS NULL OR effective_to > effective_from", name="effective_window"
+        ),
+    )
+
+
+class FeeDriftAlert(Base):
+    __tablename__ = "fee_drift_alerts"
+    id: Mapped[str] = _id()
+    platform_id: Mapped[PlatformId] = _platform_fk()
+    city: Mapped[str] = mapped_column(String(120), nullable=False)
+    fee_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    sample_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    outside_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    example_ids: Mapped[list[str]] = mapped_column(
+        ARRAY(String(64)), nullable=False, server_default="{}"
+    )
+    rule_set_version: Mapped[str | None] = mapped_column(String(32))
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (
+        Index(
+            "ix_fee_drift_alerts_open",
+            "platform_id",
+            "city",
+            "fee_type",
+            postgresql_where=text("resolved_at IS NULL"),
         ),
     )
 

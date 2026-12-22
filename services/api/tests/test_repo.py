@@ -94,7 +94,9 @@ async def test_active_fee_rule_set_scope_precedence(
             _rs("2026-11-01.3", scope_city="Bengaluru", scope_pincodes=["560034"]),
             _rs("2026-11-01.4", status=FeeRuleStatus.DRAFT, scope_pincodes=["560001"]),
             _rs("2026-11-01.5", scope_city="Mumbai"),
-            _rs("2026-12-20.1", effective_from=T0 + timedelta(days=6)),  # future
+            _rs(
+                "2026-12-20.1", scope_city="Delhi", effective_from=T0 + timedelta(days=6)
+            ),  # future
         ]
     )
     await db.flush()

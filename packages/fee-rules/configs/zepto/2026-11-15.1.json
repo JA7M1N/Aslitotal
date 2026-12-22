@@ -1,0 +1,54 @@
+{
+  "$schema": "../../fee_rules.schema.json",
+  "platform": "zepto",
+  "version": "2026-11-15.1",
+  "effective_from": "2026-11-15T00:00:00+05:30",
+  "source": "Rozmo fee tracker Nov 2026 (indicative), verify before launch",
+  "scope": {
+    "city": "*",
+    "pincodes": []
+  },
+  "min_order_paise": 0,
+  "fees": [
+    {
+      "id": "delivery",
+      "type": "threshold",
+      "label": "Delivery fee",
+      "category": "delivery",
+      "applies_below_paise": 19900,
+      "range_paise": [
+        2500,
+        3500
+      ],
+      "assumed": true
+    }
+  ],
+  "threshold_overrides": [
+    {
+      "fee_id": "delivery",
+      "when": {
+        "window": {
+          "start": "19:30",
+          "end": "21:30"
+        },
+        "conditions_any": [
+          "high_demand",
+          "rain"
+        ]
+      },
+      "applies_below_paise_range": [
+        29900,
+        34900
+      ],
+      "note": "Peak / high demand / rain free-delivery threshold"
+    }
+  ],
+  "membership_overrides": [
+    {
+      "membership": "zepto_club",
+      "fee_id": "delivery",
+      "applies_below_paise": 9900
+    }
+  ],
+  "notes": "Delivery fee amount below the threshold is not published; ₹25-35 is an assumption. Handling fee ₹0. No small-cart fee. Peak threshold rises to ₹299-349."
+}

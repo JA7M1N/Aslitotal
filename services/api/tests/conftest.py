@@ -7,6 +7,7 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 
 os.environ.setdefault("ENVIRONMENT", "test")
+os.environ.setdefault("LOAD_FEE_RULES_ON_STARTUP", "0")
 
 import asyncpg  # noqa: E402
 import pytest  # noqa: E402

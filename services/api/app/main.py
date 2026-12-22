@@ -1,6 +1,8 @@
 """FastAPI application factory."""
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,14 +10,32 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.errors import install_error_handlers
 from app.logging_filters import install_log_scrubbing
-from app.routers import catalog, consents, health, ingest, location, matching
+from app.routers import catalog, consents, fees, health, ingest, location, matching
+
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    if get_settings().load_fee_rules_on_startup:
+        from app.db.session import get_sessionmaker
+        from app.fees.store import sync_configs_from_disk
+        from app.redis_client import get_redis
+
+        try:
+            async with get_sessionmaker()() as session, session.begin():
+                report = await sync_configs_from_disk(session, get_redis())
+            log.info("fee configs: published %s, errors %s", report.published, report.errors)
+        except Exception:  # the API must still start (e.g. before migrations)
+            log.warning("fee config sync at startup failed", exc_info=True)
+    yield
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
     logging.basicConfig(level=settings.log_level)
     install_log_scrubbing()
-    app = FastAPI(title="AsliTotal API", version="0.1.0")
+    app = FastAPI(title="AsliTotal API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -29,6 +49,7 @@ def create_app() -> FastAPI:
     app.include_router(consents.router, prefix="/v1")
     app.include_router(ingest.router, prefix="/v1")
     app.include_router(matching.router, prefix="/v1")
+    app.include_router(fees.router, prefix="/v1")
     return app
 
 

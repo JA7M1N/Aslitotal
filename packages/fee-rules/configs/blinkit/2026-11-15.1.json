@@ -1,0 +1,63 @@
+{
+  "$schema": "../../fee_rules.schema.json",
+  "platform": "blinkit",
+  "version": "2026-11-15.1",
+  "effective_from": "2026-11-15T00:00:00+05:30",
+  "source": "Rozmo fee tracker Nov 2026 (indicative), verify before launch",
+  "scope": {
+    "city": "*",
+    "pincodes": []
+  },
+  "min_order_paise": 0,
+  "fees": [
+    {
+      "id": "delivery",
+      "type": "threshold",
+      "label": "Delivery fee",
+      "category": "delivery",
+      "applies_below_paise": 19900,
+      "amount_paise": 3000
+    },
+    {
+      "id": "handling",
+      "type": "flat",
+      "label": "Handling fee",
+      "category": "handling",
+      "amount_paise": 900
+    },
+    {
+      "id": "small_cart",
+      "type": "threshold",
+      "label": "Small cart fee",
+      "category": "small_cart",
+      "applies_below_paise": 9900,
+      "amount_paise": 3000
+    },
+    {
+      "id": "rain",
+      "type": "condition",
+      "label": "Rain fee",
+      "category": "rain",
+      "condition": "rain",
+      "range_paise": [
+        2000,
+        4500
+      ]
+    },
+    {
+      "id": "late_night",
+      "type": "time_window",
+      "label": "Late night fee",
+      "category": "late_night",
+      "window": {
+        "start": "23:00",
+        "end": "05:00"
+      },
+      "range_paise": [
+        2500,
+        4000
+      ]
+    }
+  ],
+  "notes": "Indicative. Rain fee varies with weather severity; late-night fee range seen 23:00-05:00 IST."
+}

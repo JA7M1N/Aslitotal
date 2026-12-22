@@ -1,0 +1,52 @@
+{
+  "$schema": "../../fee_rules.schema.json",
+  "platform": "instamart",
+  "version": "2026-11-15.1",
+  "effective_from": "2026-11-15T00:00:00+05:30",
+  "source": "Rozmo fee tracker Nov 2026 (indicative), verify before launch",
+  "scope": {
+    "city": "*",
+    "pincodes": []
+  },
+  "min_order_paise": 0,
+  "fees": [
+    {
+      "id": "delivery",
+      "type": "threshold",
+      "label": "Delivery fee",
+      "category": "delivery",
+      "applies_below_paise": 14900,
+      "amount_paise": 3000
+    },
+    {
+      "id": "handling",
+      "type": "flat",
+      "label": "Handling fee",
+      "category": "handling",
+      "amount_paise": 1200
+    },
+    {
+      "id": "small_cart",
+      "type": "threshold",
+      "label": "Small cart fee",
+      "category": "small_cart",
+      "applies_below_paise": 9900,
+      "amount_paise": 2000
+    }
+  ],
+  "membership_overrides": [
+    {
+      "membership": "swiggy_one",
+      "fee_id": "delivery",
+      "applies_below_paise": 14900
+    }
+  ],
+  "gst": {
+    "applies_to": [
+      "delivery",
+      "handling"
+    ],
+    "rate_bp": 1800
+  },
+  "notes": "Delivery and handling fees attract 18% GST. Swiggy One threshold reported as ₹149 (same as base); verify member benefits."
+}

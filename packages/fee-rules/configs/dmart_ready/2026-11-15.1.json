@@ -1,0 +1,34 @@
+{
+  "$schema": "../../fee_rules.schema.json",
+  "platform": "dmart_ready",
+  "version": "2026-11-15.1",
+  "effective_from": "2026-11-15T00:00:00+05:30",
+  "source": "Rozmo fee tracker Nov 2026 (indicative), verify before launch",
+  "scope": {
+    "city": "*",
+    "pincodes": []
+  },
+  "min_order_paise": 50000,
+  "fees": [
+    {
+      "id": "delivery",
+      "type": "flat",
+      "label": "Delivery fee",
+      "category": "delivery",
+      "amount_paise": 4900
+    }
+  ],
+  "user_flag_overrides": [
+    {
+      "flag": "dmart_first3",
+      "fee_id": "delivery",
+      "amount_paise": 0,
+      "note": "First 3 orders free"
+    }
+  ],
+  "pickup_option": {
+    "available": true,
+    "fee_paise": 0
+  },
+  "notes": "Minimum order ₹500. Home delivery ₹49; pickup point free. First three orders have free delivery."
+}
