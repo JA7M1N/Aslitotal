@@ -31,7 +31,10 @@ async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[
         report.fee_observations,
         report.price_observations,
     )
-    # Prompt 7 enqueues matching for report.listing_ids here.
+    redis = ctx.get("redis")
+    if redis is not None:
+        for listing_id in report.listing_ids:
+            await redis.enqueue_job("match_listing", listing_id)
     return asdict(report)
 
 

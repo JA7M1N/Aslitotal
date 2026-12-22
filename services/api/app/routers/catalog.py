@@ -17,6 +17,7 @@ from app.catalog.service import (
 from app.db.models import PlatformListing, Product
 from app.db.session import get_session
 from app.errors import ApiError
+from app.matching.service import comparable_substitutes
 from asli_core.domain import MatchStatus, PlatformId, Unit
 
 router = APIRouter(prefix="/catalog", tags=["catalog"])
@@ -155,3 +156,47 @@ async def product_detail(
         ],
         platform_prices=[PlatformPriceOut(**vars(pp)) for pp in prices],
     )
+
+
+class SubstituteOut(BaseModel):
+    product_id: str
+    brand: str
+    name: str
+    variant: str | None
+    net_qty: float
+    unit: Unit
+    pack_count: int
+    price_paise: int
+    unit_price_paise: int
+    is_identical: bool = False
+
+
+@router.get("/products/{product_id}/substitutes", response_model=list[SubstituteOut])
+async def product_substitutes(
+    session: Session,
+    product_id: str,
+    platform: PlatformId,
+    pincode: Annotated[str, Query(pattern=r"^[1-9][0-9]{5}$")],
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+) -> list[SubstituteOut]:
+    """Same-category items at one platform, cheapest per 100 g/ml/pc first. Never identical."""
+    try:
+        uuid.UUID(product_id)
+    except ValueError as exc:
+        raise ApiError(404, "product_not_found", "Unknown product") from exc
+    subs = await comparable_substitutes(session, product_id, platform, pincode, limit)
+    return [
+        SubstituteOut(
+            product_id=s.product.id,
+            brand=s.product.brand,
+            name=s.product.name,
+            variant=s.product.variant,
+            net_qty=float(s.product.net_qty),
+            unit=s.product.unit,
+            pack_count=s.product.pack_count,
+            price_paise=s.price_paise,
+            unit_price_paise=s.unit_price_paise,
+            is_identical=s.is_identical,
+        )
+        for s in subs
+    ]

@@ -7,7 +7,7 @@ COMPOSE := docker compose $(COMPOSE_FILES)
 UV := uv run --frozen
 PY_TEST_ENV := ENVIRONMENT=test
 
-.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices storage-init gen-client
+.PHONY: install up down logs test test-py test-ts lint lint-py lint-ts fmt migrate seed import-pincodes import-golden refresh-prices storage-init eval-matching rebuild-embeddings gen-client
 
 install: ## Install Python (uv) and JS dependencies
 	uv sync --frozen --all-packages
@@ -45,6 +45,12 @@ import-golden: ## make import-golden FILE=services/api/fixtures/golden_sample.cs
 refresh-prices: ## make refresh-prices CLUSTER=tdr1w [ADAPTER=mock]
 	@test -n "$(CLUSTER)" || (echo "usage: make refresh-prices CLUSTER=<geohash5>" && exit 1)
 	$(COMPOSE) exec -T worker python -m worker.enqueue refresh_golden_prices $(CLUSTER) $(ADAPTER)
+
+eval-matching: ## Precision/recall + confusion table of the matcher on the labelled eval set
+	cd packages/core && $(UV) python -m tests.matching.evaluate
+
+rebuild-embeddings: ## Encode products missing an embedding (worker job)
+	$(COMPOSE) exec -T worker python -m worker.enqueue rebuild_embeddings
 
 test: test-py test-ts
 

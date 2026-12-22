@@ -63,6 +63,15 @@ numbers, emails, order ids and address lines, shows the user exactly what will b
 - `PARSER_LLM_FALLBACK=1` (+ `ANTHROPIC_API_KEY`) retries failed parses with Claude on the
   redacted text only; its output is schema-validated and re-checked locally.
 
+### Product matching
+
+Listings are matched to canonical products by EAN, then `norm_key`, then a rules-based fuzzy score
+(same brand, quantity within ±10%, variant/pack agreement). Pack-count, fat % and flavour conflicts
+are never auto-matched; uncertain cases go to `GET /v1/admin/matching/review`.
+`make eval-matching` prints precision/recall on the labelled eval set. Candidate retrieval also uses
+pgvector embeddings (`make rebuild-embeddings`); set `MATCHING_ENCODER=minilm` and install the
+`embeddings` extra for the multilingual MiniLM model (default is a dependency-free hashing encoder).
+
 ### TypeScript client
 
 With the API running: `make gen-client` regenerates `packages/shared-ts/src/schema.d.ts`.
