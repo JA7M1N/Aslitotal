@@ -468,8 +468,19 @@ class Verification(Base):
     needs_review: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=false()
     )
+    # Accuracy loop (Prompt 14): link to the quote option it checks, or "unlinked".
+    quote_option_id: Mapped[str | None] = _fk(
+        "quote_options.id", nullable=True, ondelete="SET NULL"
+    )
+    quote_link: Mapped[str | None] = mapped_column(String(16))  # linked | unlinked
+    item_overlap: Mapped[float | None] = mapped_column(Float)
     __table_args__ = (
         Index("ix_verifications_user_created", "user_id", "created_at"),
+        Index(
+            "ix_verifications_matched",
+            "created_at",
+            postgresql_where=text("status = 'matched' AND error_paise IS NOT NULL"),
+        ),
         Index("ix_verifications_needs_review", "created_at", postgresql_where=text("needs_review")),
         Index(
             "ix_verifications_retention",
@@ -490,6 +501,45 @@ class AccuracyStat(Base):
     mae_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
     bias_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
     computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class Contributor(Base):
+    """Reputation (0..1) of a user's contributed facts; scales their price confidence."""
+
+    __tablename__ = "contributors"
+    user_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    score: Mapped[float] = mapped_column(Float, nullable=False, default=0.5, server_default="0.5")
+    contributions: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
+    agreements: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    outliers: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    updated_at: Mapped[datetime] = _created_at()
+
+
+class AdminAlert(Base):
+    """Operational alerts for the admin console (e.g. systematic quote bias)."""
+
+    __tablename__ = "admin_alerts"
+    id: Mapped[str] = _id()
+    kind: Mapped[str] = mapped_column(String(40), nullable=False)
+    platform_id: Mapped[PlatformId | None] = mapped_column(PlatformEnum, ForeignKey("platforms.id"))
+    scope: Mapped[str] = mapped_column(String(80), nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (
+        Index(
+            "uq_admin_alerts_open",
+            "kind",
+            "platform_id",
+            "scope",
+            unique=True,
+            postgresql_where=text("resolved_at IS NULL"),
+        ),
+    )
 
 
 class SavingsLedger(Base):

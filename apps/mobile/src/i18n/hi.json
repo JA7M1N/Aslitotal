@@ -127,7 +127,8 @@
     "memberships": "",
     "apiChecking": "",
     "apiOk": "",
-    "apiDown": ""
+    "apiDown": "",
+    "verifications": ""
   },
   "cart": {
     "title": "",
@@ -175,7 +176,8 @@
     "excluded_below_min_order": "",
     "excluded_not_available": "",
     "excluded_no_fee_rules": "",
-    "rank": ""
+    "rank": "",
+    "verify": ""
   },
   "checklist": {
     "title": "",
@@ -190,5 +192,24 @@
     "returnTitle": "",
     "returnAction": "",
     "dismiss": ""
+  },
+  "verify": {
+    "title": "",
+    "thanksTitle": "",
+    "helped": "",
+    "helpedSoon": "",
+    "seeXray": "",
+    "listTitle": "",
+    "none": "",
+    "unknownApp": "",
+    "status": {
+      "pending": "",
+      "parsed": "",
+      "unlinked": "",
+      "rejected": "",
+      "close": "",
+      "higher": "",
+      "lower": ""
+    }
   }
 }

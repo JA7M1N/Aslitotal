@@ -10,15 +10,21 @@ import { Button } from './Button';
 import { colors } from './theme';
 
 /** After a click-out, coming back within 2 hours offers a quick checkout verification. */
+function verifyLastQuote(quoteId: string | null) {
+  if (quoteId) router.push({ pathname: '/xray/intake', params: { quoteId } });
+  else router.push('/xray/intake');
+}
+
 export function ReturnNudge({
-  onVerify = () => router.push('/xray/intake'),
+  onVerify = verifyLastQuote,
 }: {
-  onVerify?: () => void;
+  onVerify?: (quoteId: string | null) => void;
 }) {
   const { t } = useTranslation();
   const last = useActivity((s) => s.lastClickOutAt);
   const handled = useActivity((s) => s.nudgeHandledAt);
   const handle = useActivity((s) => s.handleNudge);
+  const quoteId = useActivity((s) => s.lastClickQuoteId);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -43,7 +49,7 @@ export function ReturnNudge({
             handle();
             setVisible(false);
             track('return_nudge_tapped');
-            onVerify();
+            onVerify(quoteId);
           }}
         />
         <Button

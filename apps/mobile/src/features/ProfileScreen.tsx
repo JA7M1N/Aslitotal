@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +14,7 @@ type Props = {
   memberships: string[];
   onChangePincode: () => void;
   onChangeMemberships: () => void;
+  onOpenVerifications?: () => void;
   health?: () => Promise<{ status: string }>;
 };
 
@@ -24,6 +26,7 @@ export function ProfileScreen({
   memberships,
   onChangePincode,
   onChangeMemberships,
+  onOpenVerifications = () => router.push('/verifications'),
   health = fetchHealth,
 }: Props) {
   const { t } = useTranslation();
@@ -68,6 +71,12 @@ export function ProfileScreen({
         variant="secondary"
         label={t('profile.memberships')}
         onPress={onChangeMemberships}
+      />
+      <Button
+        testID="open-verifications"
+        variant="secondary"
+        label={t('profile.verifications')}
+        onPress={onOpenVerifications}
       />
       <Text style={styles.muted} accessibilityLabel="API status" testID="api-status">
         {apiLabel}

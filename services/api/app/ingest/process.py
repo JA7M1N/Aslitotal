@@ -13,8 +13,10 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.accuracy.reputation import apply_events, consensus_prices, get_reputation, price_event
 from app.db.models import FeeObservation, PlatformListing, PriceObservation, Verification
 from app.location.coverage import record_coverage
+from asli_core.accuracy import ReputationEvent
 from asli_core.domain import (
     CoverageStatus,
     MatchStatus,
@@ -46,6 +48,7 @@ class ParseReport:
     fee_observations: int = 0
     price_observations: int = 0
     listing_ids: list[str] = field(default_factory=list)
+    quote_id: str | None = None
 
 
 def contrib_ref(title: str) -> str:
@@ -79,7 +82,7 @@ async def process_verification(
     session: AsyncSession,
     verification_id: str,
     *,
-    reputation: float = 0.5,
+    reputation: float | None = None,
     llm_client: AsyncAnthropic | None = None,
     llm_fallback: bool = False,
 ) -> ParseReport:
@@ -106,6 +109,7 @@ async def process_verification(
         consistency_ok=parsed.consistency_ok,
         needs_review=not parsed.consistency_ok or parsed.platform_id is None,
         method=parsed.method,
+        quote_id=str(v.quote_id) if v.quote_id else None,
     )
     v.parsed = parsed.model_dump(mode="json")
     v.platform_id = parsed.platform_id
@@ -117,8 +121,13 @@ async def process_verification(
     # Facts are only written for self-consistent parses with a known platform and pincode.
     # Everything else waits in the admin review queue (needs_review).
     if report.needs_review or v.pincode is None or parsed.platform_id is None:
+        if v.user_id is not None and not parsed.consistency_ok:
+            await apply_events(session, v.user_id, [ReputationEvent.INCONSISTENT])
         await session.flush()
         return report
+
+    if reputation is None:
+        reputation = await get_reputation(session, v.user_id)
 
     platform_id = PlatformId(parsed.platform_id)
     observed_at = v.captured_at or datetime.now(UTC)
@@ -140,6 +149,7 @@ async def process_verification(
         report.fee_observations += 1
 
     confidence = round(max(0.0, min(1.0, parsed.confidence * reputation)), 3)
+    events: list[ReputationEvent] = []
     for item in parsed.items:
         ref = contrib_ref(item.title)
         await session.execute(
@@ -160,6 +170,11 @@ async def process_verification(
         assert listing_id is not None
         report.listing_ids.append(str(listing_id))
         unit = item.unit_price_paise or item.line_total_paise // max(item.qty, 1)
+        others = await consensus_prices(
+            session, platform_id, v.pincode, str(listing_id), v.user_id, observed_at
+        )
+        if (event := price_event(unit, others)) is not None:
+            events.append(event)
         session.add(
             PriceObservation(
                 listing_id=listing_id,
@@ -174,6 +189,17 @@ async def process_verification(
             )
         )
         report.price_observations += 1
+
+    if v.user_id is not None:
+        # One verdict per contribution: any outlier price outweighs agreeing ones.
+        verdict = (
+            [ReputationEvent.OUTLIER]
+            if ReputationEvent.OUTLIER in events
+            else [ReputationEvent.AGREES]
+            if events
+            else []
+        )
+        await apply_events(session, v.user_id, verdict)
 
     await record_coverage(
         session, platform_id, v.pincode, CoverageStatus.SERVICEABLE, CONTRIB_SOURCE, observed_at

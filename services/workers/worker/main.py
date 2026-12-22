@@ -6,6 +6,7 @@ from arq import cron
 from arq.connections import RedisSettings
 
 from worker.config import get_config
+from worker.jobs_accuracy import compute_accuracy_stats, match_verification_to_quote
 from worker.jobs_fees import detect_fee_drift
 from worker.jobs_ingest import parse_verification, purge_images
 from worker.jobs_matching import match_listing, rebuild_embeddings
@@ -26,11 +27,14 @@ class WorkerSettings:
         match_listing,
         rebuild_embeddings,
         detect_fee_drift,
+        match_verification_to_quote,
+        compute_accuracy_stats,
     ]
     # 03:30 IST daily = 22:00 UTC
     cron_jobs: ClassVar[list[Any]] = [
         cron(purge_images, hour=22, minute=0, run_at_startup=False),
         cron(detect_fee_drift, minute=15, run_at_startup=False),  # hourly
+        cron(compute_accuracy_stats, minute={0, 30}, run_at_startup=False),  # every 30 min
     ]
     redis_settings = RedisSettings.from_dsn(get_config().redis_url)
     max_jobs = 10

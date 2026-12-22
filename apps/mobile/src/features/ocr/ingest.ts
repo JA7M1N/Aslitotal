@@ -14,6 +14,7 @@ export type IngestPayload = {
   pincode: string;
   blocks: OcrBlock[];
   image_upload_id?: string;
+  quote_id?: string;
 };
 
 type Fetch = typeof globalThis.fetch;
@@ -32,6 +33,7 @@ export function buildIngestPayload(input: {
   capturedAt: Date;
   platformHint?: PlatformId;
   imageUploadId?: string;
+  quoteId?: string;
 }): IngestPayload {
   const payload: IngestPayload = {
     captured_at: input.capturedAt.toISOString(),
@@ -40,6 +42,7 @@ export function buildIngestPayload(input: {
   };
   if (input.platformHint) payload.platform_hint = input.platformHint;
   if (input.imageUploadId) payload.image_upload_id = input.imageUploadId;
+  if (input.quoteId) payload.quote_id = input.quoteId;
   return payload;
 }
 

@@ -127,7 +127,8 @@
     "memberships": "Memberships",
     "apiChecking": "API: checking…",
     "apiOk": "API: {{status}}",
-    "apiDown": "API: unreachable"
+    "apiDown": "API: unreachable",
+    "verifications": "Your verifications"
   },
   "cart": {
     "title": "Your cart",
@@ -175,7 +176,8 @@
     "excluded_below_min_order": "Below the minimum order",
     "excluded_not_available": "None of these items available",
     "excluded_no_fee_rules": "No fee data for this area yet",
-    "rank": "#{{rank}}"
+    "rank": "#{{rank}}",
+    "verify": "Ordered? Verify your checkout total"
   },
   "checklist": {
     "title": "Add these in {{name}}",
@@ -190,5 +192,24 @@
     "returnTitle": "Ordered? Verify your total in 15 seconds",
     "returnAction": "Verify",
     "dismiss": "Dismiss"
+  },
+  "verify": {
+    "title": "Thank you",
+    "thanksTitle": "Thanks for checking our total",
+    "helped": "You helped improve accuracy for {{people}} people near you.",
+    "helpedSoon": "Your check helps make totals more accurate for people near you.",
+    "seeXray": "See your Fee X-ray",
+    "listTitle": "Your verifications",
+    "none": "No verifications yet. After you order, share your checkout screenshot to check our total.",
+    "unknownApp": "Unknown app",
+    "status": {
+      "pending": "Reading…",
+      "parsed": "Read, not compared with a quote",
+      "unlinked": "Different items from the quote, kept as a price contribution",
+      "rejected": "Couldn't read this screenshot",
+      "close": "Our total was within {{amount}}",
+      "higher": "Checkout was {{amount}} more than we said",
+      "lower": "Checkout was {{amount}} less than we said"
+    }
   }
 }

@@ -19,7 +19,6 @@ async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[
         report = await process_verification(
             session,
             verification_id,
-            reputation=settings.contributor_default_reputation,
             llm_fallback=settings.parser_llm_fallback,
         )
     log.info(
@@ -35,6 +34,8 @@ async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[
     if redis is not None:
         for listing_id in report.listing_ids:
             await redis.enqueue_job("match_listing", listing_id)
+        if report.quote_id and report.status == "parsed":
+            await redis.enqueue_job("match_verification_to_quote", verification_id)
     return asdict(report)
 
 

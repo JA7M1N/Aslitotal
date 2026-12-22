@@ -55,6 +55,8 @@ type Step =
 type Props = {
   pincode: string | null;
   initialUri?: string | null;
+  /** Verifying a quote: the checkout is checked against it. */
+  quoteId?: string | null;
   onSubmitted: (verificationId: string) => void;
   deps?: IntakeDeps;
 };
@@ -62,6 +64,7 @@ type Props = {
 export function ScreenshotIntake({
   pincode,
   initialUri,
+  quoteId,
   onSubmitted,
   deps = defaultIntakeDeps,
 }: Props) {
@@ -123,6 +126,7 @@ export function ScreenshotIntake({
         pincode,
         capturedAt: deps.now(),
         imageUploadId,
+        quoteId: quoteId ?? undefined,
       });
       onSubmitted(await deps.submit(payload));
     } catch {

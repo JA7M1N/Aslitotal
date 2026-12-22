@@ -22,14 +22,18 @@ describe('ReturnNudge', () => {
       listeners.push(cb as (s: string) => void);
       return { remove: jest.fn() } as never;
     });
-    useActivity.setState({ lastClickOutAt: Date.now() - 10 * 60_000, nudgeHandledAt: null });
+    useActivity.setState({
+      lastClickOutAt: Date.now() - 10 * 60_000,
+      lastClickQuoteId: 'q-123',
+      nudgeHandledAt: null,
+    });
     const onVerify = jest.fn();
     await render(<ReturnNudge onVerify={onVerify} />);
     expect(screen.queryByTestId('return-nudge')).toBeNull();
     await act(async () => listeners.forEach((l) => l('active')));
     expect(screen.getByText('Ordered? Verify your total in 15 seconds')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('return-nudge-verify'));
-    expect(onVerify).toHaveBeenCalled();
+    expect(onVerify).toHaveBeenCalledWith('q-123'); // verification is checked against that quote
     expect(screen.queryByTestId('return-nudge')).toBeNull();
     expect(useActivity.getState().nudgeHandledAt).not.toBeNull();
   });
