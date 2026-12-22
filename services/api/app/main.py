@@ -13,8 +13,10 @@ from app.logging_filters import install_log_scrubbing
 from app.routers import (
     admin,
     admin_affiliate,
+    admin_b2b,
     affiliate,
     auth,
+    b2b,
     carts,
     catalog,
     compare,
@@ -25,6 +27,7 @@ from app.routers import (
     location,
     matching,
     me,
+    public,
     savings,
     verifications,
     xray,
@@ -78,6 +81,9 @@ def create_app() -> FastAPI:
     app.include_router(savings.router, prefix="/v1")
     app.include_router(admin.router, prefix="/v1")
     app.include_router(admin_affiliate.router, prefix="/v1")
+    app.include_router(admin_b2b.router, prefix="/v1")
+    app.include_router(public.router, prefix="/v1")
+    app.include_router(b2b.router)
     return app
 
 

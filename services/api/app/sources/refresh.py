@@ -143,6 +143,7 @@ async def refresh_golden_prices(
                         source=PriceSource(item.source),
                         source_ref=item.source_ref,
                         confidence=item.confidence,
+                        adapter_id=adapter_id,
                     )
                 )
                 report.observations += 1

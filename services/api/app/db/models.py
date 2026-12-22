@@ -273,6 +273,7 @@ class PriceObservation(Base):
     source_ref: Mapped[str | None] = mapped_column(String(255))
     confidence: Mapped[float] = mapped_column(Float, nullable=False)
     contributor_user_id: Mapped[str | None] = _fk("users.id", nullable=True, ondelete="SET NULL")
+    adapter_id: Mapped[str | None] = mapped_column(String(64))  # set for adapter-sourced rows
     __table_args__ = (
         CheckConstraint("price_paise >= 0", name="price_nonneg"),
         CheckConstraint("mrp_paise IS NULL OR mrp_paise >= 0", name="mrp_nonneg"),
@@ -726,6 +727,8 @@ class B2BApiKey(Base):
     id: Mapped[str] = _id()
     org_id: Mapped[str] = _fk("b2b_orgs.id", ondelete="CASCADE")
     key_hash: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
+    key_prefix: Mapped[str] = mapped_column(String(12), nullable=False, default="")
+    created_at: Mapped[datetime] = _created_at()
     scopes: Mapped[list[str]] = mapped_column(
         ARRAY(String(40)), nullable=False, server_default="{}"
     )
@@ -737,11 +740,77 @@ class B2BWatchlist(Base):
     __tablename__ = "b2b_watchlists"
     id: Mapped[str] = _id()
     org_id: Mapped[str] = _fk("b2b_orgs.id", ondelete="CASCADE")
+    name: Mapped[str] = mapped_column(String(120), nullable=False, default="Watchlist")
     product_ids: Mapped[list[str]] = mapped_column(
         ARRAY(Uuid(as_uuid=False)), nullable=False, server_default="{}"
     )
     pincodes: Mapped[list[str]] = mapped_column(
         ARRAY(String(6)), nullable=False, server_default="{}"
+    )
+
+
+class B2BDaily(Base):
+    """One aggregated cell: product x platform x pincode cluster x IST day (no personal data)."""
+
+    __tablename__ = "b2b_daily"
+    product_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("products.id", ondelete="CASCADE"), primary_key=True
+    )
+    platform_id: Mapped[PlatformId] = mapped_column(PlatformEnum, primary_key=True)
+    cluster_id: Mapped[str] = mapped_column(String(16), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True, index=True)
+    suppressed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    licensed_only: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    obs_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    distinct_contributors: Mapped[int] = mapped_column(Integer, nullable=False)
+    median_price_paise: Mapped[int | None] = mapped_column(BigInteger)
+    min_price_paise: Mapped[int | None] = mapped_column(BigInteger)
+    in_stock_rate: Mapped[float | None] = mapped_column(Float)
+    low_30d_paise: Mapped[int | None] = mapped_column(BigInteger)
+    median_mrp_paise: Mapped[int | None] = mapped_column(BigInteger)
+    discount_vs_mrp_pct: Mapped[float | None] = mapped_column(Float)
+    fee_load_500_paise: Mapped[int | None] = mapped_column(BigInteger)
+    fee_load_500_verified_paise: Mapped[int | None] = mapped_column(BigInteger)
+    computed_at: Mapped[datetime] = _created_at()
+
+
+class FeeIndexMonthly(Base):
+    __tablename__ = "fee_index_monthly"
+    platform_id: Mapped[PlatformId] = mapped_column(PlatformEnum, primary_key=True)
+    city: Mapped[str] = mapped_column(String(80), primary_key=True)
+    month: Mapped[str] = mapped_column(String(7), primary_key=True)  # YYYY-MM (IST)
+    orders: Mapped[int] = mapped_column(Integer, nullable=False)
+    avg_fees_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    fee_type_share: Mapped[dict[str, float]] = mapped_column(JSONB, nullable=False)
+    avg_fee_by_type_paise: Mapped[dict[str, int]] = mapped_column(JSONB, nullable=False)
+    computed_at: Mapped[datetime] = _created_at()
+
+
+class B2BUsage(Base):
+    __tablename__ = "b2b_usage"
+    id: Mapped[str] = _id()
+    org_id: Mapped[str] = _fk("b2b_orgs.id", ondelete="CASCADE")
+    api_key_id: Mapped[str] = _fk("b2b_api_keys.id", ondelete="CASCADE")
+    endpoint: Mapped[str] = mapped_column(String(80), nullable=False)
+    status: Mapped[int] = mapped_column(Integer, nullable=False)
+    rows_returned: Mapped[int] = mapped_column(Integer, nullable=False)
+    ts: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("ix_b2b_usage_org_ts", "org_id", "ts"),)
+
+
+class B2BExport(Base):
+    __tablename__ = "b2b_exports"
+    id: Mapped[str] = _id()
+    org_id: Mapped[str] = _fk("b2b_orgs.id", ondelete="CASCADE")
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="queued")
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    object_key: Mapped[str | None] = mapped_column(String(255))
+    row_count: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created_at()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("status IN ('queued', 'running', 'done', 'failed')", name="status"),
     )
 
 

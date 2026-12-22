@@ -15,10 +15,13 @@ if TYPE_CHECKING:
     from mypy_boto3_s3 import S3Client
 
 SCREENSHOT_PREFIX = "screenshots/"
+B2B_EXPORT_PREFIX = "b2b-exports/"
 
 
 class ObjectStore(Protocol):
     def presign_put(self, key: str, content_type: str, expires_in: int) -> str: ...
+    def presign_get(self, key: str, expires_in: int) -> str: ...
+    def put_bytes(self, key: str, data: bytes, content_type: str) -> None: ...
     def delete(self, key: str) -> None: ...
 
 
@@ -52,6 +55,14 @@ class S3Store:
             ExpiresIn=expires_in,
         )
 
+    def presign_get(self, key: str, expires_in: int) -> str:
+        return self.presign_client.generate_presigned_url(
+            "get_object", Params={"Bucket": self.bucket, "Key": key}, ExpiresIn=expires_in
+        )
+
+    def put_bytes(self, key: str, data: bytes, content_type: str) -> None:
+        self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type)
+
     def delete(self, key: str) -> None:
         self.client.delete_object(Bucket=self.bucket, Key=key)
 
@@ -69,7 +80,13 @@ class S3Store:
                         "Filter": {"Prefix": SCREENSHOT_PREFIX},
                         "Status": "Enabled",
                         "Expiration": {"Days": self.retention_days},
-                    }
+                    },
+                    {
+                        "ID": "expire-b2b-exports",
+                        "Filter": {"Prefix": B2B_EXPORT_PREFIX},
+                        "Status": "Enabled",
+                        "Expiration": {"Days": 7},
+                    },
                 ]
             },
         )

@@ -217,3 +217,131 @@ code.diff {
   font-size: 12px;
   word-break: break-all;
 }
+
+/* --- B2B dashboard and public fee index ------------------------------------------------------ */
+main.wide {
+  max-width: 1280px;
+}
+.b2b-login {
+  max-width: 420px;
+}
+.b2b-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.b2b section {
+  margin-top: 32px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row.spread {
+  justify-content: space-between;
+}
+.muted {
+  opacity: 0.7;
+  font-size: 14px;
+}
+.error {
+  color: #dc3c3d;
+}
+button[aria-pressed="true"] {
+  font-weight: 600;
+  outline: 2px solid currentColor;
+}
+.picker {
+  list-style: none;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table.data,
+table.heatmap,
+table.timeline {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 14px;
+}
+table.data th,
+table.data td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid #8883;
+}
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th .sub {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.7;
+}
+table.heatmap td {
+  min-width: 84px;
+  padding: 10px;
+  text-align: center;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+table.heatmap td.empty,
+table.timeline td.empty {
+  opacity: 0.4;
+}
+table.timeline td {
+  min-width: 34px;
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+table.timeline td.instock {
+  background: #cce3fd;
+  color: #0b0b0b;
+}
+table.timeline td.stockout {
+  background: #dc3c3d;
+  color: #ffffff;
+}
+.legend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.badge {
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.badge.warn {
+  background: #fab50033;
+}
+.badge.ok {
+  background: #0aac2333;
+}
+.fee-index table {
+  margin: 16px 0;
+}
+a.button {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}
