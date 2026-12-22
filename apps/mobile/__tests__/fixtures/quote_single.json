@@ -1,0 +1,267 @@
+{
+  "quote_id": "01a29f33-dffc-790e-9048-72d78a67b54c",
+  "generated_at": "2026-12-22T19:21:46.692697Z",
+  "pincode": "560034",
+  "local_time": "23:30",
+  "options": [
+    {
+      "option_id": "01a29f33-e000-71f5-9fbb-c05c182c013d",
+      "kind": "single",
+      "platforms": [
+        "jiomart"
+      ],
+      "rank": 1,
+      "excluded_reason": null,
+      "subtotal_paise": 124100,
+      "fee_lines": [],
+      "missing_penalty_paise": 0,
+      "total_min": 124100,
+      "total_expected": 124100,
+      "total_max": 124100,
+      "confidence": 0.8629,
+      "accuracy_badge": {
+        "verified": false,
+        "pct_within_10": null,
+        "n": 0
+      },
+      "last_observed_at": "2026-12-22T19:06:57.946168Z",
+      "missing": [],
+      "substituted": [],
+      "assignment": {},
+      "lines": [
+        {
+          "platform_id": "jiomart",
+          "product_id": "01a2752d-1f11-73c7-b73e-115a2aa86bdc",
+          "title": "Amul Butter 500 g",
+          "qty": 1,
+          "unit_price_paise": 36400,
+          "line_total_paise": 36400,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        },
+        {
+          "platform_id": "jiomart",
+          "product_id": "01a2752d-1f11-7d14-9ee0-8dab26ae42fd",
+          "title": "Amul Butter 100 g",
+          "qty": 2,
+          "unit_price_paise": 38900,
+          "line_total_paise": 77800,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        },
+        {
+          "platform_id": "jiomart",
+          "product_id": "01a2752d-1f11-7815-9b91-0e1a8846c1ef",
+          "title": "Amul Fresh Paneer 200 g",
+          "qty": 3,
+          "unit_price_paise": 3300,
+          "line_total_paise": 9900,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        }
+      ],
+      "nudges": [],
+      "explanation": [
+        "3 item(s) for ₹1,241.",
+        "Fee rules version 2026-11-15.1.",
+        "Total ₹1,241, confidence 86%."
+      ],
+      "rule_versions": [
+        "jiomart@2026-11-15.1"
+      ]
+    },
+    {
+      "option_id": "01a29f33-e00b-71b3-89b7-9689a1efed1a",
+      "kind": "single",
+      "platforms": [
+        "zepto"
+      ],
+      "rank": 6,
+      "excluded_reason": null,
+      "subtotal_paise": 131300,
+      "fee_lines": [],
+      "missing_penalty_paise": 0,
+      "total_min": 131300,
+      "total_expected": 131300,
+      "total_max": 131300,
+      "confidence": 0.8629,
+      "accuracy_badge": {
+        "verified": false,
+        "pct_within_10": null,
+        "n": 0
+      },
+      "last_observed_at": "2026-12-22T19:06:57.899474Z",
+      "missing": [],
+      "substituted": [],
+      "assignment": {},
+      "lines": [
+        {
+          "platform_id": "zepto",
+          "product_id": "01a2752d-1f11-73c7-b73e-115a2aa86bdc",
+          "title": "Amul Butter 500 g",
+          "qty": 1,
+          "unit_price_paise": 38600,
+          "line_total_paise": 38600,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        },
+        {
+          "platform_id": "zepto",
+          "product_id": "01a2752d-1f11-7d14-9ee0-8dab26ae42fd",
+          "title": "Amul Butter 100 g",
+          "qty": 2,
+          "unit_price_paise": 41100,
+          "line_total_paise": 82200,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        },
+        {
+          "platform_id": "zepto",
+          "product_id": "01a2752d-1f11-7815-9b91-0e1a8846c1ef",
+          "title": "Amul Fresh Paneer 200 g",
+          "qty": 3,
+          "unit_price_paise": 3500,
+          "line_total_paise": 10500,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        }
+      ],
+      "nudges": [],
+      "explanation": [
+        "3 item(s) for ₹1,313.",
+        "Fee rules version 2026-11-15.1.",
+        "Total ₹1,313, confidence 86%."
+      ],
+      "rule_versions": [
+        "zepto@2026-11-15.1"
+      ]
+    },
+    {
+      "option_id": "01a29f33-e00d-7933-9a30-66fd98195e27",
+      "kind": "single",
+      "platforms": [
+        "blinkit"
+      ],
+      "rank": 7,
+      "excluded_reason": null,
+      "subtotal_paise": 50300,
+      "fee_lines": [
+        {
+          "platform_id": "blinkit",
+          "fee_id": "handling",
+          "label": "Handling fee",
+          "min": 900,
+          "expected": 900,
+          "max": 900,
+          "assumed": false,
+          "reason": "charged on every order"
+        },
+        {
+          "platform_id": "blinkit",
+          "fee_id": "rain",
+          "label": "Rain fee",
+          "min": 0,
+          "expected": 1000,
+          "max": 4500,
+          "assumed": false,
+          "reason": "possible if rain"
+        },
+        {
+          "platform_id": "blinkit",
+          "fee_id": "late_night",
+          "label": "Late night fee",
+          "min": 2500,
+          "expected": 3300,
+          "max": 4000,
+          "assumed": false,
+          "reason": "23:00-05:00 IST"
+        }
+      ],
+      "missing_penalty_paise": 77200,
+      "total_min": 130900,
+      "total_expected": 132700,
+      "total_max": 136900,
+      "confidence": 0.5753,
+      "accuracy_badge": {
+        "verified": false,
+        "pct_within_10": null,
+        "n": 0
+      },
+      "last_observed_at": "2026-12-22T19:06:56.901650Z",
+      "missing": [
+        {
+          "product_id": "01a2752d-1f11-7d14-9ee0-8dab26ae42fd",
+          "title": "Amul Butter 100 g"
+        }
+      ],
+      "substituted": [],
+      "assignment": {},
+      "lines": [
+        {
+          "platform_id": "blinkit",
+          "product_id": "01a2752d-1f11-73c7-b73e-115a2aa86bdc",
+          "title": "Amul Butter 500 g",
+          "qty": 1,
+          "unit_price_paise": 39800,
+          "line_total_paise": 39800,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        },
+        {
+          "platform_id": "blinkit",
+          "product_id": "01a2752d-1f11-7815-9b91-0e1a8846c1ef",
+          "title": "Amul Fresh Paneer 200 g",
+          "qty": 3,
+          "unit_price_paise": 3500,
+          "line_total_paise": 10500,
+          "substitute_product_id": null,
+          "substitute_title": null,
+          "substitute_unit_price_paise": null,
+          "substitute_unit_basis": null
+        }
+      ],
+      "nudges": [],
+      "explanation": [
+        "2 item(s) for ₹503.",
+        "Handling fee ₹9: charged on every order.",
+        "Rain fee ₹0–₹45 (expected ₹10): possible if rain.",
+        "Late night fee ₹25–₹40 (expected ₹33): 23:00-05:00 IST.",
+        "Fee rules version 2026-11-15.1.",
+        "Not available: Amul Butter 100 g. Added ₹772 (cheapest price elsewhere) so totals compare fairly.",
+        "Total ₹1,309–₹1,369 (expected ₹1,327), confidence 58%."
+      ],
+      "rule_versions": [
+        "blinkit@2026-11-15.1"
+      ]
+    }
+  ],
+  "explanation": [
+    "Cheapest: JioMart at ₹1,241 expected (all fees included).",
+    "A 2-app split would not be cheaper than one app."
+  ],
+  "rule_versions": [
+    "amazon_now@2026-11-15.1",
+    "bb_now@2026-11-15.1",
+    "blinkit@2026-11-15.1",
+    "dmart_ready@2026-11-15.1",
+    "flipkart_minutes@2026-11-15.1",
+    "instamart@2026-11-15.1",
+    "jiomart@2026-11-15.1",
+    "zepto@2026-11-15.1"
+  ],
+  "disclaimer": "Estimated totals. Fees vary by time, weather and account. Not affiliated with any platform."
+}

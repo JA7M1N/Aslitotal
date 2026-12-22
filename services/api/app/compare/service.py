@@ -37,6 +37,7 @@ from app.fees.store import get_active_rule_set
 from app.jobs import JobQueue
 from app.matching.service import to_ref
 from asli_core.domain import CoverageStatus, PlatformId, QuoteOptionKind
+from asli_core.domain.normalise import unit_price_paise
 from asli_core.fees import RuleSet
 from asli_core.matching.substitutes import rank_substitutes
 from asli_core.optimiser import (
@@ -151,9 +152,10 @@ async def _substitutes(
     products: dict[str, Product],
     need: set[tuple[str, str]],
     pincode: str,
+    seen: dict[str, Product],
 ) -> dict[tuple[str, str], list[SubstituteQuote]]:
     """Comparable items (same category and unit, similar pack size) for (product, platform)
-    pairs without a usable price. Two queries in total."""
+    pairs without a usable price. Two queries in total. Candidate products go into `seen`."""
     if not need:
         return {}
     cats = {products[pid].category for pid, _ in need if products[pid].category}
@@ -191,6 +193,7 @@ async def _substitutes(
             if lo <= (p.net_qty * p.pack_count) / total <= hi
         ]
         obs_by = {str(p.id): (p, o) for p, o in cands}
+        seen.update({pid_: p for pid_, (p, _) in obs_by.items()})
         ranked = rank_substitutes(
             to_ref(orig), [(to_ref(p), o.price_paise) for p, o in cands], SUBSTITUTES_PER_LINE
         )
@@ -236,7 +239,51 @@ async def _maybe_refresh(
         return False
 
 
-def _option_payload(o: Option, titles: dict[str, str]) -> dict[str, Any]:
+def unit_basis(p: Product) -> str:
+    return "per 1 pc" if p.unit.value == "pcs" else f"per 100 {p.unit.value}"
+
+
+def _lines(
+    o: Option, titles: dict[str, str], sub_products: dict[str, Product]
+) -> list[dict[str, Any]]:
+    """Priced lines per platform (what to add in each app); missing lines are not here."""
+    out = []
+    for platform in o.platforms:
+        pc = o.pricing.get(platform)
+        if pc is None:
+            continue
+        wanted = set(o.assignment.get(platform, [])) if o.kind == "split" else None
+        for line in pc.lines:
+            if wanted is not None and line.product_id not in wanted:
+                continue
+            sub = sub_products.get(line.substitute_product_id or "")
+            out.append(
+                {
+                    "platform_id": platform,
+                    "product_id": line.product_id,
+                    "title": titles.get(line.product_id, line.product_id),
+                    "qty": line.qty,
+                    "unit_price_paise": line.unit_price_paise,
+                    "line_total_paise": line.line_total_paise,
+                    "substitute_product_id": line.substitute_product_id,
+                    "substitute_title": line.substitute_title,
+                    "substitute_unit_price_paise": (
+                        unit_price_paise(
+                            line.unit_price_paise, sub.net_qty, sub.unit, sub.pack_count
+                        )
+                        if sub is not None
+                        else None
+                    ),
+                    "substitute_unit_basis": unit_basis(sub) if sub is not None else None,
+                }
+            )
+    return out
+
+
+def _option_payload(
+    o: Option, titles: dict[str, str], sub_products: dict[str, Product] | None = None
+) -> dict[str, Any]:
+    lines = _lines(o, titles, sub_products or {})
     fee_lines = [
         {
             "platform_id": platform,
@@ -252,23 +299,19 @@ def _option_payload(o: Option, titles: dict[str, str]) -> dict[str, Any]:
         for line in fees.lines
         if line.max > 0
     ]
-    substituted = []
-    for pid in o.substituted:
-        for pc in o.pricing.values():
-            line = next(
-                (x for x in pc.lines if x.product_id == pid and x.substitute_product_id), None
-            )
-            if line and (o.kind == "single" or pid in o.assignment.get(pc.platform_id, [])):
-                substituted.append(
-                    {
-                        "product_id": pid,
-                        "title": titles.get(pid, pid),
-                        "platform_id": pc.platform_id,
-                        "substitute_product_id": line.substitute_product_id,
-                        "substitute_title": line.substitute_title,
-                    }
-                )
-                break
+    substituted = [
+        {
+            "product_id": x["product_id"],
+            "title": x["title"],
+            "platform_id": x["platform_id"],
+            "substitute_product_id": x["substitute_product_id"],
+            "substitute_title": x["substitute_title"],
+            "substitute_unit_price_paise": x["substitute_unit_price_paise"],
+            "substitute_unit_basis": x["substitute_unit_basis"],
+        }
+        for x in lines
+        if x["substitute_product_id"]
+    ]
     return {
         "kind": o.kind,
         "platforms": o.platforms,
@@ -285,6 +328,7 @@ def _option_payload(o: Option, titles: dict[str, str]) -> dict[str, Any]:
         "missing": [{"product_id": p, "title": titles.get(p, p)} for p in o.missing],
         "substituted": substituted,
         "assignment": o.assignment if o.kind == "split" else {},
+        "lines": lines,
         "nudges": o.nudges,
         "explanation": o.explanation,
         "rule_versions": o.rule_versions,
@@ -342,7 +386,8 @@ async def _compute(
         for pid, p in products.items()
     )
     refresh_enqueued = await _maybe_refresh(redis, queue, pin, stale_golden)
-    subs = await _substitutes(session, products, need, pin.pincode)
+    sub_products: dict[str, Product] = {}
+    subs = await _substitutes(session, products, need, pin.pincode, sub_products)
 
     cart = [CartLine(pid, qty, product_title(products[pid])) for pid, qty in req.items]
     res: CompareResult = compare(
@@ -357,7 +402,7 @@ async def _compute(
     )
     titles = {c.product_id: c.title for c in cart}
     return Computed(
-        options=[_option_payload(o, titles) for o in res.options],
+        options=[_option_payload(o, titles, sub_products) for o in res.options],
         explanation=res.explanation,
         rule_versions=res.rule_versions,
         platforms=platforms,

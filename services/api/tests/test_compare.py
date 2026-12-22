@@ -516,3 +516,83 @@ async def test_google_not_configured(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(ApiError) as e:
         JwksGoogleVerifier().verify("x" * 30)
     assert e.value.code == "google_sign_in_disabled"
+
+
+# --- option lines and click-out (Prompt 12) ------------------------------------------------
+
+
+async def test_options_carry_lines_and_fee_lines_sum_to_totals(
+    client: AsyncClient, priced: AsyncSession
+) -> None:
+    h = await _auth(client)
+    q = (
+        await client.post(
+            "/v1/compare",
+            json={"items": await _items(priced), "pincode": PIN, "local_time": "23:30"},
+            headers=h,
+        )
+    ).json()
+    for o in q["options"]:
+        if o["excluded_reason"]:
+            continue
+        assert sum(x["line_total_paise"] for x in o["lines"]) == o["subtotal_paise"]
+        for key, field in (
+            ("min", "total_min"),
+            ("expected", "total_expected"),
+            ("max", "total_max"),
+        ):
+            fees = sum(f[key] for f in o["fee_lines"])
+            assert o["subtotal_paise"] + fees + o["missing_penalty_paise"] == o[field], o
+    single = next(o for o in q["options"] if o["kind"] == "single" and o["rank"])
+    assert {x["qty"] for x in single["lines"]} == {1, 2}
+    assert all(x["platform_id"] == single["platforms"][0] for x in single["lines"])
+
+
+async def test_affiliate_click(client: AsyncClient, priced: AsyncSession) -> None:
+    h = await _auth(client)
+    q = (
+        await client.post(
+            "/v1/compare", json={"items": await _items(priced), "pincode": PIN}, headers=h
+        )
+    ).json()
+    best = next(o for o in q["options"] if o["rank"] == 1)
+    platform = best["platforms"][0]
+    r = await client.post(
+        "/v1/affiliate/click",
+        json={"quote_option_id": best["option_id"], "platform_id": platform},
+        headers=h,
+    )
+    assert r.status_code == 200, r.text
+    out = r.json()
+    web = await priced.scalar(select(m.Platform.web_url).where(m.Platform.id == platform))
+    assert out["url"] == web and len(out["click_ref"]) >= 20
+    row = await priced.scalar(
+        select(m.AffiliateClick).where(m.AffiliateClick.click_ref == out["click_ref"])
+    )
+    assert row is not None and str(row.quote_option_id) == best["option_id"]
+    assert row.network is None
+
+    other_platform = "dmart_ready" if platform != "dmart_ready" else "zepto"
+    bad = await client.post(
+        "/v1/affiliate/click",
+        json={"quote_option_id": best["option_id"], "platform_id": other_platform},
+        headers=h,
+    )
+    assert bad.status_code == 422
+    stranger = await _auth(client, "another-device-000000009")
+    r = await client.post(
+        "/v1/affiliate/click",
+        json={"quote_option_id": best["option_id"], "platform_id": platform},
+        headers=stranger,
+    )
+    assert r.status_code == 404
+
+
+def test_plain_link_rejects_non_https_templates() -> None:
+    from app.affiliate.links import plain_link
+
+    p = m.Platform(id=PlatformId.ZEPTO, name="Zepto", web_url="https://www.zepto.com", active=True)
+    p.deep_link_template = "{web_url}/?ref={click_ref}"
+    assert plain_link(p, "abc") == "https://www.zepto.com/?ref=abc"
+    p.deep_link_template = "javascript:alert(1)"
+    assert plain_link(p, "abc") == "https://www.zepto.com"

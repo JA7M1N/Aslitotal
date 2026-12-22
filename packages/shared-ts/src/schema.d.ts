@@ -483,6 +483,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/affiliate/click": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Click */
+        post: operations["click_v1_affiliate_click_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -558,6 +575,19 @@ export interface components {
             is_regular?: boolean | null;
             /** Items */
             items?: components["schemas"]["ItemIn"][] | null;
+        };
+        /** ClickIn */
+        ClickIn: {
+            /** Quote Option Id */
+            quote_option_id: string;
+            platform_id: components["schemas"]["PlatformId"];
+        };
+        /** ClickOut */
+        ClickOut: {
+            /** Url */
+            url: string;
+            /** Click Ref */
+            click_ref: string;
         };
         /** CompareIn */
         CompareIn: {
@@ -700,7 +730,7 @@ export interface components {
             /** Rule Set Id */
             rule_set_id: string | null;
             /** Lines */
-            lines: components["schemas"]["app__routers__fees__FeeLineOut"][];
+            lines: components["schemas"]["FeeLineOut"][];
             /** Total Min */
             total_min: number;
             /** Total Expected */
@@ -717,6 +747,25 @@ export interface components {
             };
             /** Pickup Available */
             pickup_available: boolean;
+        };
+        /** FeeLineOut */
+        FeeLineOut: {
+            /** Fee Id */
+            fee_id: string;
+            /** Label */
+            label: string;
+            /** Category */
+            category: string;
+            /** Min */
+            min: number;
+            /** Expected */
+            expected: number;
+            /** Max */
+            max: number;
+            /** Reason */
+            reason: string;
+            /** Assumed */
+            assumed: boolean;
         };
         /**
          * FeeRuleStatus
@@ -808,6 +857,35 @@ export interface components {
             /** Title */
             title: string;
         };
+        /**
+         * OptionLine
+         * @description An item to add in one app; a substitute is a similar item, never identical.
+         */
+        OptionLine: {
+            /** Platform Id */
+            platform_id: string;
+            /** Product Id */
+            product_id: string;
+            /** Title */
+            title: string;
+            /** Qty */
+            qty: number;
+            /**
+             * Unit Price Paise
+             * @description price of one pack
+             */
+            unit_price_paise: number;
+            /** Line Total Paise */
+            line_total_paise: number;
+            /** Substitute Product Id */
+            substitute_product_id?: string | null;
+            /** Substitute Title */
+            substitute_title?: string | null;
+            /** Substitute Unit Price Paise */
+            substitute_unit_price_paise?: number | null;
+            /** Substitute Unit Basis */
+            substitute_unit_basis?: string | null;
+        };
         /** OptionOut */
         OptionOut: {
             /** Option Id */
@@ -826,7 +904,7 @@ export interface components {
             /** Subtotal Paise */
             subtotal_paise: number;
             /** Fee Lines */
-            fee_lines: components["schemas"]["app__routers__compare__FeeLineOut"][];
+            fee_lines: components["schemas"]["QuoteFeeLine"][];
             /** Missing Penalty Paise */
             missing_penalty_paise: number;
             /** Total Min */
@@ -848,6 +926,8 @@ export interface components {
             assignment: {
                 [key: string]: string[];
             };
+            /** Lines */
+            lines?: components["schemas"]["OptionLine"][];
             /** Nudges */
             nudges: string[];
             /** Explanation */
@@ -986,6 +1066,25 @@ export interface components {
             unit: string;
             /** Pack Count */
             pack_count: number;
+        };
+        /** QuoteFeeLine */
+        QuoteFeeLine: {
+            /** Platform Id */
+            platform_id: string;
+            /** Fee Id */
+            fee_id: string;
+            /** Label */
+            label: string;
+            /** Min */
+            min: number;
+            /** Expected */
+            expected: number;
+            /** Max */
+            max: number;
+            /** Assumed */
+            assumed: boolean;
+            /** Reason */
+            reason: string;
         };
         /** QuoteOut */
         QuoteOut: {
@@ -1147,6 +1246,10 @@ export interface components {
             substitute_product_id: string | null;
             /** Substitute Title */
             substitute_title: string | null;
+            /** Substitute Unit Price Paise */
+            substitute_unit_price_paise?: number | null;
+            /** Substitute Unit Basis */
+            substitute_unit_basis?: string | null;
         };
         /** TokenOut */
         TokenOut: {
@@ -1229,44 +1332,6 @@ export interface components {
          * @enum {string}
          */
         VerificationStatus: "pending" | "parsed" | "matched" | "rejected";
-        /** FeeLineOut */
-        app__routers__compare__FeeLineOut: {
-            /** Platform Id */
-            platform_id: string;
-            /** Fee Id */
-            fee_id: string;
-            /** Label */
-            label: string;
-            /** Min */
-            min: number;
-            /** Expected */
-            expected: number;
-            /** Max */
-            max: number;
-            /** Assumed */
-            assumed: boolean;
-            /** Reason */
-            reason: string;
-        };
-        /** FeeLineOut */
-        app__routers__fees__FeeLineOut: {
-            /** Fee Id */
-            fee_id: string;
-            /** Label */
-            label: string;
-            /** Category */
-            category: string;
-            /** Min */
-            min: number;
-            /** Expected */
-            expected: number;
-            /** Max */
-            max: number;
-            /** Reason */
-            reason: string;
-            /** Assumed */
-            assumed: boolean;
-        };
     };
     responses: never;
     parameters: never;
@@ -2342,6 +2407,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["QuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    click_v1_affiliate_click_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+                "x-device-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClickIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClickOut"];
                 };
             };
             /** @description Validation Error */

@@ -7,8 +7,15 @@ export const MAX_QTY = 20;
 
 export type CartItem = { productId: string; title: string; qty: number };
 
+export type Rain = 'yes' | 'no' | 'unknown';
+
 export type CartState = {
   items: CartItem[];
+  rain: Rain;
+  savedCartId: string | null;
+  isRegular: boolean;
+  setRain: (rain: Rain) => void;
+  setRegular: (isRegular: boolean, savedCartId: string | null) => void;
   add: (productId: string, title: string) => void;
   setQty: (productId: string, qty: number) => void;
   clear: () => void;
@@ -18,6 +25,11 @@ export const useCart = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      rain: 'unknown',
+      savedCartId: null,
+      isRegular: false,
+      setRain: (rain) => set({ rain }),
+      setRegular: (isRegular, savedCartId) => set({ isRegular, savedCartId }),
       add: (productId, title) =>
         set((s) =>
           s.items.some((i) => i.productId === productId)
@@ -37,7 +49,7 @@ export const useCart = create<CartState>()(
                   i.productId === productId ? { ...i, qty: Math.min(MAX_QTY, qty) } : i,
                 ),
         })),
-      clear: () => set({ items: [] }),
+      clear: () => set({ items: [], savedCartId: null, isRegular: false }),
     }),
     { name: 'asli.cart', storage: persistStorage },
   ),

@@ -71,7 +71,8 @@
     "unitRange": "{{min}}–{{max}} {{basis}}",
     "onApps": "on {{count}} apps",
     "cartCount_one": "{{count}} item in cart",
-    "cartCount_other": "{{count}} items in cart"
+    "cartCount_other": "{{count}} items in cart",
+    "viewCart": "View cart"
   },
   "xray": {
     "title": "Fee X-ray",
@@ -91,5 +92,67 @@
     "apiChecking": "API: checking…",
     "apiOk": "API: {{status}}",
     "apiDown": "API: unreachable"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty. Search to add items.",
+    "regular": "Save as regular basket",
+    "regularSaved": "Saved as a regular basket.",
+    "regularFailed": "Couldn't save the basket. Try again later.",
+    "now": "Now {{time}}",
+    "lateNight": "late-night fees may apply",
+    "rain": "Is it raining?",
+    "rainYes": "Yes",
+    "rainNo": "No",
+    "rainUnknown": "Don't know",
+    "compare": "Compare",
+    "comparing": "Comparing…",
+    "noPincode": "Set your pincode in Profile first.",
+    "compareFailed": "Comparison failed. Check your connection and try again.",
+    "rateLimited": "Too many comparisons. Wait a minute and try again.",
+    "remove": "Remove {{name}}"
+  },
+  "results": {
+    "title": "Best total",
+    "cheapest": "Cheapest",
+    "split": "Split across 2 apps",
+    "splitSaves": "Saves {{amount}} vs the best single app",
+    "range": "Range {{range}}",
+    "confidence_high": "High confidence",
+    "confidence_medium": "Medium confidence",
+    "confidence_low": "Low confidence",
+    "verified": "Verified: {{pct}}% within ₹10 at your area, n={{n}}",
+    "notVerified": "Not yet verified",
+    "seenNow": "Prices seen just now",
+    "seenMinutes": "Prices seen {{count}} min ago",
+    "seenHours": "Prices seen {{count}} h ago",
+    "expand": "Show fee breakdown for {{name}}",
+    "collapse": "Hide fee breakdown for {{name}}",
+    "subtotal": "Items",
+    "estimated": "estimated",
+    "missingAllowance": "Missing items (priced at the cheapest elsewhere)",
+    "total": "Expected total",
+    "items": "Items",
+    "notAvailable": "Not available",
+    "open": "Open {{name}}",
+    "excludedTitle": "Not ranked",
+    "excluded_below_min_order": "Below the minimum order",
+    "excluded_not_available": "None of these items available",
+    "excluded_no_fee_rules": "No fee data for this area yet",
+    "rank": "#{{rank}}"
+  },
+  "checklist": {
+    "title": "Add these in {{name}}",
+    "body": "We can't fill the cart in {{name}} for you. Add these items there:",
+    "copy": "Copy list",
+    "copied": "Copied",
+    "open": "Open {{name}}",
+    "cancel": "Cancel",
+    "openFailed": "Couldn't open {{name}}. Try again."
+  },
+  "nudge": {
+    "returnTitle": "Ordered? Verify your total in 15 seconds",
+    "returnAction": "Verify",
+    "dismiss": "Dismiss"
   }
 }
