@@ -22,6 +22,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     'expo-router',
     'expo-secure-store',
+    'expo-localization',
+    '@react-native-google-signin/google-signin',
+    [
+      'expo-location',
+      {
+        // Foreground only, used once during setup to find the pincode.
+        locationWhenInUsePermission: 'AsliTotal uses your location once to find your pincode.',
+        isAndroidBackgroundLocationEnabled: false,
+      },
+    ],
     // Android 13+ photo picker needs no storage permission; the camera is not used.
     ['expo-image-picker', { cameraPermission: false, microphonePermission: false }],
     [
@@ -33,5 +43,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   extra: {
     // Android emulator reaches the host machine at 10.0.2.2.
     apiBaseUrl: process.env.API_BASE_URL ?? 'http://10.0.2.2:8000',
+    // OAuth *web* client id; the Android client (package + SHA-1) must exist in the same project.
+    googleWebClientId: process.env.GOOGLE_WEB_CLIENT_ID ?? '',
   },
 });

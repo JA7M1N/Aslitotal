@@ -1,0 +1,95 @@
+{
+  "common": {
+    "notAffiliated": "Not affiliated with any platform.",
+    "continue": "Continue",
+    "back": "Back",
+    "retry": "Try again",
+    "offline": "You're offline. Showing what we have.",
+    "loading": "Loading…"
+  },
+  "welcome": {
+    "title": "AsliTotal",
+    "tagline": "The real total for your cart, fees included.",
+    "point1": "Compare delivery, handling and late-night fees across quick-commerce apps.",
+    "point2": "See the cheapest app, or the best way to split your cart.",
+    "point3": "Check our estimates against your own checkout screenshots.",
+    "google": "Continue with Google",
+    "googleUnavailable": "Google sign-in isn't set up in this build.",
+    "googleFailed": "Google sign-in didn't work. You can continue without an account.",
+    "anonymous": "Continue without account"
+  },
+  "location": {
+    "title": "Where should we deliver?",
+    "useMyLocation": "Use my location",
+    "rationaleTitle": "Why we ask for your location",
+    "rationaleBody": "We use your approximate location once to find your pincode. We round it to about 100 m before sending it, and we don't track you in the background.",
+    "allow": "Allow location",
+    "notNow": "Not now",
+    "denied": "Location permission was not given. Enter your pincode instead.",
+    "locating": "Finding your pincode…",
+    "noPincode": "We couldn't find a pincode near you. Enter it instead.",
+    "pincodeLabel": "Pincode",
+    "pincodePlaceholder": "6-digit pincode",
+    "invalidPincode": "Enter a valid 6-digit pincode.",
+    "check": "Check pincode",
+    "unknownPincode": "We don't cover this pincode yet.",
+    "error": "Something went wrong. Check your connection and try again.",
+    "availableIn": "Apps in {{city}} ({{pincode}})",
+    "statusServiceable": "available",
+    "statusUnserviceable": "not available",
+    "statusUnknown": "not checked yet"
+  },
+  "memberships": {
+    "title": "Do you have any memberships?",
+    "body": "Memberships change delivery fees, so we use them in your totals.",
+    "zepto_club": "Zepto Club",
+    "swiggy_one": "Swiggy One",
+    "amazon_prime": "Amazon Prime",
+    "notSure": "Not sure",
+    "notSureHint": "We'll show totals without membership benefits.",
+    "save": "Save and continue",
+    "saveFailed": "Couldn't save. You can change this later in Profile."
+  },
+  "tabs": {
+    "compare": "Compare",
+    "xray": "Fee X-ray",
+    "savings": "Savings",
+    "profile": "Profile"
+  },
+  "search": {
+    "placeholder": "Search groceries, e.g. atta",
+    "label": "Search products",
+    "emptyPrompt": "Search for items to build your cart.",
+    "noResults": "No products match \"{{query}}\".",
+    "error": "Search failed. Check your connection and try again.",
+    "add": "Add",
+    "addLabel": "Add {{name}} to cart",
+    "increase": "Increase quantity of {{name}}",
+    "decrease": "Decrease quantity of {{name}}",
+    "qty": "{{count}} in cart",
+    "priceRange": "{{min}}–{{max}}",
+    "unitRange": "{{min}}–{{max}} {{basis}}",
+    "onApps": "on {{count}} apps",
+    "cartCount_one": "{{count}} item in cart",
+    "cartCount_other": "{{count}} items in cart"
+  },
+  "xray": {
+    "title": "Fee X-ray",
+    "body": "Share a checkout screenshot to see every fee and check our estimates.",
+    "open": "Share a checkout screenshot"
+  },
+  "savings": {
+    "title": "Savings",
+    "body": "Your savings tracker will appear here."
+  },
+  "profile": {
+    "title": "Profile",
+    "pincode": "Pincode: {{pincode}}",
+    "noPincode": "No pincode set",
+    "changePincode": "Change pincode",
+    "memberships": "Memberships",
+    "apiChecking": "API: checking…",
+    "apiOk": "API: {{status}}",
+    "apiDown": "API: unreachable"
+  }
+}
