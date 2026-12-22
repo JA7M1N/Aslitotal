@@ -5,16 +5,21 @@ import subprocess
 import sys
 from collections.abc import AsyncIterator
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 os.environ.setdefault("ENVIRONMENT", "test")
 os.environ.setdefault("LOAD_FEE_RULES_ON_STARTUP", "0")
 
 import asyncpg  # noqa: E402
 import pytest  # noqa: E402
+from httpx import AsyncClient  # noqa: E402
 from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine  # noqa: E402
 
 from app.config import get_settings  # noqa: E402
+
+if TYPE_CHECKING:
+    from tests.support import FakeQueue
 
 API_DIR = Path(__file__).resolve().parents[1]
 
@@ -82,3 +87,45 @@ async def db(engine: AsyncEngine) -> AsyncIterator[AsyncSession]:
         finally:
             await session.close()
             await trans.rollback()
+
+
+# --- Shared catalogue / compare fixtures (Prompts 10+) --------------------------------------
+# Test modules may override these with their own fixtures of the same name.
+
+
+@pytest.fixture
+async def catalog(db: AsyncSession) -> AsyncSession:
+    from tests.support import make_catalog
+
+    return await make_catalog(db)
+
+
+@pytest.fixture
+async def priced(catalog: AsyncSession) -> AsyncSession:
+    from tests.support import make_priced
+
+    return await make_priced(catalog)
+
+
+@pytest.fixture
+def queue() -> "FakeQueue":
+    from tests.support import FakeQueue
+
+    return FakeQueue()
+
+
+@pytest.fixture
+async def client(priced: AsyncSession, queue: "FakeQueue") -> "AsyncIterator[AsyncClient]":
+    from tests.support import make_client
+
+    async for c in make_client(priced, queue):
+        yield c
+
+
+@pytest.fixture
+async def bare_client(catalog: AsyncSession, queue: "FakeQueue") -> "AsyncIterator[AsyncClient]":
+    """Catalogue and fee rules but no prices."""
+    from tests.support import make_client
+
+    async for c in make_client(catalog, queue):
+        yield c

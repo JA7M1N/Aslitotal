@@ -1,6 +1,7 @@
 /** Client for /v1/ingest: text-only upload by default; the image only on explicit opt-in. */
 import { getApiBaseUrl } from '@/lib/config';
 import { getDeviceId } from '@/lib/device';
+import { authFetch } from '@/lib/api';
 
 import { redactBlocks } from './redact';
 import type { OcrBlock, PlatformId } from './types';
@@ -16,6 +17,13 @@ export type IngestPayload = {
 };
 
 type Fetch = typeof globalThis.fetch;
+
+/**
+ * API calls carry the session token (refreshed on 401), so a signed-in user's upload and the
+ * later X-ray lookup resolve to the same account. Never used for the presigned image PUT.
+ */
+const apiFetch: Fetch = (input, init) =>
+  authFetch(new Request(input instanceof Request ? input : String(input), init));
 
 /** Builds the upload body. Redaction runs here too, so unredacted text can never be sent. */
 export function buildIngestPayload(input: {
@@ -51,7 +59,7 @@ async function call<T>(path: string, init: RequestInit, f: Fetch): Promise<T> {
 
 export async function recordContributeConsent(
   granted: boolean,
-  f: Fetch = globalThis.fetch,
+  f: Fetch = apiFetch,
 ): Promise<void> {
   await call(
     '/v1/consents',
@@ -63,7 +71,7 @@ export async function recordContributeConsent(
   );
 }
 
-export async function hasContributeConsent(f: Fetch = globalThis.fetch): Promise<boolean> {
+export async function hasContributeConsent(f: Fetch = apiFetch): Promise<boolean> {
   const rows = await call<{ purpose: string; granted: boolean }[]>(
     '/v1/consents',
     { method: 'GET' },
@@ -75,15 +83,16 @@ export async function hasContributeConsent(f: Fetch = globalThis.fetch): Promise
 /** Only called when the user taps "Send image to improve accuracy". */
 export async function uploadScreenshot(
   imageUri: string,
-  f: Fetch = globalThis.fetch,
+  f: Fetch = apiFetch,
+  raw: Fetch = globalThis.fetch,
 ): Promise<string> {
   const slot = await call<{ upload_id: string; url: string; headers: Record<string, string> }>(
     '/v1/ingest/image-upload-url',
     { method: 'POST' },
     f,
   );
-  const image = await f(imageUri);
-  const put = await f(slot.url, {
+  const image = await raw(imageUri);
+  const put = await raw(slot.url, {
     method: 'PUT',
     headers: slot.headers,
     body: await image.blob(),
@@ -94,7 +103,7 @@ export async function uploadScreenshot(
 
 export async function submitScreenshotText(
   payload: IngestPayload,
-  f: Fetch = globalThis.fetch,
+  f: Fetch = apiFetch,
 ): Promise<string> {
   const out = await call<{ verification_id: string }>(
     '/v1/ingest/screenshot-text',

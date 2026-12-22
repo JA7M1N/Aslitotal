@@ -77,7 +77,43 @@
   "xray": {
     "title": "Fee X-ray",
     "body": "Share a checkout screenshot to see every fee and check our estimates.",
-    "open": "Share a checkout screenshot"
+    "open": "Share a checkout screenshot",
+    "pick": "Pick a screenshot from gallery",
+    "privacy": "Text is read on your phone. Phone numbers, addresses and names are removed before anything is sent.",
+    "reading": "Reading your screenshot…",
+    "sending": "Sending redacted text…",
+    "waiting": "Working out your fees…",
+    "needPincode": "Set your pincode first (Profile tab).",
+    "readFailed": "Couldn't read that image. Try a clearer screenshot of the bill.",
+    "sendFailed": "Couldn't send. Check your connection and try again.",
+    "result": {
+      "headline": "You paid {{fees}} in fees ({{pct}}% of cart)",
+      "headlineNoPct": "You paid {{fees}} in fees",
+      "inconsistent": "Some numbers on this bill didn't add up, so treat this as a rough read.",
+      "noFees": "No fees found on this bill.",
+      "avoidable": "{{amount}} was avoidable",
+      "elsewhere": "Same cart elsewhere",
+      "save": "save {{amount}}",
+      "noCheaper": "No cheaper app for this cart right now.",
+      "partialMatch": "We matched {{matched}} of {{total}} items, so we can't compare totals fairly.",
+      "unreadable": "We couldn't read a bill from that screenshot.",
+      "shareTitle": "Share your X-ray",
+      "includeItems": "Include item names",
+      "share": "Share image"
+    },
+    "card": {
+      "paid": "I paid {{fees}} in fees",
+      "avoidable": "{{avoidable}} was avoidable"
+    },
+    "shared": {
+      "title": "Prices for this product",
+      "notFound": "We couldn't find that product in our catalogue.",
+      "pickOne": "Did you mean one of these?",
+      "seen": "Shared price: {{price}}",
+      "noPrices": "No prices for your pincode yet.",
+      "stale": "seen {{mins}} min ago",
+      "outOfStock": "out of stock"
+    }
   },
   "savings": {
     "title": "Savings",

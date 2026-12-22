@@ -23,6 +23,7 @@ from app.routers import (
     location,
     matching,
     me,
+    xray,
 )
 
 log = logging.getLogger(__name__)
@@ -68,6 +69,7 @@ def create_app() -> FastAPI:
     app.include_router(carts.router, prefix="/v1")
     app.include_router(compare.router, prefix="/v1")
     app.include_router(affiliate.router, prefix="/v1")
+    app.include_router(xray.router, prefix="/v1")
     return app
 
 

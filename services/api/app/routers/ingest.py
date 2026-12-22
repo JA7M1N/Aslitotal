@@ -8,16 +8,21 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.catalog.service import search_products
+from app.compare.service import product_title
 from app.config import get_settings
 from app.db.models import Pincode, Verification
 from app.db.session import get_session
 from app.errors import ApiError
 from app.jobs import JobQueue, get_job_queue
+from app.matching.service import candidates_for
 from app.storage import SCREENSHOT_PREFIX, ObjectStore, get_store
 from app.users import CurrentUser, has_consent
 from asli_core.domain import ConsentPurpose, PlatformId, VerificationStatus
 from asli_core.domain.ids import uuid7
+from asli_core.matching import ListingIn, match
 from asli_core.parsing.redact import redact_lines
+from asli_core.parsing.shared_text import extract_shared
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 Session = Annotated[AsyncSession, Depends(get_session)]
@@ -138,4 +143,44 @@ async def get_verification(
         parsed=v.parsed,
         parse_confidence=v.parse_confidence,
         needs_review=v.needs_review,
+    )
+
+
+class SharedTextIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+    pincode: str | None = Field(default=None, pattern=r"^[1-9][0-9]{5}$")
+
+
+class SharedCandidate(BaseModel):
+    product_id: str
+    title: str
+
+
+class SharedTextOut(BaseModel):
+    title: str
+    price_paise: int | None
+    platform_id: PlatformId | None
+    product_id: str | None
+    match_status: str
+    candidates: list[SharedCandidate]
+
+
+@router.post("/shared-text", response_model=SharedTextOut)
+async def shared_text(body: SharedTextIn, user_id: CurrentUser, session: Session) -> SharedTextOut:
+    """A product shared from another app: extract title/pack/price and match it to our
+    catalogue. Nothing is stored and the shared link is never fetched."""
+    shared = extract_shared(body.text, body.pincode)
+    if len(shared.title) < 3:
+        raise ApiError(422, "no_product_text", "couldn't find a product name in the shared text")
+    listing = ListingIn(shared.title, shared.platform_id.value if shared.platform_id else None)
+    result = match(listing, await candidates_for(session, listing))
+    product_id = result.product_id if result.status in ("auto", "review") else None
+    found = await search_products(session, shared.title, 5)
+    return SharedTextOut(
+        title=shared.title,
+        price_paise=shared.price_paise,
+        platform_id=shared.platform_id,
+        product_id=product_id,
+        match_status=result.status if product_id else "none",
+        candidates=[SharedCandidate(product_id=str(p.id), title=product_title(p)) for p in found],
     )

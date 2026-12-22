@@ -11,7 +11,7 @@ import { colors } from './theme';
 
 /** After a click-out, coming back within 2 hours offers a quick checkout verification. */
 export function ReturnNudge({
-  onVerify = () => router.push('/contribute'),
+  onVerify = () => router.push('/xray/intake'),
 }: {
   onVerify?: () => void;
 }) {
