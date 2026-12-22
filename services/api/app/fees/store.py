@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from redis.asyncio import Redis
 from sqlalchemy import select
@@ -20,7 +21,9 @@ from asli_core.fees import FeeConfig, RuleSet, validate_config
 from asli_core.fees.loader import iter_config_files
 
 log = logging.getLogger(__name__)
+IST = ZoneInfo("Asia/Kolkata")
 CACHE_PREFIX = "fees:active"
+FEES_EPOCH_KEY = "fees:epoch"  # part of the compare cache key: bumping it drops cached quotes
 CACHE_TTL_SECONDS = 3600
 
 
@@ -65,12 +68,14 @@ async def create_draft(
 
 
 async def invalidate_cache(redis: Redis | None, platform: PlatformId | str) -> None:
+    """Drop cached active sets for the platform, and every cached compare result."""
     if redis is None:
         return
     value = platform.value if isinstance(platform, PlatformId) else platform
     keys = [k async for k in redis.scan_iter(f"{CACHE_PREFIX}:{value}:*")]
     if keys:
         await redis.delete(*keys)
+    await redis.incr(FEES_EPOCH_KEY)
 
 
 async def publish(
@@ -118,6 +123,84 @@ async def publish(
     await session.flush()
     await invalidate_cache(redis, row.platform_id)
     return row
+
+
+def next_version(existing: set[str], now: datetime) -> str:
+    """Today's date in IST plus the first free sequence number, e.g. "2026-12-23.2"."""
+    day = now.astimezone(IST).strftime("%Y-%m-%d")
+    n = 1
+    while f"{day}.{n}" in existing:
+        n += 1
+    return f"{day}.{n}"
+
+
+async def rollback(
+    session: AsyncSession, rule_set_id: str, actor: str, redis: Redis | None = None
+) -> FeeRuleSet:
+    """Undo the last publish for this platform+scope.
+
+    Versions are immutable and a retired set can't come back, so the config it replaced is
+    re-published as a new version (copied verbatim apart from version/effective_from/source).
+    """
+    row = await session.get(FeeRuleSet, rule_set_id)
+    if row is None:
+        raise PublishError("rule set not found")
+    if row.status != FeeRuleStatus.ACTIVE:
+        raise PublishError("only the active rule set can be rolled back")
+    previous = await session.scalar(
+        select(FeeRuleSet)
+        .where(
+            FeeRuleSet.platform_id == row.platform_id,
+            FeeRuleSet.scope_city == row.scope_city,
+            FeeRuleSet.scope_pincodes == row.scope_pincodes,
+            FeeRuleSet.status == FeeRuleStatus.RETIRED,
+            FeeRuleSet.id != row.id,
+        )
+        .order_by(FeeRuleSet.effective_to.desc().nulls_last(), FeeRuleSet.created_at.desc())
+        .limit(1)
+    )
+    if previous is None:
+        raise PublishError("there is no earlier version to roll back to")
+    now = datetime.now(UTC)
+    versions = set(
+        await session.scalars(
+            select(FeeRuleSet.version).where(FeeRuleSet.platform_id == row.platform_id)
+        )
+    )
+    doc = dict(previous.config)
+    doc["version"] = next_version(versions, now)
+    doc["effective_from"] = now.astimezone(IST).isoformat(timespec="seconds")
+    doc["source"] = f"Rollback of {row.version} to {previous.version}"
+    draft = await create_draft(session, doc, author=actor, source_note=doc["source"])
+    restored = await publish(session, str(draft.id), actor, redis=redis)
+    session.add(
+        AuditLog(
+            actor=actor,
+            action="fee_rules.rollback",
+            entity="fee_rule_set",
+            entity_id=str(restored.id),
+            diff={
+                "platform": row.platform_id.value,
+                "from_version": row.version,
+                "to_version": previous.version,
+                "new_version": restored.version,
+            },
+        )
+    )
+    await session.flush()
+    return restored
+
+
+async def active_for_scope(session: AsyncSession, row: FeeRuleSet) -> FeeRuleSet | None:
+    """The active set with the same platform and scope as `row` (to compare a draft with)."""
+    return await session.scalar(
+        select(FeeRuleSet).where(
+            FeeRuleSet.platform_id == row.platform_id,
+            FeeRuleSet.scope_city == row.scope_city,
+            FeeRuleSet.scope_pincodes == row.scope_pincodes,
+            FeeRuleSet.status == FeeRuleStatus.ACTIVE,
+        )
+    )
 
 
 @dataclass

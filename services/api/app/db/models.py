@@ -742,6 +742,24 @@ class DataSourceFlags(Base):
     )
 
 
+class AdminUser(Base):
+    """Admin console users (Prompt 16). Password is scrypt-hashed; TOTP is required."""
+
+    __tablename__ = "admin_users"
+    id: Mapped[str] = _id()
+    email: Mapped[str] = mapped_column(String(254), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    totp_secret: Mapped[str] = mapped_column(String(64), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False, default="editor")
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (
+        Index("uq_admin_users_email", text("lower(email)"), unique=True),
+        CheckConstraint("role IN ('admin', 'editor')", name="role_valid"),
+    )
+
+
 class AuditLog(Base):
     __tablename__ = "audit_log"
     id: Mapped[str] = _id()

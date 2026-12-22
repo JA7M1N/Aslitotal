@@ -78,3 +78,11 @@ async def make_client(db: AsyncSession, queue: FakeQueue) -> AsyncIterator[Async
     app.dependency_overrides[get_google_verifier] = FakeGoogle
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as c:
         yield c
+
+
+def admin_headers(role: str = "editor", email: str = "editor@test.local") -> dict[str, str]:
+    """Bearer admin JWT for admin endpoints (no admin_users row needed)."""
+    from app.admin.service import AdminPrincipal, issue_admin_token
+
+    principal = AdminPrincipal("00000000-0000-7000-8000-000000000001", email, role)  # type: ignore[arg-type]
+    return {"Authorization": f"Bearer {issue_admin_token(principal)}"}

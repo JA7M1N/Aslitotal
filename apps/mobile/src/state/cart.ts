@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import { track } from '@/lib/analytics';
+
 import { persistStorage } from './storage';
 
 export const MAX_QTY = 20;
@@ -30,7 +32,8 @@ export const useCart = create<CartState>()(
       isRegular: false,
       setRain: (rain) => set({ rain }),
       setRegular: (isRegular, savedCartId) => set({ isRegular, savedCartId }),
-      add: (productId, title) =>
+      add: (productId, title) => {
+        track('item_added', { source: 'search' });
         set((s) =>
           s.items.some((i) => i.productId === productId)
             ? {
@@ -39,7 +42,8 @@ export const useCart = create<CartState>()(
                 ),
               }
             : { items: [...s.items, { productId, title, qty: 1 }] },
-        ),
+        );
+      },
       setQty: (productId, qty) =>
         set((s) => ({
           items:

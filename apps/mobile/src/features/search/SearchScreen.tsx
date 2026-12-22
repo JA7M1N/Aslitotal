@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { QtyStepper } from '@/components/QtyStepper';
 import { colors } from '@/components/theme';
+import { track } from '@/lib/analytics';
 import { searchProducts, type ProductSummary } from '@/lib/api';
 import { rupees } from '@/lib/money';
 import { useDebouncedValue } from '@/lib/useDebounce';
@@ -35,7 +36,11 @@ export function SearchScreen({
 
   const query = useQuery({
     queryKey: ['search', q, pincode],
-    queryFn: () => search(q, pincode),
+    queryFn: async () => {
+      const r = await search(q, pincode);
+      track('search_performed', { query_length: q.length, result_count: r.length, pincode });
+      return r;
+    },
     enabled: q.length >= 2,
     staleTime: 60_000,
   });

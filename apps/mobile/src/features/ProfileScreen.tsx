@@ -1,12 +1,14 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
 import { NotAffiliated } from '@/components/Disclaimer';
 import { colors } from '@/components/theme';
 import { fetchHealth } from '@/lib/api';
+import { recordConsent } from '@/lib/consent';
+import { useSettings } from '@/state/settings';
 
 type Props = {
   pincode: string | null;
@@ -31,6 +33,8 @@ export function ProfileScreen({
 }: Props) {
   const { t } = useTranslation();
   const [apiState, setApiState] = useState<Api>({ kind: 'loading' });
+  const analyticsConsent = useSettings((s) => s.analyticsConsent);
+  const setAnalyticsConsent = useSettings((s) => s.setAnalyticsConsent);
 
   useEffect(() => {
     let active = true;
@@ -78,6 +82,21 @@ export function ProfileScreen({
         label={t('profile.verifications')}
         onPress={onOpenVerifications}
       />
+      <View style={styles.toggle}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.body}>{t('profile.analytics')}</Text>
+          <Text style={styles.muted}>{t('profile.analyticsHint')}</Text>
+        </View>
+        <Switch
+          testID="analytics-consent"
+          accessibilityLabel={t('profile.analytics')}
+          value={analyticsConsent}
+          onValueChange={(on) => {
+            setAnalyticsConsent(on);
+            recordConsent('analytics', on).catch(() => undefined);
+          }}
+        />
+      </View>
       <Text style={styles.muted} accessibilityLabel="API status" testID="api-status">
         {apiLabel}
       </Text>
@@ -90,4 +109,5 @@ const styles = StyleSheet.create({
   container: { padding: 24, gap: 14 },
   body: { fontSize: 16, color: colors.text },
   muted: { fontSize: 13, color: colors.muted },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 12 },
 });

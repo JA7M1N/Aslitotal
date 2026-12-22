@@ -48,5 +48,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     apiBaseUrl: process.env.API_BASE_URL ?? 'http://10.0.2.2:8000',
     // OAuth *web* client id; the Android client (package + SHA-1) must exist in the same project.
     googleWebClientId: process.env.GOOGLE_WEB_CLIENT_ID ?? '',
+    // PostHog project key (public). Empty: analytics events stay on the device.
+    posthogKey: process.env.POSTHOG_KEY ?? '',
+    posthogHost: process.env.POSTHOG_HOST ?? 'https://eu.i.posthog.com',
   },
 });

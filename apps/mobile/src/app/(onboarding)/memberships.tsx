@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
+import { track } from '@/lib/analytics';
 import { MembershipsScreen } from '@/features/onboarding/MembershipsScreen';
 import { useSettings } from '@/state/settings';
 
@@ -19,6 +20,7 @@ export default function MembershipsRoute() {
           router.back();
         } else {
           complete();
+          track('onboarding_completed', { members: list.length });
           router.replace('/compare');
         }
       }}

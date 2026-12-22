@@ -13,8 +13,6 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://asli:asli@localhost:5432/aslitotal"
     redis_url: str = "redis://localhost:6379/0"
     log_level: str = "INFO"
-    # Shared secret for admin endpoints until real admin auth lands (Prompt 16).
-    admin_api_token: str = ""
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:8081"]
 
     # Data sources (Prompt 5). The runner also honours SOURCES_KILL_SWITCH=1.
