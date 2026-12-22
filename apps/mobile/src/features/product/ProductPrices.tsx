@@ -5,15 +5,18 @@ import { NotAffiliated } from '@/components/Disclaimer';
 import { colors } from '@/components/theme';
 import { platformName } from '@/features/compare/logic';
 import type { ProductDetail } from '@/features/xray/api';
+import { AlertForm } from '@/features/savings/AlertForm';
 import { rupees } from '@/lib/money';
 
 /** One product's price on each platform for the user's pincode, cheapest first. */
 export function ProductPrices({
   product,
   sharedPricePaise,
+  onCreateAlert,
 }: {
   product: ProductDetail;
   sharedPricePaise?: number | null;
+  onCreateAlert?: (targetPaise: number) => Promise<void>;
 }) {
   const { t } = useTranslation();
   const rows = [...product.platform_prices].sort(
@@ -40,6 +43,12 @@ export function ProductPrices({
           </Text>
         </View>
       ))}
+      {onCreateAlert ? (
+        <AlertForm
+          onCreate={onCreateAlert}
+          suggestedPaise={rows.find((r) => r.in_stock)?.price_paise}
+        />
+      ) : null}
       <NotAffiliated />
     </View>
   );

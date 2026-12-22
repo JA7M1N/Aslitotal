@@ -23,6 +23,7 @@ from app.routers import (
     location,
     matching,
     me,
+    savings,
     verifications,
     xray,
 )
@@ -72,6 +73,7 @@ def create_app() -> FastAPI:
     app.include_router(affiliate.router, prefix="/v1")
     app.include_router(xray.router, prefix="/v1")
     app.include_router(verifications.router, prefix="/v1")
+    app.include_router(savings.router, prefix="/v1")
     return app
 
 

@@ -10,6 +10,7 @@ from worker.jobs_accuracy import compute_accuracy_stats, match_verification_to_q
 from worker.jobs_fees import detect_fee_drift
 from worker.jobs_ingest import parse_verification, purge_images
 from worker.jobs_matching import match_listing, rebuild_embeddings
+from worker.jobs_savings import evaluate_alerts, monthly_report, update_savings
 from worker.jobs_sources import refresh_golden_prices
 
 
@@ -29,12 +30,18 @@ class WorkerSettings:
         detect_fee_drift,
         match_verification_to_quote,
         compute_accuracy_stats,
+        update_savings,
+        evaluate_alerts,
+        monthly_report,
     ]
     # 03:30 IST daily = 22:00 UTC
     cron_jobs: ClassVar[list[Any]] = [
         cron(purge_images, hour=22, minute=0, run_at_startup=False),
         cron(detect_fee_drift, minute=15, run_at_startup=False),  # hourly
         cron(compute_accuracy_stats, minute={0, 30}, run_at_startup=False),  # every 30 min
+        cron(evaluate_alerts, minute=5, run_at_startup=False),  # hourly
+        # 1st of the month, 09:00 IST = 03:30 UTC
+        cron(monthly_report, day=1, hour=3, minute=30, run_at_startup=False),
     ]
     redis_settings = RedisSettings.from_dsn(get_config().redis_url)
     max_jobs = 10
