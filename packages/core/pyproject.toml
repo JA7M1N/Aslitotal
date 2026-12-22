@@ -9,7 +9,12 @@ dependencies = [
     "redis>=5.2",
     "pyyaml>=6.0",
     "anthropic>=2.20.0",
+    "rapidfuzz>=3.14.7",
 ]
+
+[project.optional-dependencies]
+# Real multilingual MiniLM encoder (MATCHING_ENCODER=minilm). Pulls torch; not in the default image.
+embeddings = ["sentence-transformers>=3.0"]
 
 [build-system]
 requires = ["hatchling"]

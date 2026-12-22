@@ -7,6 +7,7 @@ from arq.connections import RedisSettings
 
 from worker.config import get_config
 from worker.jobs_ingest import parse_verification, purge_images
+from worker.jobs_matching import match_listing, rebuild_embeddings
 from worker.jobs_sources import refresh_golden_prices
 
 
@@ -21,6 +22,8 @@ class WorkerSettings:
         refresh_golden_prices,
         parse_verification,
         purge_images,
+        match_listing,
+        rebuild_embeddings,
     ]
     # 03:30 IST daily = 22:00 UTC
     cron_jobs: ClassVar[list[Any]] = [cron(purge_images, hour=22, minute=0, run_at_startup=False)]
