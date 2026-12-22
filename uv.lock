@@ -136,6 +136,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "pyjwt", extra = ["crypto"] },
     { name = "redis" },
+    { name = "sentry-sdk", extra = ["fastapi"] },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -154,6 +155,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.6" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10" },
     { name = "redis", specifier = ">=5.2" },
+    { name = "sentry-sdk", extras = ["fastapi"], specifier = ">=2.20,<3" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.36" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
@@ -1693,6 +1695,24 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/f0/8a/c3183ff50acb741b3ba56cee8f8c2537f438e318d149fb95fc2cb9e74095/sentence_transformers-6.3.0.tar.gz", hash = "sha256:a19acbf76a958817136ee4e89f90b483255d77f3dc9a7309814f7600592c450e", size = 625203, upload-time = "2026-11-11T14:34:59.986Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/33/efddeeec49af6ddae162e2824c77f8b1136c2ad43ec8d8fec53fb70c93ef/sentence_transformers-6.3.0-py3-none-any.whl", hash = "sha256:fb89d876edb6cb3a82b7a90f74bd7eb1118412ffabe56b249bd1884d35e705db", size = 780346, upload-time = "2026-11-11T14:34:58.244Z" },
+]
+
+[[package]]
+name = "sentry-sdk"
+version = "2.78.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e7/e1/9c0a6e8450d3ecd14f20685d777bef7b6b4a749b0b5bdfaa2320b03fb16e/sentry_sdk-2.78.0.tar.gz", hash = "sha256:225c677475350236a42a8ba4207b9635728ced91030fb3becfdc111dfbd1db97", size = 1098847, upload-time = "2026-12-09T11:09:30.051Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/ce/2aab32c1f7ce3570b8ace5ae5656dc21060f55bffeaf5eba9b3d9427d777/sentry_sdk-2.78.0-py3-none-any.whl", hash = "sha256:721a5163207c012748aae4f6fd6a176f52ac4d7aab049d34847722ee339b2a37", size = 560877, upload-time = "2026-12-09T11:09:28.34Z" },
+]
+
+[package.optional-dependencies]
+fastapi = [
+    { name = "fastapi" },
 ]
 
 [[package]]

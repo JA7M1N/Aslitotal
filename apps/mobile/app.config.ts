@@ -51,5 +51,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // PostHog project key (public). Empty: analytics events stay on the device.
     posthogKey: process.env.POSTHOG_KEY ?? '',
     posthogHost: process.env.POSTHOG_HOST ?? 'https://eu.i.posthog.com',
+    // Public website for legal pages (privacy, terms, disclosures).
+    webBaseUrl: process.env.WEB_BASE_URL ?? 'https://aslitotal.example',
   },
 });

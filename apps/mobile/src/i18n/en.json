@@ -180,7 +180,9 @@
     "apiDown": "API: unreachable",
     "verifications": "Your verifications",
     "analytics": "Share anonymous usage analytics",
-    "analyticsHint": "Helps us see which features work. Never includes your name, location or items. Off by default."
+    "analyticsHint": "Helps us see which features work. Never includes your name, location or items. Off by default.",
+    "privacy": "Privacy & your data",
+    "grievance": "Grievance officer: {{email}}"
   },
   "cart": {
     "title": "Your cart",
@@ -268,5 +270,35 @@
   "sponsored": {
     "alternative": "Sponsored alternative",
     "add": "Add to cart"
+  },
+  "privacy": {
+    "title": "Privacy & your data",
+    "consents": "Your choices",
+    "consentsHint": "Each choice is separate and optional. Turning one off stops future use.",
+    "details": "What this means",
+    "hideDetails": "Hide details",
+    "version": "Text version {{version}}",
+    "yourData": "Your data",
+    "exportHint": "Get a copy of everything linked to your account as a JSON file. The link works for 7 days.",
+    "requestExport": "Download my data",
+    "preparing": "Preparing your file…",
+    "download": "Open my data file",
+    "delete": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "You will be signed out on every device. Screenshots are deleted and prices you shared stay only as anonymous facts. Everything else is removed within 30 days. This cannot be undone.",
+    "deleteYes": "Delete account",
+    "deleteNo": "Keep account",
+    "deleting": "Deleting…",
+    "deleteError": "Could not delete your account. Check your connection and try again.",
+    "loadError": "Could not load your privacy settings. Check your connection.",
+    "saveError": "Could not save. Try again.",
+    "legal": "Legal",
+    "page": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "disclosures": "Disclosures: affiliate links, sponsored items, how estimates work"
+    },
+    "grievance": "Grievance officer: {{email}} (reply within 30 days)",
+    "writeToUs": "Write to the grievance officer"
   }
 }

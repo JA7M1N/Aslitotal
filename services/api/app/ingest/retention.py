@@ -1,4 +1,6 @@
-"""purge_images: enforce the 7-day retention of uploaded screenshots and raw OCR text."""
+"""purge_images: screenshots are deleted after 7 days; raw OCR text is cleared after 30 days.
+
+Parsed facts (prices, fees, totals) are kept."""
 
 from __future__ import annotations
 
@@ -7,7 +9,7 @@ import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import Verification
@@ -29,17 +31,24 @@ async def purge_images(
     *,
     now: datetime | None = None,
     retention_days: int = 7,
+    raw_text_retention_days: int = 30,
     batch: int = 500,
 ) -> PurgeReport:
     now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=retention_days)
+    text_cutoff = now - timedelta(days=raw_text_retention_days)
     report = PurgeReport()
     rows = (
         await session.scalars(
             select(Verification)
             .where(
-                Verification.created_at < cutoff,
-                or_(Verification.image_key.is_not(None), Verification.raw_blocks.is_not(None)),
+                or_(
+                    and_(Verification.created_at < cutoff, Verification.image_key.is_not(None)),
+                    and_(
+                        Verification.created_at < text_cutoff,
+                        Verification.raw_blocks.is_not(None),
+                    ),
+                )
             )
             .order_by(Verification.created_at)
             .limit(batch)
@@ -47,7 +56,7 @@ async def purge_images(
         )
     ).all()
     for v in rows:
-        if v.image_key:
+        if v.image_key and v.created_at < cutoff:
             try:
                 await asyncio.to_thread(store.delete, v.image_key)
             except Exception:
@@ -57,7 +66,7 @@ async def purge_images(
             v.image_key = None
             v.image_deleted_at = now
             report.images_deleted += 1
-        if v.raw_blocks is not None:
+        if v.raw_blocks is not None and v.created_at < text_cutoff:
             v.raw_blocks = None
             report.raw_text_cleared += 1
     await session.flush()

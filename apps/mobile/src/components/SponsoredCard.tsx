@@ -15,15 +15,17 @@ export type Sponsored = Schemas['SponsoredCard'];
 export function SponsoredCard({ card, onAdd }: { card: Sponsored; onAdd?: () => void }) {
   const { t } = useTranslation();
   const p = card.product;
+  // The server enforces it too, but the label must say "Sponsored" whatever the placement text.
+  const label = /sponsored/i.test(card.label) ? card.label : `Sponsored · ${card.label}`;
   const qty = packText({ net_qty: p.net_qty, unit: p.unit as 'g', pack_count: p.pack_count });
   return (
     <View
       style={styles.card}
       testID={`sponsored-${card.placement_id}`}
-      accessibilityLabel={`${card.label}: ${card.brand}`}
+      accessibilityLabel={`${label}: ${card.brand}`}
     >
       <Text style={styles.label} testID="sponsored-label">
-        {card.label} · {card.brand}
+        {label} · {card.brand}
       </Text>
       <Text style={styles.title}>
         {p.brand} {p.name}

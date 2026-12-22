@@ -5,6 +5,7 @@ type Extra = {
   googleWebClientId?: string;
   posthogKey?: string;
   posthogHost?: string;
+  webBaseUrl?: string;
 };
 
 function extra(): Extra {
@@ -24,4 +25,9 @@ export function getGoogleWebClientId(): string {
 export function getPosthog(): { key: string; host: string } {
   const e = extra();
   return { key: e.posthogKey ?? '', host: e.posthogHost ?? 'https://eu.i.posthog.com' };
+}
+
+/** Public website (legal pages, fee index). */
+export function getWebBaseUrl(): string {
+  return extra().webBaseUrl ?? 'https://aslitotal.example';
 }

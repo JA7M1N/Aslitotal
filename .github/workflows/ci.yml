@@ -77,6 +77,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci
+      - name: Dark-pattern lint (heuristic, see docs/compliance/dark-pattern-self-audit.md)
+        run: node --test ../../scripts/check-dark-patterns.test.mjs && node ../../scripts/check-dark-patterns.mjs
       - run: npx expo lint
       - run: npx tsc --noEmit
       - run: npx jest --ci

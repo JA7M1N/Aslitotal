@@ -33,3 +33,27 @@ describe('ProfileScreen', () => {
     expect(screen.getByText('No pincode set')).toBeTruthy();
   });
 });
+
+describe('ProfileScreen legal and privacy links', () => {
+  it('links every legal page, privacy controls and the grievance contact', async () => {
+    const openUrl = jest.fn();
+    const onOpenPrivacy = jest.fn();
+    await render(
+      <ProfileScreen
+        {...base}
+        health={async () => ({ status: 'ok' })}
+        openUrl={openUrl}
+        onOpenPrivacy={onOpenPrivacy}
+      />,
+    );
+    for (const p of ['privacy', 'terms', 'disclosures']) {
+      await fireEvent.press(screen.getByTestId(`profile-legal-${p}`));
+      expect(openUrl).toHaveBeenLastCalledWith(`https://aslitotal.example/${p}`);
+    }
+    expect(screen.getByTestId('profile-grievance')).toHaveTextContent(
+      'Grievance officer: grievance@aslitotal.example',
+    );
+    await fireEvent.press(screen.getByTestId('open-privacy'));
+    expect(onOpenPrivacy).toHaveBeenCalled();
+  });
+});

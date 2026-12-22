@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/Button';
@@ -8,6 +8,7 @@ import { NotAffiliated } from '@/components/Disclaimer';
 import { colors } from '@/components/theme';
 import { fetchHealth } from '@/lib/api';
 import { recordConsent } from '@/lib/consent';
+import { DEFAULT_GRIEVANCE_EMAIL, LEGAL_PAGES, legalUrl } from '@/lib/privacy';
 import { useSettings } from '@/state/settings';
 
 type Props = {
@@ -17,6 +18,9 @@ type Props = {
   onChangePincode: () => void;
   onChangeMemberships: () => void;
   onOpenVerifications?: () => void;
+  onOpenPrivacy?: () => void;
+  openUrl?: (url: string) => void;
+  grievanceEmail?: string;
   health?: () => Promise<{ status: string }>;
 };
 
@@ -29,6 +33,9 @@ export function ProfileScreen({
   onChangePincode,
   onChangeMemberships,
   onOpenVerifications = () => router.push('/verifications'),
+  onOpenPrivacy = () => router.push('/privacy'),
+  openUrl = (u) => void Linking.openURL(u),
+  grievanceEmail = DEFAULT_GRIEVANCE_EMAIL,
   health = fetchHealth,
 }: Props) {
   const { t } = useTranslation();
@@ -97,6 +104,28 @@ export function ProfileScreen({
           }}
         />
       </View>
+      <Button
+        testID="open-privacy"
+        variant="secondary"
+        label={t('profile.privacy')}
+        onPress={onOpenPrivacy}
+      />
+      <View style={styles.links}>
+        {LEGAL_PAGES.map((p) => (
+          <Text
+            key={p}
+            testID={`profile-legal-${p}`}
+            style={styles.link}
+            accessibilityRole="link"
+            onPress={() => openUrl(legalUrl(p))}
+          >
+            {t(`privacy.page.${p}`).split(':')[0]}
+          </Text>
+        ))}
+      </View>
+      <Text style={styles.muted} testID="profile-grievance">
+        {t('profile.grievance', { email: grievanceEmail })}
+      </Text>
       <Text style={styles.muted} accessibilityLabel="API status" testID="api-status">
         {apiLabel}
       </Text>
@@ -110,4 +139,6 @@ const styles = StyleSheet.create({
   body: { fontSize: 16, color: colors.text },
   muted: { fontSize: 13, color: colors.muted },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  link: { fontSize: 14, color: colors.accent },
 });
