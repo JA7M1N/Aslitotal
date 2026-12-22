@@ -405,6 +405,7 @@ class Quote(Base):
     pincode: Mapped[str] = _pincode_col()
     context: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("ix_quotes_user_created", "user_id", "created_at"),)
 
 
 class QuoteOption(Base):
@@ -423,10 +424,18 @@ class QuoteOption(Base):
     rule_set_ids: Mapped[list[str]] = mapped_column(
         ARRAY(Uuid(as_uuid=False)), nullable=False, server_default="{}"
     )
-    rank: Mapped[int] = mapped_column(Integer, nullable=False)
+    rank: Mapped[int | None] = mapped_column(Integer)  # None = excluded (see excluded_reason)
+    excluded_reason: Mapped[str | None] = mapped_column(String(40))
+    # Full option as returned by /v1/compare (fee lines, nudges, explanation, ...).
+    detail: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, default=dict, server_default="{}"
+    )
     __table_args__ = (
         CheckConstraint(
             "total_min <= total_expected AND total_expected <= total_max", name="total_order"
+        ),
+        CheckConstraint(
+            "(rank IS NULL) = (excluded_reason IS NOT NULL)", name="ranked_or_excluded"
         ),
         Index("ix_quote_options_quote", "quote_id", "rank"),
     )

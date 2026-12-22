@@ -21,6 +21,7 @@ from asli_core.optimiser import (
 )
 from asli_core.optimiser.demo import main as demo_main
 from asli_core.optimiser.demo import run as demo_run
+from asli_core.optimiser.explain import explain_split_decision
 
 NOW = datetime(2026, 12, 1, 6, 30, tzinfo=UTC)  # 12:00 IST
 ALL = load_rule_sets()
@@ -112,6 +113,9 @@ def test_split_below_saving_threshold_not_shown() -> None:
     res = run(prices, ["zepto", "jiomart"])
     assert all(o.kind == "single" for o in res.options)
     assert "would save only ₹5" in res.explanation[1]
+    assert explain_split_decision(None, "split_saving_too_small:-200:3000", None) == [
+        "A 2-app split would not be cheaper than one app."
+    ]
     assert run(prices, ["zepto", "jiomart"], include_split=False).explanation[1:] == []
 
 

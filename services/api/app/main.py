@@ -10,7 +10,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.errors import install_error_handlers
 from app.logging_filters import install_log_scrubbing
-from app.routers import catalog, consents, fees, health, ingest, location, matching
+from app.routers import (
+    auth,
+    carts,
+    catalog,
+    compare,
+    consents,
+    fees,
+    health,
+    ingest,
+    location,
+    matching,
+    me,
+)
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +62,10 @@ def create_app() -> FastAPI:
     app.include_router(ingest.router, prefix="/v1")
     app.include_router(matching.router, prefix="/v1")
     app.include_router(fees.router, prefix="/v1")
+    app.include_router(auth.router, prefix="/v1")
+    app.include_router(me.router, prefix="/v1")
+    app.include_router(carts.router, prefix="/v1")
+    app.include_router(compare.router, prefix="/v1")
     return app
 
 
