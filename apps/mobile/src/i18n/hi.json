@@ -300,5 +300,16 @@
     },
     "grievance": "",
     "writeToUs": ""
+  },
+  "launch": {
+    "title": "",
+    "body": "",
+    "join": "",
+    "joining": "",
+    "joined": "",
+    "error": "",
+    "xrayHint": "",
+    "openXray": "",
+    "changePincode": ""
   }
 }

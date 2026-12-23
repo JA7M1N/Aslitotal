@@ -16,6 +16,7 @@ from app.b2b.plans import PlanLimits, limits_for
 from app.db.models import B2BApiKey, B2BOrg, B2BUsage
 from app.db.session import get_session
 from app.errors import ApiError
+from app.flags import is_enabled
 from app.ratelimit import check_rate_limit
 from app.redis_client import get_redis
 
@@ -41,6 +42,8 @@ async def b2b_caller(
     redis: Annotated[Redis, Depends(get_redis)],
     x_api_key: Annotated[str | None, Header()] = None,
 ) -> B2BCaller:
+    if not await is_enabled(session, "b2b_api"):
+        raise ApiError(503, "b2b_disabled", "the B2B API is temporarily unavailable")
     if not x_api_key:
         raise ApiError(401, "missing_api_key", "send your key in the X-API-Key header")
     row = (

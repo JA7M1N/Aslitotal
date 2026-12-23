@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.config import Settings
 from app.db.models import Product
+from app.flags import is_enabled
 from app.sources.flags import db_flags_loader
 from asli_core.domain.normalise import compact_quantity
 from asli_core.sources import AdapterRunner, DataSourceAdapter
@@ -38,7 +39,11 @@ async def build_adapters(session: AsyncSession, settings: Settings) -> dict[str,
     adapters: dict[str, DataSourceAdapter] = {}
     if settings.environment != "production":
         adapters["mock"] = MockAdapter(await mock_products(session))
-    if settings.provider_base_url and settings.provider_api_key:
+    if (
+        settings.provider_base_url
+        and settings.provider_api_key
+        and await is_enabled(session, "licensed_adapter")
+    ):
         mapping_path = Path(settings.provider_mapping_path)
         if mapping_path.exists():
             adapters["licensed_provider"] = LicensedProviderAdapter(

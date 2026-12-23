@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.compare.service import CompareRequest, load_quote, resolve_items, run_compare
 from app.config import get_settings
 from app.db.session import get_session
+from app.flags import is_enabled
 from app.jobs import JobQueue, get_job_queue
 from app.ratelimit import check_rate_limit
 from app.redis_client import get_redis
@@ -181,7 +182,7 @@ async def compare_cart(
         pincode=body.pincode,
         local_time=local,
         rain=body.conditions.rain if body.conditions else None,
-        include_split=body.include_split,
+        include_split=body.include_split and await is_enabled(session, "split_optimiser"),
         cart_id=body.cart_id,
     )
     memberships = await user_memberships(session, user_id)

@@ -3,7 +3,9 @@
 import logging
 from typing import Any
 
+from app.config import get_settings
 from app.db.session import get_sessionmaker
+from app.ops import heartbeat, watchdog
 from app.privacy.export import build_user_export as _export
 from app.privacy.retention import run_retention as _retention
 from app.storage import get_store
@@ -18,7 +20,21 @@ async def build_user_export(ctx: dict[str, Any], export_id: str) -> dict[str, An
 
 
 async def run_retention(ctx: dict[str, Any]) -> dict[str, Any]:
-    async with get_sessionmaker()() as session, session.begin():
-        rep = await _retention(session, get_store())
+    redis = ctx.get("redis")
+    try:
+        async with get_sessionmaker()() as session, session.begin():
+            rep = await _retention(session, get_store())
+    except Exception as e:
+        if redis is not None:
+            await heartbeat(redis, "run_retention", False, type(e).__name__)
+        raise
+    if redis is not None:
+        await heartbeat(redis, "run_retention", True)
     log.info("run_retention: %s", rep.as_dict())
     return rep.as_dict()
+
+
+async def ops_watchdog(ctx: dict[str, Any]) -> dict[str, Any]:
+    """Every minute: evaluate alert rules and post new alerts to ALERT_WEBHOOK_URL."""
+    async with get_sessionmaker()() as session:
+        return await watchdog(session, ctx["redis"], get_settings().alert_webhook_url)

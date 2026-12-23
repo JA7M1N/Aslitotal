@@ -6,6 +6,7 @@ type Extra = {
   posthogKey?: string;
   posthogHost?: string;
   webBaseUrl?: string;
+  sentryDsn?: string;
 };
 
 function extra(): Extra {
@@ -30,4 +31,9 @@ export function getPosthog(): { key: string; host: string } {
 /** Public website (legal pages, fee index). */
 export function getWebBaseUrl(): string {
   return extra().webBaseUrl ?? 'https://aslitotal.example';
+}
+
+/** Sentry DSN for crash reports; empty disables Sentry entirely. */
+export function getSentryDsn(): string {
+  return extra().sentryDsn ?? '';
 }

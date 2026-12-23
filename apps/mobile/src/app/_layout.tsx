@@ -7,6 +7,9 @@ import { useState } from 'react';
 
 import { ReturnNudge } from '@/components/ReturnNudge';
 import { ShareIntentHandler } from '@/features/xray/ShareIntentHandler';
+import { initSentry } from '@/lib/sentry';
+
+initSentry();
 
 export default function RootLayout() {
   const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }));

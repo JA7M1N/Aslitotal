@@ -6,6 +6,7 @@ from typing import Any
 
 from app.config import get_settings
 from app.db.session import get_sessionmaker
+from app.flags import is_enabled
 from app.ingest.process import process_verification
 from app.ingest.retention import purge_images as _purge
 from app.storage import get_store
@@ -19,7 +20,7 @@ async def parse_verification(ctx: dict[str, Any], verification_id: str) -> dict[
         report = await process_verification(
             session,
             verification_id,
-            llm_fallback=settings.parser_llm_fallback,
+            llm_fallback=settings.parser_llm_fallback and await is_enabled(session, "llm_fallback"),
         )
     log.info(
         "parse_verification(%s): status=%s platform=%s consistent=%s fees=%d prices=%d",

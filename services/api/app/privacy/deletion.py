@@ -102,6 +102,7 @@ async def delete_account(
         (m.SavingsLedger, m.SavingsLedger.user_id),
         (m.NotificationLog, m.NotificationLog.user_id),
         (m.DataExport, m.DataExport.user_id),
+        (m.WaitlistEntry, m.WaitlistEntry.user_id),
     ]
     for model, col in personal:
         res = await session.execute(delete(model).where(col == user_id))
