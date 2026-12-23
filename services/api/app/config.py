@@ -30,6 +30,13 @@ class Settings(BaseSettings):
     s3_access_key: str = ""
     s3_secret_key: str = ""
     image_retention_days: int = 7
+    raw_ocr_retention_days: int = 30
+    quote_retention_days: int = 180
+    affiliate_click_retention_days: int = 396  # 13 months
+    analytics_retention_days: int = 395  # server-side event logs (notification log, B2B usage)
+    user_export_retention_days: int = 7
+    grievance_email: str = "grievance@aslitotal.example"
+    sentry_dsn: str = ""
     upload_url_ttl_seconds: int = 900
     contributions_per_day: int = 20  # per user, rolling 24 h
     # Push via Expo; off by default (pushes are logged instead).

@@ -27,3 +27,9 @@ export async function getDeviceId(): Promise<string> {
   cached = id;
   return id;
 }
+
+/** After account deletion: forget this install's id so the next session starts unlinked. */
+export async function resetDeviceId(): Promise<void> {
+  cached = null;
+  await secureStorage.set(KEY, randomId());
+}

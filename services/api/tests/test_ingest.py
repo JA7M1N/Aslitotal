@@ -336,7 +336,7 @@ async def test_llm_fallback_used_only_when_consistent(loaded: AsyncSession) -> N
 # --- purge_images --------------------------------------------------------------------------
 
 
-async def test_purge_images_after_7_days(loaded: AsyncSession) -> None:
+async def test_purge_images_7_days_and_raw_text_30_days(loaded: AsyncSession) -> None:
     created = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
     old = await _pending(loaded, ZEPTO_LATE_NIGHT)
     old.image_key, old.created_at = "screenshots/old.jpg", created
@@ -354,10 +354,19 @@ async def test_purge_images_after_7_days(loaded: AsyncSession) -> None:
 
     now = created + timedelta(days=8)
     report = await purge_images(loaded, store, now=now)
-    assert (report.images_deleted, report.raw_text_cleared) == (1, 1)
+    assert (report.images_deleted, report.raw_text_cleared) == (1, 0)
     assert store.deleted == ["screenshots/old.jpg"]
     await loaded.refresh(old)
-    assert old.image_key is None and old.raw_blocks is None and old.image_deleted_at == now
+    assert old.image_key is None and old.raw_blocks is not None and old.image_deleted_at == now
+
+    # Raw OCR text is kept for 30 days, then cleared.
+    report = await purge_images(loaded, store, now=created + timedelta(days=29, hours=23))
+    assert (report.images_deleted, report.raw_text_cleared) == (0, 0)
+    now = created + timedelta(days=31)
+    report = await purge_images(loaded, store, now=now)
+    assert (report.images_deleted, report.raw_text_cleared) == (0, 1)
+    await loaded.refresh(old)
+    assert old.raw_blocks is None
     sql_null = await loaded.scalar(
         select(m.Verification.raw_blocks.is_(None)).where(m.Verification.id == old.id)
     )

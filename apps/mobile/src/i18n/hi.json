@@ -180,7 +180,9 @@
     "apiDown": "",
     "verifications": "",
     "analytics": "",
-    "analyticsHint": ""
+    "analyticsHint": "",
+    "privacy": "",
+    "grievance": ""
   },
   "cart": {
     "title": "",
@@ -268,5 +270,35 @@
   "sponsored": {
     "alternative": "",
     "add": ""
+  },
+  "privacy": {
+    "title": "",
+    "consents": "",
+    "consentsHint": "",
+    "details": "",
+    "hideDetails": "",
+    "version": "",
+    "yourData": "",
+    "exportHint": "",
+    "requestExport": "",
+    "preparing": "",
+    "download": "",
+    "delete": "",
+    "deleteTitle": "",
+    "deleteBody": "",
+    "deleteYes": "",
+    "deleteNo": "",
+    "deleting": "",
+    "deleteError": "",
+    "loadError": "",
+    "saveError": "",
+    "legal": "",
+    "page": {
+      "privacy": "",
+      "terms": "",
+      "disclosures": ""
+    },
+    "grievance": "",
+    "writeToUs": ""
   }
 }

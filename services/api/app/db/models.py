@@ -112,7 +112,10 @@ class User(Base):
     auth_sub: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = _created_at()
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    __table_args__ = (Index("uq_users_auth", "auth_provider", "auth_sub", unique=True),)
+    __table_args__ = (
+        Index("uq_users_auth", "auth_provider", "auth_sub", unique=True),
+        Index("ix_users_deleted_at", "deleted_at"),
+    )
 
 
 class Consent(Base):
@@ -408,7 +411,10 @@ class Quote(Base):
     pincode: Mapped[str] = _pincode_col()
     context: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = _created_at()
-    __table_args__ = (Index("ix_quotes_user_created", "user_id", "created_at"),)
+    __table_args__ = (
+        Index("ix_quotes_user_created", "user_id", "created_at"),
+        Index("ix_quotes_created_at", "created_at"),
+    )
 
 
 class QuoteOption(Base):
@@ -663,6 +669,7 @@ class AffiliateClick(Base):
     network: Mapped[str | None] = mapped_column(String(40))
     click_ref: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     ts: Mapped[datetime] = _created_at()
+    __table_args__ = (Index("ix_affiliate_clicks_ts", "ts"),)
 
 
 class AffiliateConversion(Base):
@@ -796,6 +803,21 @@ class B2BUsage(Base):
     rows_returned: Mapped[int] = mapped_column(Integer, nullable=False)
     ts: Mapped[datetime] = _created_at()
     __table_args__ = (Index("ix_b2b_usage_org_ts", "org_id", "ts"),)
+
+
+class DataExport(Base):
+    __tablename__ = "data_exports"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _fk("users.id", ondelete="CASCADE")
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="queued")
+    object_key: Mapped[str | None] = mapped_column(String(255))
+    error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created_at()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("status IN ('queued', 'running', 'done', 'failed')", name="status"),
+        Index("ix_data_exports_user_created", "user_id", "created_at"),
+    )
 
 
 class B2BExport(Base):

@@ -345,3 +345,26 @@ a.button {
   text-decoration: none;
   color: inherit;
 }
+
+/* --- legal pages ------------------------------------------------------------------------------- */
+.legal blockquote {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 4px solid #fab500;
+  background: #fab50022;
+}
+.legal table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.legal th,
+.legal td {
+  border: 1px solid #8884;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.legal-links a,
+footer a {
+  color: inherit;
+}

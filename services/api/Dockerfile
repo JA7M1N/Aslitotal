@@ -2,11 +2,12 @@
 # Build context: repository root (see infra/docker-compose.yml).
 FROM python:3.12-slim AS base
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PROJECT_ENVIRONMENT=/opt/venv PATH=/opt/venv/bin:$PATH \
-    FEE_RULES_DIR=/src/packages/fee-rules
+    FEE_RULES_DIR=/src/packages/fee-rules CONSENT_TEXTS_DIR=/src/docs/consent
 WORKDIR /src
 COPY pyproject.toml uv.lock .python-version ./
 COPY packages/core packages/core
 COPY packages/fee-rules packages/fee-rules
+COPY docs/consent docs/consent
 COPY services/api services/api
 COPY services/workers/pyproject.toml services/workers/pyproject.toml
 # Optional build secret "extra_ca": a CA bundle for TLS-intercepting proxies (see README).

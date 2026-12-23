@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.errors import install_error_handlers
-from app.logging_filters import install_log_scrubbing
+from app.logging_filters import init_sentry, install_log_scrubbing
 from app.routers import (
     admin,
     admin_affiliate,
@@ -27,6 +27,7 @@ from app.routers import (
     location,
     matching,
     me,
+    privacy,
     public,
     savings,
     verifications,
@@ -56,6 +57,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     logging.basicConfig(level=settings.log_level)
     install_log_scrubbing()
+    init_sentry(settings.sentry_dsn, settings.environment)
     app = FastAPI(title="AsliTotal API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
@@ -83,6 +85,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_affiliate.router, prefix="/v1")
     app.include_router(admin_b2b.router, prefix="/v1")
     app.include_router(public.router, prefix="/v1")
+    app.include_router(privacy.router, prefix="/v1")
     app.include_router(b2b.router)
     return app
 

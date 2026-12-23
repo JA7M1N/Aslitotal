@@ -1,0 +1,236 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ad labelling cart slot with add button renders the Sponsored label (snapshot) 1`] = `
+<View
+  accessibilityLabel="Sponsored: BrandCo"
+  style={
+    {
+      "borderColor": "#D1D5DB",
+      "borderRadius": 10,
+      "borderStyle": "dashed",
+      "borderWidth": 1,
+      "gap": 4,
+      "padding": 12,
+    }
+  }
+  testID="sponsored-sp-snap"
+>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 12,
+        "fontWeight": "700",
+        "textTransform": "uppercase",
+      }
+    }
+    testID="sponsored-label"
+  >
+    Sponsored
+     · 
+    BrandCo
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#111827",
+        "fontSize": 15,
+      }
+    }
+  >
+    BrandCo
+     
+    Cow Ghee
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 13,
+      }
+    }
+  >
+    500 ml
+  </Text>
+  <View
+    accessibilityLabel="Add to cart"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": false,
+        "checked": undefined,
+        "disabled": false,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "borderRadius": 10,
+          "justifyContent": "center",
+          "minHeight": 48,
+          "minWidth": 48,
+          "paddingHorizontal": 16,
+        },
+        {
+          "backgroundColor": "transparent",
+          "borderColor": "#1663C7",
+          "borderWidth": 1,
+        },
+        undefined,
+        false,
+        undefined,
+      ]
+    }
+    testID="sponsored-add"
+  >
+    <Text
+      style={
+        [
+          {
+            "fontSize": 16,
+            "fontWeight": "600",
+          },
+          {
+            "color": "#1663C7",
+          },
+        ]
+      }
+    >
+      Add to cart
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`ad labelling placement text without the word renders the Sponsored label (snapshot) 1`] = `
+<View
+  accessibilityLabel="Sponsored · Promoted by BrandCo: BrandCo"
+  style={
+    {
+      "borderColor": "#D1D5DB",
+      "borderRadius": 10,
+      "borderStyle": "dashed",
+      "borderWidth": 1,
+      "gap": 4,
+      "padding": 12,
+    }
+  }
+  testID="sponsored-sp-snap"
+>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 12,
+        "fontWeight": "700",
+        "textTransform": "uppercase",
+      }
+    }
+    testID="sponsored-label"
+  >
+    Sponsored · Promoted by BrandCo
+     · 
+    BrandCo
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#111827",
+        "fontSize": 15,
+      }
+    }
+  >
+    BrandCo
+     
+    Cow Ghee
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 13,
+      }
+    }
+  >
+    500 ml
+  </Text>
+</View>
+`;
+
+exports[`ad labelling search slot renders the Sponsored label (snapshot) 1`] = `
+<View
+  accessibilityLabel="Sponsored: BrandCo"
+  style={
+    {
+      "borderColor": "#D1D5DB",
+      "borderRadius": 10,
+      "borderStyle": "dashed",
+      "borderWidth": 1,
+      "gap": 4,
+      "padding": 12,
+    }
+  }
+  testID="sponsored-sp-snap"
+>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 12,
+        "fontWeight": "700",
+        "textTransform": "uppercase",
+      }
+    }
+    testID="sponsored-label"
+  >
+    Sponsored
+     · 
+    BrandCo
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#111827",
+        "fontSize": 15,
+      }
+    }
+  >
+    BrandCo
+     
+    Cow Ghee
+  </Text>
+  <Text
+    style={
+      {
+        "color": "#4B5563",
+        "fontSize": 13,
+      }
+    }
+  >
+    500 ml
+  </Text>
+</View>
+`;
