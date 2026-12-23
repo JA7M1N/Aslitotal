@@ -11,6 +11,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   android: {
     package: 'in.aslitotal.app',
+    // Keep the manifest to what the Data safety sheet declares (docs/store/data-safety.md).
+    blockedPermissions: [
+      'android.permission.ACCESS_BACKGROUND_LOCATION',
+      'android.permission.CAMERA',
+      'android.permission.RECORD_AUDIO',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_AUDIO',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+    ],
     adaptiveIcon: {
       backgroundColor: '#E6F4FE',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -19,8 +31,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
   },
   web: { favicon: './assets/images/favicon.png' },
+  // Android versionCode is managed remotely by EAS (eas.json: appVersionSource "remote").
+  runtimeVersion: { policy: 'appVersion' },
   plugins: [
     'expo-router',
+    [
+      'expo-build-properties',
+      {
+        android: {
+          // R8 code shrinking + resource shrinking for release builds.
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+          extraProguardRules: '-keep class io.sentry.** { *; }',
+        },
+      },
+    ],
+    // Uploads source maps only when SENTRY_AUTH_TOKEN is set in the EAS build environment.
+    ['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }],
     'expo-secure-store',
     'expo-localization',
     '@react-native-google-signin/google-signin',
@@ -53,5 +80,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     posthogHost: process.env.POSTHOG_HOST ?? 'https://eu.i.posthog.com',
     // Public website for legal pages (privacy, terms, disclosures).
     webBaseUrl: process.env.WEB_BASE_URL ?? 'https://aslitotal.example',
+    // Crash reporting. Empty: Sentry is never initialised.
+    sentryDsn: process.env.SENTRY_DSN ?? '',
+    eas: process.env.EAS_PROJECT_ID ? { projectId: process.env.EAS_PROJECT_ID } : undefined,
   },
 });

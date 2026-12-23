@@ -300,5 +300,16 @@
     },
     "grievance": "Grievance officer: {{email}} (reply within 30 days)",
     "writeToUs": "Write to the grievance officer"
+  },
+  "launch": {
+    "title": "Not in your city yet",
+    "body": "Price comparison isn't live in {{city}} yet. Join the waitlist and we'll tell you when it is.",
+    "join": "Join waitlist",
+    "joining": "Joining…",
+    "joined": "You're on the waitlist. We'll notify you when your city goes live.",
+    "error": "Couldn't join the waitlist. Please try again.",
+    "xrayHint": "Fee X-ray works everywhere: share a checkout screenshot to see every fee explained.",
+    "openXray": "Open Fee X-ray",
+    "changePincode": "Change pincode"
   }
 }

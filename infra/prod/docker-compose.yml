@@ -1,0 +1,81 @@
+# Production stack for one VPS in an Indian region (e.g. Mumbai / Hyderabad).
+# Images come from GHCR, tagged by release (TAG=v0.1.0). Cloudflare proxies DNS for $DOMAIN and
+# api.$DOMAIN to this host; Caddy terminates TLS (automatic certificates, Cloudflare "Full (strict)").
+# Usage: see infra/prod/README.md. Never put secrets in this file: they live in .env.prod.
+name: aslitotal-prod
+
+x-app-env: &app-env
+  env_file: .env.prod
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api, web]
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      POSTGRES_DB: aslitotal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d aslitotal"]
+      interval: 10s
+      retries: 10
+    shm_size: 256mb
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # AOF on: queued jobs and rate-limit windows survive a restart.
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 10
+
+  api:
+    <<: *app-env
+    image: ${REGISTRY:-ghcr.io/ja7m1n}/aslitotal-api:${TAG:?set TAG}
+    environment:
+      ENVIRONMENT: production
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *app-env
+    image: ${REGISTRY:-ghcr.io/ja7m1n}/aslitotal-worker:${TAG:?set TAG}
+    environment:
+      ENVIRONMENT: production
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    <<: *app-env
+    image: ${REGISTRY:-ghcr.io/ja7m1n}/aslitotal-web:${TAG:?set TAG}
+    environment:
+      API_BASE_URL: http://api:8000
+
+volumes:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:

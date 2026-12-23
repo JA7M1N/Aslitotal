@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     user_export_retention_days: int = 7
     grievance_email: str = "grievance@aslitotal.example"
     sentry_dsn: str = ""
+    alert_webhook_url: str = ""  # Slack/Discord-compatible incoming webhook for ops alerts
+    launch_cities: list[str] = ["Bengaluru"]  # LAUNCH_CITIES='["Bengaluru"]'
     upload_url_ttl_seconds: int = 900
     contributions_per_day: int = 20  # per user, rolling 24 h
     # Push via Expo; off by default (pushes are logged instead).

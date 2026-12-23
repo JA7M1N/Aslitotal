@@ -10,10 +10,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.errors import install_error_handlers
 from app.logging_filters import init_sentry, install_log_scrubbing
+from app.ops import OpsMetricsMiddleware
+from app.redis_client import get_redis
 from app.routers import (
     admin,
     admin_affiliate,
     admin_b2b,
+    admin_ops,
     affiliate,
     auth,
     b2b,
@@ -24,6 +27,7 @@ from app.routers import (
     fees,
     health,
     ingest,
+    launch,
     location,
     matching,
     me,
@@ -66,6 +70,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     install_error_handlers(app)
+    app.add_middleware(OpsMetricsMiddleware, redis_factory=get_redis)
     app.include_router(health.router, prefix="/v1")
     app.include_router(location.router, prefix="/v1")
     app.include_router(catalog.router, prefix="/v1")
@@ -84,6 +89,8 @@ def create_app() -> FastAPI:
     app.include_router(admin.router, prefix="/v1")
     app.include_router(admin_affiliate.router, prefix="/v1")
     app.include_router(admin_b2b.router, prefix="/v1")
+    app.include_router(admin_ops.router, prefix="/v1")
+    app.include_router(launch.router, prefix="/v1")
     app.include_router(public.router, prefix="/v1")
     app.include_router(privacy.router, prefix="/v1")
     app.include_router(b2b.router)

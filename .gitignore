@@ -16,3 +16,6 @@ build/
 .env.local
 !.env.example
 infra/.env
+infra/prod/.env.prod
+infra/prod/.deployed_tag
+apps/mobile/secrets/

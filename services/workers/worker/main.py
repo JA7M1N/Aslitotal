@@ -13,7 +13,7 @@ from worker.jobs_b2b import build_b2b_daily, build_b2b_export, build_fee_index_m
 from worker.jobs_fees import detect_fee_drift
 from worker.jobs_ingest import parse_verification, purge_images
 from worker.jobs_matching import match_listing, rebuild_embeddings
-from worker.jobs_privacy import build_user_export, run_retention
+from worker.jobs_privacy import build_user_export, ops_watchdog, run_retention
 from worker.jobs_savings import evaluate_alerts, monthly_report, update_savings
 from worker.jobs_sources import refresh_golden_prices
 
@@ -49,11 +49,13 @@ class WorkerSettings:
         build_b2b_export,
         build_user_export,
         run_retention,
+        ops_watchdog,
     ]
     # 03:30 IST daily = 22:00 UTC
     cron_jobs: ClassVar[list[Any]] = [
         # Retention sweep (screenshots 7d, raw OCR 30d, quotes 180d, clicks 13 mo, ...)
         cron(run_retention, hour=22, minute=0, run_at_startup=False),
+        cron(ops_watchdog, run_at_startup=False),  # every minute
         cron(detect_fee_drift, minute=15, run_at_startup=False),  # hourly
         cron(compute_accuracy_stats, minute={0, 30}, run_at_startup=False),  # every 30 min
         cron(evaluate_alerts, minute=5, run_at_startup=False),  # hourly

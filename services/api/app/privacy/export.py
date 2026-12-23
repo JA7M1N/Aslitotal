@@ -38,6 +38,7 @@ SECTIONS: list[tuple[str, type[Any], str, set[str]]] = [
     ("push_devices", m.PushToken, "user_id", {"user_id", "token"}),
     ("notifications", m.NotificationLog, "user_id", {"user_id"}),
     ("affiliate_clicks", m.AffiliateClick, "user_id", {"user_id"}),
+    ("waitlist", m.WaitlistEntry, "user_id", {"user_id"}),
 ]
 
 

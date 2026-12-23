@@ -805,6 +805,30 @@ class B2BUsage(Base):
     __table_args__ = (Index("ix_b2b_usage_org_ts", "org_id", "ts"),)
 
 
+class FeatureFlag(Base):
+    __tablename__ = "feature_flags"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    updated_by: Mapped[str] = mapped_column(String(120), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class WaitlistEntry(Base):
+    __tablename__ = "waitlist"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str | None] = _fk("users.id", nullable=True, ondelete="CASCADE")
+    pincode: Mapped[str] = mapped_column(String(6), nullable=False)
+    city: Mapped[str | None] = mapped_column(String(120))
+    created_at: Mapped[datetime] = _created_at()
+    __table_args__ = (
+        CheckConstraint("pincode ~ '^[1-9][0-9]{5}$'", name="pincode_format"),
+        UniqueConstraint("user_id", "pincode"),
+        Index("ix_waitlist_city", "city"),
+    )
+
+
 class DataExport(Base):
     __tablename__ = "data_exports"
     id: Mapped[str] = _id()
